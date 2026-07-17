@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F1ECE8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+</style>
+</helmet>
+
+<div style="min-height:100vh;padding:40px">
+  <div style="font-size:28px;font-weight:900;color:#241B35;margin-bottom:6px">Finora — All Screens</div>
+  <div style="font-size:14px;color:#8A8296;margin-bottom:32px">Full app flow, every screen laid out for review.</div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:36px">
+    <sc-for list="{{ screens }}" as="sc" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <div style="font-size:13px;font-weight:700;color:#241B35">{{ sc.label }}</div>
+        <div style="width:390px;height:844px;flex-shrink:0">
+          <dc-import name="Finora Redesign" init-screen="{{ sc.initScreen }}" init-tab="{{ sc.initTab }}" init-view-mode="{{ sc.initViewMode }}" init-sub-view="{{ sc.initSubView }}" init-sub-view-id="{{ sc.initSubViewId }}" init-profile-section="{{ sc.initProfileSection }}" init-modal="{{ sc.initModal }}" init-onboard-step="{{ sc.initOnboardStep }}" style="width:390px;height:844px" hint-size="390px,844px"></dc-import>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const screens=[
+      {label:'Splash', initScreen:'splash'},
+      {label:'Login', initScreen:'login'},
+      {label:'Signup', initScreen:'signup'},
+      {label:'Add Family Account', initScreen:'app', initTab:'home', initViewMode:'personal', initModal:'family-gate'},
+      {label:'Onboarding — Account type', initScreen:'onboarding', initOnboardStep:'type'},
+      {label:'Onboarding — Family setup', initScreen:'onboarding', initOnboardStep:'family-choose'},
+      {label:'Onboarding — Join code', initScreen:'onboarding', initOnboardStep:'family-create2'},
+      {label:'Home — Personal', initScreen:'app', initTab:'home', initViewMode:'personal'},
+      {label:'Home — Family', initScreen:'app', initTab:'home', initViewMode:'family'},
+      {label:'Bills', initScreen:'app', initTab:'bills', initViewMode:'personal'},
+      {label:'Bill detail', initScreen:'app', initSubView:'bill-detail', initSubViewId:1, initViewMode:'personal'},
+      {label:'Log partial payment', initScreen:'app', initSubView:'bill-detail', initSubViewId:1, initViewMode:'personal', initModal:'pay-partial'},
+      {label:'Grocery', initScreen:'app', initTab:'grocery', initViewMode:'personal'},
+      {label:'Profile', initScreen:'app', initTab:'profile', initViewMode:'family'},
+      {label:'Savings goals', initScreen:'app', initTab:'profile', initProfileSection:'goals', initViewMode:'personal'},
+      {label:'Family members', initScreen:'app', initTab:'profile', initProfileSection:'members', initViewMode:'family'},
+    ];
+    return {screens};
+  }
+}
+
+</script>
+</body>
+</html>

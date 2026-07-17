@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2B2440;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#2B2440;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px">
+<div style="width:390px;min-height:844px;background:#FAF7F5;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 32px 80px rgba(0,0,0,.4);display:flex;flex-direction:column">
+
+  <div style="height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;flex-shrink:0">
+    <span style="font-size:14px;font-weight:700;color:#241B35">9:41</span>
+    <div style="display:flex;gap:5px;align-items:center">
+
+      <div style="width:20px;height:10px;border:1.5px solid #241B35;border-radius:3px;position:relative"><div style="position:absolute;inset:1.5px;width:65%;background:#241B35;border-radius:1px"></div></div>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;min-height:0">
+
+    <!-- SPLASH -->
+    <sc-if value="{{ onSplash }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;background:linear-gradient(160deg,#2B2440 0%,#6B3F9E 45%,#E8677D 90%,#F0B429 130%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 28px 40px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:60px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(240,180,41,.35);filter:blur(2px)"></div>
+      <div style="position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;background:rgba(34,179,125,.25)"></div>
+      <div style="position:absolute;top:56px;left:38px;color:rgba(255,255,255,.5);font-size:20px">✦</div>
+      <div style="position:absolute;top:130px;right:70px;color:rgba(255,255,255,.4);font-size:14px">✦</div>
+      <div style="position:absolute;top:190px;left:30px;width:10px;height:10px;border-radius:50%;background:#22B37D"></div>
+      <div style="position:absolute;top:210px;right:34px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4)"></div>
+      <div style="position:absolute;top:64px;right:26px;display:grid;grid-template-columns:repeat(4,6px);gap:6px">
+        <sc-for list="{{ dotGrid }}" as="d" hint-placeholder-count="16"><div style="width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.35)"></div></sc-for>
+      </div>
+      <div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;position:relative;z-index:1">
+        <div style="width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,#9B6FE0,#E8677D,#F0B429);box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;margin-bottom:22px">
+          <span style="font-size:46px;font-weight:900;color:#fff">F</span>
+        </div>
+        <div style="font-size:38px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:8px">Finora</div>
+        <div style="font-size:14.5px;color:rgba(255,255,255,.75)">Smart money, calmly managed</div>
+      </div>
+      <div style="width:100%;display:flex;flex-direction:column;gap:11px;position:relative;z-index:1">
+        <button onClick="{{ goSignup }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:16px;background:#fff;border:none;color:#2B2440;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit"><span style="width:26px;height:26px;border-radius:50%;background:#F3ECFA;display:flex;align-items:center;justify-content:center;color:#9B6FE0;font-size:13px">→</span>Get Started</button>
+        <button onClick="{{ goLogin }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:16px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit">👤 Log In</button>
+        <button onClick="{{ quickPersonalFn }}" style="background:none;border:none;color:rgba(255,255,255,.55);font-size:12.5px;cursor:pointer;padding:6px;font-family:inherit">🔒 Your data is secure with Finora</button>
+      </div>
+      <div style="position:absolute;bottom:14px;left:26px;display:grid;grid-template-columns:repeat(4,6px);gap:6px;opacity:.25">
+        <sc-for list="{{ dotGrid }}" as="d2" hint-placeholder-count="16"><div style="width:4px;height:4px;border-radius:50%;background:#fff"></div></sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- LOGIN -->
+    <sc-if value="{{ onLogin }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;padding:20px 26px 28px;overflow-y:auto;background:#FAF7F5">
+      <button onClick="{{ backSplash }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-family:inherit;padding:0;margin-bottom:18px;font-size:13px">← Back</button>
+      <div style="font-size:26px;font-weight:800;color:#241B35;margin-bottom:4px">Welcome back</div>
+      <div style="font-size:13.5px;color:#8A8296;margin-bottom:24px">Log in to your Finora account</div>
+      <div style="margin-bottom:13px"><label style="display:block;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Name</label><input onChange="{{ onNameChange }}" placeholder="Lisa Tendo" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px"/></div>
+      <div style="margin-bottom:20px"><label style="display:block;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Email</label><input onChange="{{ onEmailChange }}" type="email" placeholder="you@email.com" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px"/></div>
+      <button onClick="{{ submitLoginFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Log In</button>
+      <div style="display:flex;align-items:center;gap:10px;margin:18px 0"><div style="flex:1;height:1px;background:#E8E1DC"></div><div style="font-size:11.5px;color:#8A8296">or continue with</div><div style="flex:1;height:1px;background:#E8E1DC"></div></div>
+      <div style="display:flex;gap:10px">
+        <button onClick="{{ googleAuthFn }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:13px;border:1px solid #E8E1DC;background:#fff;color:#241B35;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit"><img src="./assets/google-logo.png" style="width:34px;height:34px;object-fit:cover;border-radius:50%"/>Google</button>
+        <button onClick="{{ appleAuthFn }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:12px;border-radius:13px;border:1px solid #E8E1DC;background:#fff;color:#241B35;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit"><img src="./assets/apple-logo.png" style="width:34px;height:34px;object-fit:cover;border-radius:50%"/>Apple</button>
+      </div>
+      <p style="text-align:center;font-size:13px;color:#8A8296;margin-top:14px">No account? <span style="color:#9B6FE0;font-weight:600;cursor:pointer" onClick="{{ goSignup }}">Sign up</span></p>
+    </div>
+    </sc-if>
+
+    <!-- SIGNUP -->
+    <sc-if value="{{ onSignup }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;padding:20px 26px 28px;overflow-y:auto;background:#FAF7F5">
+      <button onClick="{{ backSplash }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-family:inherit;padding:0;margin-bottom:18px;font-size:13px">← Back</button>
+      <div style="font-size:26px;font-weight:800;color:#241B35;margin-bottom:4px">Create account</div>
+      <div style="font-size:13.5px;color:#8A8296;margin-bottom:24px">Start managing your money, calmly</div>
+      <div style="margin-bottom:13px"><label style="display:block;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Full Name</label><input onChange="{{ onNameChange }}" placeholder="Lisa Tendo" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px"/></div>
+      <div style="margin-bottom:20px"><label style="display:block;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Email</label><input onChange="{{ onEmailChange }}" type="email" placeholder="you@email.com" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px"/></div>
+      <button onClick="{{ submitSignupFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Create Account</button>
+      <div style="display:flex;align-items:center;gap:10px;margin:18px 0"><div style="flex:1;height:1px;background:#E8E1DC"></div><div style="font-size:11.5px;color:#8A8296">or continue with</div><div style="flex:1;height:1px;background:#E8E1DC"></div></div>
+      <div style="display:flex;gap:10px">
+        <button onClick="{{ googleAuthFn }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:13px;border:1px solid #E8E1DC;background:#fff;color:#241B35;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit"><img src="./assets/google-logo.png" style="width:34px;height:34px;object-fit:cover;border-radius:50%"/>Google</button>
+        <button onClick="{{ appleAuthFn }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:12px;border-radius:13px;border:1px solid #E8E1DC;background:#fff;color:#241B35;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit"><img src="./assets/apple-logo.png" style="width:34px;height:34px;object-fit:cover;border-radius:50%"/>Apple</button>
+      </div>
+      <p style="text-align:center;font-size:13px;color:#8A8296;margin-top:14px">Already have one? <span style="color:#9B6FE0;font-weight:600;cursor:pointer" onClick="{{ goLogin }}">Log in</span></p>
+    </div>
+    </sc-if>
+
+    <!-- ONBOARDING -->
+    <sc-if value="{{ onOnboarding }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;background:#FAF7F5;display:flex;flex-direction:column;overflow:hidden">
+
+      <sc-if value="{{ stepType }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1;overflow-y:auto;padding:24px 22px 28px">
+        <button onClick="{{ backSplash }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-family:inherit;padding:0;margin-bottom:16px;font-size:13px">← Back</button>
+        <div style="font-size:22px;font-weight:800;color:#241B35;margin-bottom:6px">How will you use Finora?</div>
+        <div style="font-size:13.5px;color:#8A8296;margin-bottom:20px">Choose your account type. You can change this later.</div>
+        <sc-for list="{{ onboardTypes }}" as="t" hint-placeholder-count="3">
+          <button onClick="{{ t.onClick }}" style="display:flex;align-items:center;gap:13px;padding:14px;border-radius:15px;border:2px solid {{ t.borderColor }};background:{{ t.cardBg }};cursor:pointer;text-align:left;font-family:inherit;margin-bottom:10px;width:100%">
+            <div style="flex:1"><div style="font-size:14px;font-weight:700;color:#241B35;margin-bottom:2px">{{ t.label }}</div><div style="font-size:12px;color:#8A8296;line-height:1.5">{{ t.desc }}</div></div>
+            <div style="width:20px;height:20px;border-radius:50%;border:2px solid {{ t.borderColor }};background:{{ t.circleBg }};flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:900">{{ t.check }}</div>
+          </button>
+        </sc-for>
+        <button onClick="{{ continueOnboardFn }}" style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px">{{ chosenLabel }}</button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ stepFamilyChoose }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;overflow-y:auto;padding:24px 22px">
+        <button onClick="{{ backToType }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-family:inherit;padding:0;margin-bottom:20px;font-size:13px">← Back</button>
+        <div style="font-size:22px;font-weight:800;color:#241B35;margin-bottom:6px">Set Up Family Account</div>
+        <div style="font-size:13.5px;color:#8A8296;margin-bottom:26px">Create a new family or join one that exists.</div>
+        <button onClick="{{ goCreate1 }}" style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;border:1.5px solid #E8E1DC;background:#fff;cursor:pointer;text-align:left;font-family:inherit;margin-bottom:12px;width:100%">
+          <div style="width:48px;height:48px;border-radius:14px;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:22px">👑</div>
+          <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#241B35;margin-bottom:3px">Create Family Account</div><div style="font-size:12.5px;color:#8A8296">You're the admin. Share a join code.</div></div>
+        </button>
+        <button onClick="{{ goJoinStep }}" style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;border:1.5px solid #E8E1DC;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%">
+          <div style="width:48px;height:48px;border-radius:14px;background:#FBF1E6;display:flex;align-items:center;justify-content:center;font-size:22px">🔑</div>
+          <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#241B35;margin-bottom:3px">Join Family Account</div><div style="font-size:12.5px;color:#8A8296">Enter the code from your admin.</div></div>
+        </button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ stepCreate1 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;overflow-y:auto;padding:24px 22px">
+        <button onClick="{{ backToChoose }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-family:inherit;padding:0;margin-bottom:20px;font-size:13px">← Back</button>
+        <div style="font-size:22px;font-weight:800;color:#241B35;margin-bottom:6px">Create Family Account</div>
+        <div style="font-size:13.5px;color:#8A8296;margin-bottom:22px">You'll be the admin.</div>
+        <div style="margin-bottom:13px"><label style="display:block;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Family Name</label><input onChange="{{ onFamilyNameChange }}" placeholder="The Tendo Family" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px"/></div>
+        <div style="margin-bottom:26px"><label style="display:block;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Your Name</label><input onChange="{{ onAdminNameChange }}" placeholder="Lisa" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px"/></div>
+        <button onClick="{{ goCreateStep2Fn }}" style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Next →</button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ stepCreate2 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;overflow-y:auto;padding:24px 28px 32px;text-align:center">
+        <div style="width:60px;height:60px;border-radius:18px;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px">👑</div>
+        <div style="font-size:20px;font-weight:800;color:#241B35;margin-bottom:8px">Family Join Code</div>
+        <div style="font-size:13px;color:#8A8296;line-height:1.6;margin-bottom:20px">Share this with {{ familyName }} members.</div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-bottom:22px">
+          <div style="width:56px;height:64px;border-radius:14px;background:linear-gradient(135deg,#E8677D,#9B6FE0);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff">4</div>
+          <div style="width:56px;height:64px;border-radius:14px;background:linear-gradient(135deg,#E8677D,#9B6FE0);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff">8</div>
+          <div style="width:56px;height:64px;border-radius:14px;background:linear-gradient(135deg,#E8677D,#9B6FE0);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff">2</div>
+          <div style="width:56px;height:64px;border-radius:14px;background:linear-gradient(135deg,#E8677D,#9B6FE0);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff">1</div>
+        </div>
+        <button onClick="{{ finishCreateFn }}" style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Start Using Finora</button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ stepJoin }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;overflow-y:auto;padding:24px 28px 36px;display:flex;flex-direction:column;align-items:center">
+        <button onClick="{{ backToChoose }}" style="align-self:flex-start;background:none;border:none;cursor:pointer;color:#8A8296;font-family:inherit;padding:0;margin-bottom:20px;font-size:13px">← Back</button>
+        <div style="width:60px;height:60px;border-radius:18px;background:#FBF1E6;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px">🔑</div>
+        <div style="font-size:20px;font-weight:800;color:#241B35;margin-bottom:8px;text-align:center">Enter Family Code</div>
+        <div style="font-size:13.5px;color:#8A8296;text-align:center;line-height:1.6;margin-bottom:22px">Get the code from your family admin.</div>
+        <input onChange="{{ onJoinCodeChange }}" placeholder="e.g. 4821" style="width:100%;text-align:center;letter-spacing:6px;font-size:22px;font-weight:800;color:#9B6FE0;background:#fff;border:2px solid #E8E1DC;border-radius:14px;padding:14px;margin-bottom:22px"/>
+        <button onClick="{{ doJoinFn }}" style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Join Family Account</button>
+      </div>
+      </sc-if>
+
+    </div>
+    </sc-if>
+
+    <!-- APP -->
+    <sc-if value="{{ onApp }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative">
+
+      <!-- HOME TAB -->
+      <sc-if value="{{ tabHome }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;overflow-y:auto;background:#FAF7F5">
+        <div style="background:linear-gradient(135deg,#2B2440 0%,#6B3F9E 60%,#E8677D 140%);padding:20px 20px 24px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+            <div><div style="font-size:14px;color:rgba(255,255,255,.75)">Hello, {{ profile.name }} 👋</div><div style="font-size:26px;font-weight:900;color:#fff;letter-spacing:-.5px">{{ greeting }}!</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px">
+            <button onClick="{{ goDueBills }}" style="background:rgba(240,180,41,.3);border-radius:16px;padding:12px 10px;border:none;text-align:left;cursor:pointer;font-family:inherit"><div style="font-size:10px;color:rgba(255,255,255,.8);margin-bottom:5px">Due this month</div><div style="font-size:18px;font-weight:800;color:#fff">€{{ totalDue }}</div></button>
+            <button onClick="{{ goPaidBills }}" style="background:rgba(34,179,125,.35);border-radius:16px;padding:12px 10px;border:none;text-align:left;cursor:pointer;font-family:inherit"><div style="font-size:10px;color:rgba(255,255,255,.8);margin-bottom:5px">Paid</div><div style="font-size:18px;font-weight:800;color:#fff">{{ paidCount }}</div></button>
+            <button onClick="{{ goDueBills }}" style="background:{{ overdueBg }};border-radius:16px;padding:12px 10px;border:none;text-align:left;cursor:pointer;font-family:inherit"><div style="font-size:10px;color:rgba(255,255,255,.8);margin-bottom:5px">Overdue</div><div style="font-size:18px;font-weight:800;color:#fff">{{ overdueCount }}</div></button>
+          </div>
+        </div>
+
+        <div style="padding:12px 18px 0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <div style="display:inline-flex;background:#F1ECE8;border-radius:50px;padding:3px">
+            <button onClick="{{ setPersonalMode }}" style="padding:6px 13px;border-radius:50px;background:{{ personalPillBgLight }};border:none;cursor:pointer;font-family:inherit"><span style="font-size:12px;font-weight:700;color:{{ personalPillColorLight }}">👤 Personal</span></button>
+            <sc-if value="{{ hasFamily }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ setFamilyMode }}" style="padding:6px 13px;border-radius:50px;background:{{ familyPillBgLight }};border:none;cursor:pointer;font-family:inherit"><span style="font-size:12px;font-weight:700;color:{{ familyPillColorLight }}">👨‍👩‍👧 {{ familyLabel }}</span></button>
+            </sc-if>
+          </div>
+          <sc-if value="{{ noFamily }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ openFamilyGateFn }}" style="background:none;border:1px solid #E8E1DC;border-radius:50px;padding:6px 13px;cursor:pointer;font-family:inherit"><span style="font-size:12px;font-weight:700;color:#9B6FE0">+ Add Family</span></button>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ viewModePersonal }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:16px 18px 4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:15px;font-weight:700;color:#241B35">🎯 Savings goals</div><button onClick="{{ goSectionGoals }}" style="background:none;border:none;color:#9B6FE0;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">See all</button></div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ topGoalRows }}" as="g" hint-placeholder-count="1">
+              <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden">
+                <div style="position:relative;width:100%;height:64px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ g.imgId }}-home" src="{{ g.imgSrc }}" shape="rect" placeholder="Add a photo for this goal"></x-import>
+                  <button onClick="{{ g.onMenu }}" style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);border:none;cursor:pointer;font-size:14px;font-weight:900;color:#241B35;display:flex;align-items:center;justify-content:center">⋯</button>
+                </div>
+                <button onClick="{{ g.onEdit }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit">
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:14.5px;font-weight:700;color:#241B35;margin-bottom:2px">{{ g.name }}</div>
+                    <div style="font-size:12px;color:#8A8296">saved of €{{ g.target }}</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0"><div style="font-size:15px;font-weight:800;color:#241B35">€{{ g.saved }}</div></div>
+                </button>
+                <div style="padding:0 14px 14px;display:flex;align-items:center;gap:10px">
+                  <div style="flex:1;height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden"><div style="height:100%;background:linear-gradient(to right,#E8677D,#9B6FE0);border-radius:4px;width:{{ g.pct }}%"></div></div>
+                  <div style="font-size:12px;font-weight:700;color:#9B6FE0;flex-shrink:0">{{ g.pct }}%</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{ openPlanSavingsFn }}" style="width:100%;padding:11px;border-radius:12px;border:1.5px dashed #E8E1DC;background:transparent;color:#9B6FE0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:10px">+ Add savings goal</button>
+        </div>
+        </sc-if>
+
+        <div style="padding:16px 18px 4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:15px;font-weight:700;color:#241B35">{{ priorityLabel }}</div><button onClick="{{ goBillsTab }}" style="background:none;border:none;color:#9B6FE0;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">See all</button></div>
+          <div style="background:#fff;border-radius:16px;border:1px solid #E8E1DC;overflow:hidden">
+            <sc-if value="{{ hasPriority }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ priorityBills }}" as="b" hint-placeholder-count="2">
+              <button onClick="{{ b.onOpen }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;background:transparent;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;text-align:left;font-family:inherit">
+                <div style="width:44px;height:44px;border-radius:13px;background:rgba(155,111,224,.14);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">{{ b.icon }}</div>
+                <div style="flex:1"><div style="font-size:14.5px;font-weight:700;color:#241B35">{{ b.name }}</div><div style="font-size:12px;color:#8A8296;margin-top:1px">{{ b.daysLabel }}</div></div>
+                <div style="font-size:15px;font-weight:800;color:#241B35">€{{ b.amount }}</div>
+                <span style="color:#B0A9BC;font-size:16px;margin-left:4px">›</span>
+              </button>
+            </sc-for>
+            </sc-if>
+          </div>
+        </div>
+
+        <sc-if value="{{ viewModeFamily }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:16px 18px 4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:15px;font-weight:700;color:#241B35">🎯 Savings goals</div><button onClick="{{ goSectionGoals }}" style="background:none;border:none;color:#9B6FE0;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">See all</button></div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ goalRows }}" as="g" hint-placeholder-count="2">
+              <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden">
+                <div style="position:relative;width:100%;height:64px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ g.imgId }}-home" src="{{ g.imgSrc }}" shape="rect" placeholder="Add a photo for this goal"></x-import>
+                  <button onClick="{{ g.onMenu }}" style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);border:none;cursor:pointer;font-size:14px;font-weight:900;color:#241B35;display:flex;align-items:center;justify-content:center">⋯</button>
+                </div>
+                <button onClick="{{ g.onEdit }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit">
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:14.5px;font-weight:700;color:#241B35;margin-bottom:2px">{{ g.name }}</div>
+                    <div style="font-size:12px;color:#8A8296">saved of €{{ g.target }}</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0"><div style="font-size:15px;font-weight:800;color:#241B35">€{{ g.saved }}</div></div>
+                </button>
+                <div style="padding:0 14px 14px;display:flex;align-items:center;gap:10px">
+                  <div style="flex:1;height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden"><div style="height:100%;background:linear-gradient(to right,#E8677D,#9B6FE0);border-radius:4px;width:{{ g.pct }}%"></div></div>
+                  <div style="font-size:12px;font-weight:700;color:#9B6FE0;flex-shrink:0">{{ g.pct }}%</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ modalGoalActions }}" hint-placeholder-val="{{ false }}">
+          <div style="position:fixed;inset:0;background:rgba(43,36,64,.5);display:flex;align-items:flex-end;z-index:50" onClick="{{ closeModal }}">
+            <div style="width:100%;background:#fff;border-radius:20px 20px 0 0;padding:10px 18px 26px" onClick="{{ stopProp }}">
+              <div style="width:36px;height:4px;background:#E8E1DC;border-radius:2px;margin:0 auto 16px"></div>
+              <button onClick="{{ editActiveGoalFn }}" style="width:100%;text-align:left;padding:13px 4px;background:none;border:none;border-bottom:1px solid #F1ECE8;font-size:15px;font-weight:600;color:#241B35;cursor:pointer;font-family:inherit">✏️ Edit goal</button>
+              <button onClick="{{ deleteActiveGoalFn }}" style="width:100%;text-align:left;padding:13px 4px;background:none;border:none;font-size:15px;font-weight:600;color:#E8677D;cursor:pointer;font-family:inherit">🗑 Delete goal</button>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ viewModePersonal }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:16px 18px 4px">
+          <button onClick="{{ goGroceryTab }}" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:15px;cursor:pointer;text-align:left;font-family:inherit">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:14px;font-weight:700;color:#241B35">🛒 Grocery Budget</div><div style="font-size:12px;color:#9B6FE0;font-weight:600">View →</div></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px"><div style="font-size:20px;font-weight:800;color:#241B35">€{{ grocerySpent }}</div><div style="font-size:13px;font-weight:700;color:#F0B429">€{{ groceryRemaining }} left</div></div>
+            <div style="height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden"><div style="height:100%;background:linear-gradient(to right,#E8677D,#9B6FE0);border-radius:4px;width:{{ groceryPct }}%"></div></div>
+          </button>
+        </div>
+        </sc-if>
+
+        <div style="padding:16px 18px 28px">
+          <div style="font-size:14px;font-weight:700;color:#241B35;margin-bottom:12px">Spending by category</div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:16px">
+            <sc-for list="{{ spendCats }}" as="c" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+                <div style="width:80px;font-size:12px;color:#8A8296">{{ c.label }}</div>
+                <div style="flex:1;height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden"><div style="height:100%;background:{{ c.color }};border-radius:4px;width:{{ c.pct }}%"></div></div>
+                <div style="font-size:12px;font-weight:700;color:#241B35;min-width:44px;text-align:right">€{{ c.amountFmt }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- BILLS TAB -->
+      <sc-if value="{{ tabBills }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#FAF7F5">
+        <div style="padding:14px 18px 10px;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E8E1DC">
+          <div style="font-size:21px;font-weight:800;color:#241B35;flex:1">{{ billsTabTitle }}</div>
+          <button onClick="{{ openModalScanBill }}" style="background:#F3ECFA;border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:12px;font-weight:700;color:#9B6FE0;font-family:inherit;margin-right:6px">📷 Scan</button>
+          <button onClick="{{ openModalAddBill }}" style="background:linear-gradient(135deg,#E8677D,#9B6FE0);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:700;color:#fff;font-family:inherit">+ Add</button>
+        </div>
+        <div style="padding:10px 18px 6px;flex-shrink:0"><div style="display:flex;background:#F1ECE8;border-radius:10px;padding:3px">
+          <button onClick="{{ setBillsUpcoming }}" style="flex:1;padding:9px;border-radius:8px;border:none;background:{{ billsUpcomingBg }};font-size:13px;font-weight:600;color:#241B35;cursor:pointer;font-family:inherit">Upcoming ({{ upcomingCount }})</button>
+          <button onClick="{{ setBillsPaid }}" style="flex:1;padding:9px;border-radius:8px;border:none;background:{{ billsPaidBg }};font-size:13px;font-weight:600;color:#241B35;cursor:pointer;font-family:inherit">Paid</button>
+        </div></div>
+        <div style="flex:1;overflow-y:auto;padding:0 18px 16px">
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden">
+            <sc-for list="{{ visibleBillRows }}" as="b" hint-placeholder-count="3">
+              <button onClick="{{ b.onOpen }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;background:transparent;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;text-align:left;font-family:inherit">
+                <div style="width:44px;height:44px;border-radius:13px;background:rgba(155,111,224,.14);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">{{ b.icon }}</div>
+                <div style="flex:1"><div style="font-size:14.5px;font-weight:700;color:#241B35">{{ b.name }}</div><div style="font-size:12px;color:#8A8296">{{ b.date }} · {{ b.catLabel }}</div></div>
+                <div style="text-align:right"><div style="font-size:15px;font-weight:800;color:#241B35">€{{ b.amount }}</div><div style="font-size:11.5px;font-weight:600;color:#9B6FE0">{{ b.daysLabel }}</div></div>
+                <span style="color:#B0A9BC;font-size:16px;margin-left:2px">›</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- GROCERY TAB -->
+      <sc-if value="{{ tabGrocery }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#FAF7F5">
+        <div style="padding:14px 18px 10px;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E8E1DC">
+          <div style="font-size:21px;font-weight:800;color:#241B35;flex:1">Grocery</div>
+          <button onClick="{{ openModalAddGrocery }}" style="background:linear-gradient(135deg,#E8677D,#9B6FE0);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:700;color:#fff;font-family:inherit">+ Add</button>
+        </div>
+        <sc-if value="{{ hasFamily }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:10px 18px 0;flex-shrink:0"><div style="display:inline-flex;background:#F1ECE8;border-radius:50px;padding:3px">
+          <button onClick="{{ setPersonalMode }}" style="padding:6px 13px;border-radius:50px;background:{{ personalPillBgLight }};border:none;cursor:pointer;font-family:inherit"><span style="font-size:12px;font-weight:700;color:{{ personalPillColorLight }}">👤 My spending</span></button>
+          <button onClick="{{ setFamilyMode }}" style="padding:6px 13px;border-radius:50px;background:{{ familyPillBgLight }};border:none;cursor:pointer;font-family:inherit"><span style="font-size:12px;font-weight:700;color:{{ familyPillColorLight }}">👨‍👩‍👧 {{ familyLabel }}</span></button>
+        </div></div>
+        </sc-if>
+        <div style="flex:1;overflow-y:auto;padding:14px 18px 20px">
+
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+            <button onClick="{{ groceryPrevMonth }}" style="width:38px;height:38px;border-radius:12px;background:#F3ECFA;border:none;cursor:pointer;font-size:16px;color:#9B6FE0;flex-shrink:0">‹</button>
+            <div style="flex:1;text-align:center;font-size:15px;font-weight:800;color:#241B35;display:flex;align-items:center;justify-content:center;gap:6px">{{ groceryMonthLabel }} <span style="font-size:11px;color:#8A8296">▾</span></div>
+            <button onClick="{{ groceryNextMonth }}" style="width:38px;height:38px;border-radius:12px;background:{{ groceryNextBg }};border:none;cursor:pointer;font-size:16px;color:#9B6FE0;flex-shrink:0">›</button>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;transform:{{ groceryPulseScale }};transition:transform .28s cubic-bezier(.34,1.56,.64,1)">
+            <div style="width:52px;height:52px;border-radius:50%;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👛</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12px;color:#8A8296;margin-bottom:2px">Spent of €{{ groceryBudget }} budget</div>
+              <div style="font-size:24px;font-weight:800;color:#241B35;margin-bottom:8px">€{{ groceryViewSpent }}</div>
+              <div style="height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden"><div style="height:100%;background:#9B6FE0;border-radius:4px;width:{{ groceryViewPct }}%;transition:width .5s cubic-bezier(.34,1.56,.64,1)"></div></div>
+            </div>
+            <button onClick="{{ openModalEditBudget }}" style="background:#F3ECFA;border:none;border-radius:50px;padding:9px 14px;color:#9B6FE0;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0">Edit budget</button>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:16px;margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div style="font-size:11.5px;font-weight:700;color:#241B35;text-transform:uppercase;letter-spacing:.5px">Spend over time</div>
+            </div>
+            <div style="font-size:14px;font-weight:800;color:#9B6FE0;margin-bottom:14px">Avg €{{ groceryAvgMonthly }}/mo</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;display:flex;align-items:flex-end;gap:8px;height:120px">
+                <sc-for list="{{ chartBars }}" as="cb" hint-placeholder-count="5">
+                  <button onClick="{{ cb.onClick }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:inherit;height:100%;justify-content:flex-end">
+                    <div style="width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:{{ cb.color }};height:{{ cb.heightPct }}%;transition:height .5s cubic-bezier(.34,1.56,.64,1),background .2s;min-height:4px"></div>
+                    <div style="font-size:9.5px;color:{{ cb.labelColor }};font-weight:{{ cb.labelWeight }}">{{ cb.label }}</div>
+                  </button>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-direction:column;justify-content:space-between;height:120px;padding-bottom:16px">
+                <div style="font-size:9.5px;color:#8A8296">€{{ groceryAxisMax }}</div>
+                <div style="font-size:9.5px;color:#8A8296">€{{ groceryAxisMid }}</div>
+                <div style="font-size:9.5px;color:#8A8296">€0</div>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{ groceryIsCurrent }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:9px;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:14px">🛒</div><div style="font-size:14.5px;font-weight:700;color:#241B35">Shopping list</div></div>
+            <button onClick="{{ openModalAddGrocery }}" style="background:#F3ECFA;border:none;border-radius:50px;padding:7px 13px;color:#9B6FE0;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">+ Add item</button>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden;margin-bottom:16px">
+            <sc-for list="{{ groceryItemRows }}" as="i" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #F1ECE8">
+                <div onClick="{{ i.onToggle }}" style="width:20px;height:20px;border-radius:6px;border:2px solid {{ i.checkColor }};background:{{ i.checkBg }};cursor:pointer;flex-shrink:0"></div>
+                <div style="flex:1;font-size:14px;font-weight:500;color:#241B35;text-decoration:{{ i.strike }}">{{ i.name }}</div>
+                <div style="font-size:14px;color:#241B35">€{{ i.price }}</div>
+                <button onClick="{{ i.onDelete }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px;padding:0 2px">×</button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:9px;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:14px">🛍️</div><div style="font-size:14.5px;font-weight:700;color:#241B35">Recent purchases</div></div>
+            <div style="font-size:12.5px;color:#9B6FE0;font-weight:700">See all</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden;margin-bottom:16px">
+            <sc-for list="{{ groceryPurchaseRows }}" as="p" hint-placeholder-count="1">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #F1ECE8">
+                <div style="width:34px;height:34px;border-radius:50%;background:#FBF1E6;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🍌</div>
+                <div style="flex:1"><div style="font-size:14px;font-weight:500;color:#241B35">{{ p.name }}</div><div style="font-size:12px;color:#8A8296">{{ p.date }}</div></div>
+                <div style="font-size:14px;color:#241B35;font-weight:700">€{{ p.price }}</div>
+                <span style="color:#B0A9BC;font-size:15px">›</span>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:9px;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:14px">🕐</div><div style="font-size:14.5px;font-weight:700;color:#241B35">History</div></div>
+            <div style="font-size:12.5px;color:#9B6FE0;font-weight:700">See all</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden">
+            <sc-for list="{{ groceryHistoryRows }}" as="h" hint-placeholder-count="3">
+              <sc-if value="{{ h.showYear }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:10px 15px 4px;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px">{{ h.year }}</div>
+              </sc-if>
+              <div onClick="{{ h.onView }}" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #F1ECE8;cursor:pointer;background:{{ h.bg }}">
+                <div style="flex:1;font-size:13.5px;font-weight:600;color:#241B35">{{ h.month }}</div>
+                <div style="font-size:13.5px;font-weight:700;color:#241B35">€{{ h.spent }}</div>
+                <button onClick="{{ h.onDelete }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px">×</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- PROFILE TAB -->
+      <sc-if value="{{ tabProfile }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;overflow-y:auto;background:#FAF7F5">
+        <div style="background:linear-gradient(135deg,#2B2440 0%,#6B3F9E 60%,#E8677D 140%);padding:22px 20px 26px">
+          <div style="display:flex;align-items:center;gap:13px;margin-bottom:16px">
+            <div style="width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:26px">{{ profile.avatar }}</div>
+            <div style="flex:1"><div style="font-size:16px;font-weight:800;color:#fff">{{ profile.name }}</div><div style="font-size:12px;color:rgba(255,255,255,.7)">{{ profile.email }}</div></div>
+            <button onClick="{{ goSectionEdit }}" style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);border:none;cursor:pointer;color:#fff;font-size:14px">✏️</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <button onClick="{{ goSectionIncome }}" style="background:rgba(255,255,255,.14);border:none;border-radius:11px;padding:9px 6px;text-align:center;cursor:pointer"><div style="font-size:12px;font-weight:800;color:#fff">€{{ totalIncomeFmt }}</div><div style="font-size:10px;color:rgba(255,255,255,.65)">Income</div></button>
+            <button onClick="{{ goSectionExpenses }}" style="background:rgba(255,255,255,.14);border:none;border-radius:11px;padding:9px 6px;text-align:center;cursor:pointer"><div style="font-size:12px;font-weight:800;color:#fff">€{{ totalExpensesFmt }}</div><div style="font-size:10px;color:rgba(255,255,255,.65)">Expenses</div></button>
+            <button onClick="{{ goSectionLoans }}" style="background:rgba(255,255,255,.14);border:none;border-radius:11px;padding:9px 6px;text-align:center;cursor:pointer"><div style="font-size:12px;font-weight:800;color:#fff">€{{ totalDebtFmt }}</div><div style="font-size:10px;color:rgba(255,255,255,.65)">Debt</div></button>
+          </div>
+        </div>
+        <div style="padding:16px 18px 28px">
+          <sc-if value="{{ noFamily }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ openFamilyGateFn }}" style="width:100%;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#2B2440,#6B3F9E);border:none;border-radius:16px;padding:16px;margin-bottom:16px;cursor:pointer;text-align:left;font-family:inherit">
+            <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:20px">👨‍👩‍👧</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:2px">Set up a Family Account</div><div style="font-size:12px;color:rgba(255,255,255,.7)">Join with a code or create one</div></div>
+            <span style="color:#fff">→</span>
+          </button>
+          </sc-if>
+          <sc-if value="{{ hasFamily }}" hint-placeholder-val="{{ false }}">
+          <div style="background:linear-gradient(135deg,#2B2440,#6B3F9E);border-radius:16px;padding:14px 16px;margin-bottom:16px">
+            <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Current view</div>
+            <div style="display:flex;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;gap:3px;margin-bottom:10px">
+              <button onClick="{{ setPersonalMode }}" style="flex:1;padding:9px;border-radius:9px;background:{{ personalPillBg }};border:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:{{ personalPillColor }};transition:background .2s,color .2s">👤 Personal</button>
+              <button onClick="{{ setFamilyMode }}" style="flex:1;padding:9px;border-radius:9px;background:{{ familyPillBg }};border:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:{{ familyPillColor }};transition:background .2s,color .2s">👨‍👩‍👧 {{ familyLabel }}</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)">
+              <div style="font-size:12px;color:rgba(255,255,255,.75)">Join code: <strong style="color:#fff;letter-spacing:2px">{{ profile.joinCode }}</strong></div>
+              <button onClick="{{ goSectionMembers }}" style="background:rgba(255,255,255,.14);border:none;border-radius:20px;padding:6px 12px;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">👨‍👩‍👧 {{ memberCount }} members →</button>
+            </div>
+          </div>
+          </sc-if>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden;margin-bottom:16px">
+            <button onClick="{{ goSectionIncome }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">💼</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">My Income</div><span style="color:#8A8296">→</span></button>
+            <button onClick="{{ goSectionExpenses }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">💸</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">My Expenses</div><span style="background:#F3ECFA;color:#9B6FE0;font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px">{{ receiptCount }} receipts</span></button>
+            <button onClick="{{ goSectionLoans }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">💳</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">My Loans</div><span style="color:#8A8296">→</span></button>
+            <button onClick="{{ goSectionGoals }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">🎯</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">Savings Goals</div><span style="color:#8A8296">→</span></button>
+            <button onClick="{{ goSectionBudget }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">📊</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">Budget by category</div><span style="color:#8A8296">→</span></button>
+            <button onClick="{{ goSectionBanks }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;border-bottom:1px solid #F1ECE8;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">🏦</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">Bank accounts</div><span style="color:#8A8296">{{ bankCount }} →</span></button>
+            <sc-if value="{{ hasBusiness }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ setBusinessMode }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">💼</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">Business Account</div><span style="color:#8A8296">→</span></button>
+            </sc-if>
+            <sc-if value="{{ noBusiness }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ openBusinessGateFn }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:none;border:none;cursor:pointer;width:100%;text-align:left;font-family:inherit"><span style="font-size:18px">💼</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">+ Add Business Account</div><span style="color:#8A8296">→</span></button>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- PROFILE SECTIONS -->
+      <sc-if value="{{ inSection }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#FAF7F5">
+        <div style="padding:14px 18px;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E8E1DC">
+          <button onClick="{{ closeSectionFn }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-family:inherit;font-size:18px">←</button>
+          <div style="flex:1;font-size:16px;font-weight:700;color:#241B35">{{ sectionTitle }}</div>
+          <sc-if value="{{ sectionHasAdd }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sectionAddAction }}" style="background:linear-gradient(135deg,#E8677D,#9B6FE0);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:700;color:#fff;font-family:inherit">+ Add</button></sc-if>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:16px 18px 28px">
+
+          <sc-if value="{{ sectionIncome }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ incomeRows }}" as="i" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #E8E1DC;border-radius:14px;margin-bottom:8px">
+              <div style="flex:1"><div style="font-size:14px;font-weight:600;color:#241B35">{{ i.source }}</div><div style="font-size:12px;color:#8A8296">{{ i.date }}</div></div>
+              <div style="font-size:14px;font-weight:700;color:#22B37D">€{{ i.amount }}</div>
+              <button onClick="{{ i.onDelete }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px">×</button>
+            </div>
+          </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ sectionExpenses }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ expenseRows }}" as="e" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #E8E1DC;border-radius:14px;margin-bottom:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:{{ e.catColor }};flex-shrink:0"></div>
+              <div style="flex:1"><div style="font-size:14px;font-weight:600;color:#241B35">{{ e.name }}</div><div style="font-size:12px;color:#8A8296">{{ e.date }} · {{ e.catLabel }}{{ e.receiptTag }}</div></div>
+              <div style="font-size:14px;font-weight:700;color:#E8677D">−€{{ e.amount }}</div>
+              <button onClick="{{ e.onDelete }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px">×</button>
+            </div>
+          </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ sectionLoans }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ loanRows }}" as="l" hint-placeholder-count="1">
+            <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:16px;margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px"><div style="font-size:14px;font-weight:700;color:#241B35">{{ l.name }}</div><button onClick="{{ l.onDelete }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px">×</button></div>
+              <div style="font-size:12px;color:#8A8296;margin-bottom:10px">{{ l.lender }} · €{{ l.monthly }}/mo</div>
+              <div style="height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden;margin-bottom:8px"><div style="height:100%;background:#9B6FE0;border-radius:4px;width:{{ l.pct }}%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#8A8296"><span>€{{ l.paid }} paid</span><span>€{{ l.remaining }} left</span></div>
+            </div>
+          </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ sectionGoals }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ openPlanSavingsFn }}" style="width:100%;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#2B2440,#6B3F9E);border:none;border-radius:14px;padding:13px 15px;margin-bottom:14px;cursor:pointer;text-align:left;font-family:inherit">
+            <div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🌱</div>
+            <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:#fff">Plan my savings</div><div style="font-size:11.5px;color:rgba(255,255,255,.65)">See how long to reach your goal</div></div>
+            <span style="color:rgba(255,255,255,.7);font-size:14px">→</span>
+          </button>
+          <sc-for list="{{ goalRows }}" as="g" hint-placeholder-count="2">
+            <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:12px">
+              <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;flex-shrink:0"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ g.imgId }}" src="{{ g.imgSrc }}" shape="rounded" radius="12" placeholder="photo"></x-import></div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <button onClick="{{ g.onEdit }}" style="background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;font-size:14px;font-weight:700;color:#241B35">{{ g.name }}</button>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <button onClick="{{ g.onEdit }}" style="background:none;border:none;cursor:pointer;color:#9B6FE0;font-size:12px;font-weight:700;font-family:inherit">Edit</button>
+                    <button onClick="{{ g.onDelete }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px">×</button>
+                  </div>
+                </div>
+                <div style="height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden;margin-bottom:8px"><div style="height:100%;background:#22B37D;border-radius:4px;width:{{ g.pct }}%"></div></div>
+                <div style="font-size:12.5px;color:#8A8296">€{{ g.saved }} of €{{ g.target }}</div>
+              </div>
+            </div>
+          </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ sectionBudget }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:16px;margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+              <div style="font-size:24px;font-weight:800;color:#241B35">€{{ totalExpensesFmt }} <span style="font-size:12.5px;color:#8A8296;font-weight:400">of €{{ monthlyBudget }}</span></div>
+              <button onClick="{{ openModalEditPersonalBudget }}" style="background:none;border:none;color:#9B6FE0;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Edit budget</button>
+            </div>
+            <div style="height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden"><div style="height:100%;background:linear-gradient(to right,#E8677D,#9B6FE0);border-radius:4px;width:{{ personalBudgetPct }}%"></div></div>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Category budgets</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ catBudgetRows }}" as="cb" hint-placeholder-count="6">
+              <div style="background:#fff;border:1px solid #E8E1DC;border-radius:14px;padding:13px 15px">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+                  <div style="width:32px;height:32px;border-radius:9px;background:{{ cb.tint }};display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">{{ cb.icon }}</div>
+                  <div style="flex:1;font-size:13.5px;font-weight:700;color:#241B35">{{ cb.label }}</div>
+                  <button onClick="{{ cb.onEdit }}" style="background:none;border:none;color:#9B6FE0;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Edit</button>
+                </div>
+                <div style="height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden;margin-bottom:6px"><div style="height:100%;background:{{ cb.color }};border-radius:4px;width:{{ cb.pct }}%"></div></div>
+                <div style="font-size:11.5px;color:#8A8296">€{{ cb.spentFmt }} of €{{ cb.budgetFmt }}</div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ sectionBanks }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ bankRows }}" as="bk" hint-placeholder-count="1">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #E8E1DC;border-radius:14px;margin-bottom:8px"><span style="font-size:18px">🏦</span><div style="flex:1;font-size:14px;font-weight:600;color:#241B35">{{ bk.name }}</div><span style="font-size:11px;color:#22B37D;font-weight:700">Connected</span></div>
+          </sc-for>
+          <button onClick="{{ connectBankFn }}" style="width:100%;padding:13px;border-radius:14px;border:1.5px dashed #E8E1DC;background:none;color:#9B6FE0;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit">+ Connect a bank</button>
+          </sc-if>
+
+          <sc-if value="{{ sectionMembers }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#F3ECFA;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center">
+            <div style="font-size:11px;color:#8A8296;margin-bottom:6px">Family join code</div>
+            <div style="font-size:24px;font-weight:900;color:#9B6FE0;letter-spacing:4px">{{ profile.joinCode }}</div>
+          </div>
+          <sc-for list="{{ memberRows }}" as="m" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #E8E1DC;border-radius:14px;margin-bottom:8px">
+              <div style="width:38px;height:38px;border-radius:12px;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:19px">{{ m.avatar }}</div>
+              <div style="flex:1"><div style="font-size:14px;font-weight:600;color:#241B35">{{ m.name }}</div><div style="font-size:11.5px;color:#8A8296">{{ m.role }}</div></div>
+              <sc-if value="{{ m.canDelete }}" hint-placeholder-val="{{ false }}"><button onClick="{{ m.onDelete }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px">×</button></sc-if>
+            </div>
+          </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ sectionEdit }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:16px;margin-bottom:14px">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+              <sc-for list="{{ avatarOptions }}" as="a" hint-placeholder-count="6">
+                <button onClick="{{ a.onClick }}" style="width:40px;height:40px;border-radius:12px;background:{{ a.bg }};border:2px solid {{ a.border }};font-size:20px;cursor:pointer">{{ a.emoji }}</button>
+              </sc-for>
+            </div>
+            <label style="display:block;font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Full Name</label>
+            <input onChange="{{ onProfileNameChange }}" defaultValue="{{ profile.name }}" style="width:100%;background:#FAF7F5;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px"/>
+          </div>
+          <button onClick="{{ saveProfileFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Profile</button>
+          </sc-if>
+
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- BILL DETAIL -->
+      <sc-if value="{{ inBillDetail }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#FAF7F5">
+        <div style="padding:14px 18px;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E8E1DC">
+          <button onClick="{{ closeBillDetail }}" style="background:none;border:none;cursor:pointer;color:#8A8296;font-size:18px">←</button>
+          <div style="width:32px;height:32px;border-radius:10px;background:rgba(155,111,224,.14);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">{{ billDetail.icon }}</div>
+          <div style="flex:1;font-size:16px;font-weight:700;color:#241B35">{{ billDetail.name }}</div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:18px">
+          <div style="background:linear-gradient(135deg,#2B2440,#6B3F9E);border-radius:16px;padding:22px;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:18px">
+            <div style="width:88px;height:88px;border-radius:50%;background:conic-gradient(#22B37D {{ billDetail.paidDeg }}deg, rgba(255,255,255,.18) 0deg);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <div style="width:66px;height:66px;border-radius:50%;background:#2B2440;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                <div style="font-size:16px;font-weight:900">{{ billDetail.paidPct }}%</div>
+                <div style="font-size:9px;opacity:.7">paid</div>
+              </div>
+            </div>
+            <div style="flex:1">
+              <div style="font-size:28px;font-weight:900;margin-bottom:2px">€{{ billDetail.amount }}</div>
+              <div style="font-size:12.5px;opacity:.8;margin-bottom:8px">{{ billDetail.catLabel }} · {{ billDetail.date }}</div>
+              <div style="display:inline-block;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.16);font-size:11px;font-weight:700">{{ billDetail.statusLabel }}</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+            <div style="background:#fff;border:1px solid #E8E1DC;border-radius:14px;padding:12px"><div style="font-size:10.5px;color:#8A8296;margin-bottom:3px">Paid so far</div><div style="font-size:15px;font-weight:800;color:#22B37D">€{{ billDetail.paidAmount }}</div></div>
+            <div style="background:#fff;border:1px solid #E8E1DC;border-radius:14px;padding:12px"><div style="font-size:10.5px;color:#8A8296;margin-bottom:3px">Remaining</div><div style="font-size:15px;font-weight:800;color:#241B35">€{{ billDetail.remaining }}</div></div>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Bill photo</div>
+          <div style="width:100%;height:160px;border-radius:14px;overflow:hidden;margin-bottom:16px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ billDetail.photoId }}" shape="rect" radius="14" placeholder="Drop bill photo"></x-import></div>
+
+          <sc-if value="{{ billDetail.hasPayments }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Payment history</div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden;margin-bottom:16px">
+            <sc-for list="{{ billDetail.paymentRows }}" as="p" hint-placeholder-count="1">
+              <div style="padding:12px 14px;border-bottom:1px solid #F1ECE8">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px"><div style="font-size:13.5px;font-weight:700;color:#241B35">{{ p.payer }}</div><div style="font-size:13.5px;font-weight:700;color:#22B37D">€{{ p.amount }}</div></div>
+                <div style="font-size:11.5px;color:#8A8296">{{ p.date }}</div>
+                <sc-if value="{{ p.hasNotes }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:#241B35;margin-top:4px">{{ p.notes }}</div></sc-if>
+                <sc-if value="{{ p.hasEvidence }}" hint-placeholder-val="{{ false }}"><div style="width:100%;height:100px;border-radius:10px;overflow:hidden;margin-top:8px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ p.evidenceId }}" shape="rect" radius="10" placeholder="Payment evidence"></x-import></div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ billNotPaid }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ openPayModal }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:10px">{{ billDetail.payCta }}</button>
+          </sc-if>
+          <button onClick="{{ billDetail.onDelete }}" style="width:100%;padding:12px;border-radius:13px;border:none;background:#FBE7EB;color:#E8677D;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Delete Bill</button>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- BUSINESS -->
+      <sc-if value="{{ inBusiness }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#FAF7F5">
+        <div style="padding:14px 18px;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E8E1DC">
+          <button onClick="{{ closeBusinessFn }}" style="background:none;border:none;cursor:pointer;font-size:20px;color:#241B35">←</button>
+          <div style="font-size:17px;font-weight:800;color:#241B35">💼 Business</div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:16px 18px 28px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+            <button onClick="{{ bizPrevMonthFn }}" style="width:38px;height:38px;border-radius:12px;background:#F3ECFA;border:none;cursor:pointer;font-size:16px;color:#9B6FE0;flex-shrink:0">‹</button>
+            <div style="flex:1;text-align:center;font-size:15px;font-weight:800;color:#241B35">{{ bizMonthLabel }}</div>
+            <button onClick="{{ bizNextMonthFn }}" style="width:38px;height:38px;border-radius:12px;background:{{ bizNextBg }};border:none;cursor:pointer;font-size:16px;color:#9B6FE0;flex-shrink:0">›</button>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:16px;margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:15px;font-weight:700;color:#241B35">Overview</div><div style="font-size:12px;color:#8A8296">{{ bizMonthLabel }}</div></div>
+            <div style="display:flex;gap:14px;margin-bottom:14px">
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="width:26px;height:26px;border-radius:50%;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9B6FE0">↓</div><div style="font-size:11.5px;color:#8A8296">Expenses</div></div>
+                <div style="font-size:17px;font-weight:800;color:#241B35">€{{ businessOverviewExpFmt }}</div>
+              </div>
+              <div style="width:1px;background:#F1ECE8"></div>
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="width:26px;height:26px;border-radius:50%;background:#E7F7EF;display:flex;align-items:center;justify-content:center;font-size:12px;color:#22B37D">↑</div><div style="font-size:11.5px;color:#8A8296">Income</div></div>
+                <div style="font-size:17px;font-weight:800;color:#241B35">€{{ businessOverviewIncFmt }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:14.5px;font-weight:700;color:#241B35">Expenses</div></div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden;margin-bottom:18px">
+            <sc-if value="{{ bizIsCurrent }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ businessExpenseRows }}" as="e" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #F1ECE8">
+                <div style="flex:1"><div style="font-size:13.5px;font-weight:600;color:#241B35">{{ e.name }}</div><div style="font-size:11.5px;color:#8A8296">{{ e.date }}</div></div>
+                <div style="font-size:13.5px;font-weight:700;color:#241B35">€{{ e.amount }}</div>
+              </div>
+            </sc-for>
+            </sc-if>
+            <sc-if value="{{ bizIsCurrent }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:14px 15px;font-size:13px;color:#8A8296">No individual entries stored for this month — total shown above.</div>
+            </sc-if>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:14.5px;font-weight:700;color:#241B35">Income</div></div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden;margin-bottom:18px">
+            <sc-if value="{{ bizIsCurrent }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ businessIncomeRows }}" as="i" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #F1ECE8">
+                <div style="flex:1"><div style="font-size:13.5px;font-weight:600;color:#241B35">{{ i.source }}</div><div style="font-size:11.5px;color:#8A8296">{{ i.date }}</div></div>
+                <div style="font-size:13.5px;font-weight:700;color:#22B37D">+€{{ i.amount }}</div>
+              </div>
+            </sc-for>
+            </sc-if>
+            <sc-if value="{{ bizIsCurrent }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:14px 15px;font-size:13px;color:#8A8296">No individual entries stored for this month — total shown above.</div>
+            </sc-if>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:14.5px;font-weight:700;color:#241B35">History</div></div>
+          <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden;margin-bottom:18px">
+            <sc-for list="{{ businessHistoryRows }}" as="h" hint-placeholder-count="5">
+              <div onClick="{{ h.onView }}" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #F1ECE8;cursor:pointer;background:{{ h.bg }}">
+                <div style="flex:1;font-size:13.5px;font-weight:600;color:#241B35">{{ h.month }}</div>
+                <div style="text-align:right"><div style="font-size:12.5px;font-weight:700;color:#22B37D">+€{{ h.income }}</div><div style="font-size:11px;color:#E8677D">-€{{ h.expenses }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:14.5px;font-weight:700;color:#241B35">Business goals</div><button onClick="{{ openPlanSavingsFn }}" style="background:none;border:none;color:#9B6FE0;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit">+ Add</button></div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
+            <sc-for list="{{ businessGoalRows }}" as="g" hint-placeholder-count="1">
+              <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;overflow:hidden">
+                <div style="position:relative;width:100%;height:64px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ g.imgId }}" src="{{ g.imgSrc }}" shape="rect" placeholder="Add a photo for this goal"></x-import></div>
+                <div style="padding:13px 14px"><div style="font-size:14px;font-weight:700;color:#241B35;margin-bottom:2px">{{ g.name }}</div><div style="font-size:12px;color:#8A8296;margin-bottom:8px">€{{ g.saved }} of €{{ g.target }}</div>
+                  <div style="height:6px;background:#F1ECE8;border-radius:4px;overflow:hidden"><div style="height:100%;background:linear-gradient(to right,#E8677D,#9B6FE0);border-radius:4px;width:{{ g.pct }}%"></div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:14.5px;font-weight:700;color:#241B35">📈 Investment Ideas</div></div>
+          <sc-for list="{{ investIdeas }}" as="inv" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid #E8E1DC;border-radius:16px;padding:15px;margin-bottom:12px">
+              <div style="display:flex;gap:12px;margin-bottom:10px">
+                <div style="width:44px;height:44px;border-radius:12px;background:{{ inv.tint }};display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">{{ inv.icon }}</div>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px"><div style="font-size:14.5px;font-weight:700;color:#241B35">{{ inv.title }}</div><span style="font-size:10px;font-weight:700;color:{{ inv.riskColor }};background:{{ inv.riskBg }};padding:2px 8px;border-radius:20px">{{ inv.risk }}</span></div>
+                  <div style="font-size:12.5px;color:#8A8296;line-height:1.5">{{ inv.desc }}</div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:12px;color:#8A8296">Typical goal: <strong style="color:#241B35">€{{ inv.suggestedTarget }}</strong></div>
+                <button onClick="{{ inv.onSetGoal }}" style="background:#F3ECFA;border:none;border-radius:50px;padding:8px 14px;color:#9B6FE0;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">+ Set as goal</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- BOTTOM NAV -->
+      <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+      <div style="height:76px;border-top:1px solid #E8E1DC;display:flex;align-items:center;justify-content:space-around;background:#fff;flex-shrink:0">
+        <button onClick="{{ goHome }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:6px 12px;border-radius:14px;background:{{ navHomeBg }};transition:background .15s,transform .12s" style-active="transform:scale(0.88)"><span style="font-size:19px">🏠</span><span style="font-size:10px;color:{{ navHomeColor }};font-weight:600">Home</span></button>
+        <button onClick="{{ goBillsTab }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:6px 12px;border-radius:14px;background:{{ navBillsBg }};transition:background .15s,transform .12s" style-active="transform:scale(0.88)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ navBillsColor }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l3 3v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3V2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></svg><span style="font-size:10px;color:{{ navBillsColor }};font-weight:600">{{ navBillsLabel }}</span></button>
+        <button onClick="{{ openModalQuickAdd }}" style="width:52px;height:52px;border-radius:26px;background:linear-gradient(135deg,#E8677D,#9B6FE0);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(155,111,224,.45);margin-bottom:6px;transition:transform .12s" style-active="transform:scale(0.88)"><span style="color:#fff;font-size:24px;font-weight:300">+</span></button>
+        <button onClick="{{ goGroceryTab }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:6px 12px;border-radius:14px;background:{{ navGroceryBg }};transition:background .15s,transform .12s" style-active="transform:scale(0.88)"><span style="font-size:19px">🛒</span><span style="font-size:10px;color:{{ navGroceryColor }};font-weight:600">Grocery</span></button>
+        <button onClick="{{ goProfileTab }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:6px 12px;border-radius:14px;background:{{ navProfileBg }};transition:background .15s,transform .12s" style-active="transform:scale(0.88)"><span style="font-size:19px">👤</span><span style="font-size:10px;color:{{ navProfileColor }};font-weight:600">Profile</span></button>
+      </div>
+      </sc-if>
+
+      <!-- MODALS -->
+      <sc-if value="{{ anyModal }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;background:rgba(43,36,64,.5);z-index:200;display:flex;align-items:flex-end">
+        <div style="background:#FAF7F5;border-radius:24px 24px 0 0;width:100%;padding:16px 20px 36px;max-height:85%;overflow-y:auto;animation:slideUp .22s ease">
+          <div style="width:36px;height:4px;background:#E8E1DC;border-radius:4px;margin:0 auto 16px"></div>
+
+          <sc-if value="{{ modalQuickAdd }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Add</div>
+          <sc-for list="{{ quickAddOptions }}" as="q" hint-placeholder-count="6">
+            <button onClick="{{ q.onClick }}" style="display:flex;align-items:center;gap:13px;padding:14px;border-radius:14px;border:1px solid #E8E1DC;background:#fff;cursor:pointer;text-align:left;font-family:inherit;margin-bottom:9px;width:100%">
+              <sc-if value="{{ q.isBillIcon }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#241B35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l3 3v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3V2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></svg></sc-if>
+              <sc-if value="{{ q.isBillIcon }}" hint-placeholder-val="{{ true }}"><span style="font-size:19px">{{ q.icon }}</span></sc-if>
+              <span style="font-size:14px;font-weight:600;color:#241B35">{{ q.label }}</span>
+            </button>
+          </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ modalAddBill }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:17px;font-weight:800;color:#241B35">Add Bill</div><button onClick="{{ openModalScanBill }}" style="background:none;border:none;color:#9B6FE0;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit">📷 Scan instead</button></div>
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+            <div style="width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0;background:#F1ECE8"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ pendingLogoId }}" shape="rounded" radius="14" placeholder="Logo"></x-import></div>
+            <div style="flex:1;font-size:12px;color:#8A8296;line-height:1.4">Add the company logo (optional)</div>
+          </div>
+          <div style="margin-bottom:12px">
+            <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Bill photo</div>
+            <div style="width:100%;height:110px;border-radius:14px;overflow:hidden"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ pendingBillPhotoId }}" shape="rect" radius="14" placeholder="Add a photo of the bill"></x-import></div>
+          </div>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Bill name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftAmountChange }}" placeholder="Amount (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px">
+            <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="7">
+              <button onClick="{{ c.onClick }}" style="padding:7px 12px;border-radius:20px;border:1.5px solid {{ c.borderColor }};background:{{ c.bg }};color:{{ c.textColor }};font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <textarea onChange="{{ onDraftNotesChange }}" placeholder="Notes (optional)" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:13px;margin-bottom:16px;min-height:56px;resize:none;font-family:inherit"></textarea>
+          <button onClick="{{ submitAddBillFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Bill</button>
+          </sc-if>
+
+          <sc-if value="{{ modalAddIncome }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Add Income</div>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Source" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftAmountChange }}" placeholder="Amount (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitAddIncomeFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Income</button>
+          </sc-if>
+
+          <sc-if value="{{ modalAddExpense }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Add Expense</div>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Merchant" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftAmountChange }}" placeholder="Amount (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:12px"/>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px">
+            <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="7">
+              <button onClick="{{ c.onClick }}" style="padding:7px 12px;border-radius:20px;border:1.5px solid {{ c.borderColor }};background:{{ c.bg }};color:{{ c.textColor }};font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <button onClick="{{ submitAddExpenseFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Expense</button>
+          </sc-if>
+
+          <sc-if value="{{ modalAddLoan }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Add Loan</div>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Loan name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftAmountChange }}" placeholder="Total amount (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftExtraChange }}" placeholder="Monthly payment (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitAddLoanFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Loan</button>
+          </sc-if>
+
+          <sc-if value="{{ modalAddGoal }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">{{ goalModalTitle }}</div>
+          <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Picture</div>
+          <div style="width:100%;height:64px;border-radius:14px;overflow:hidden;margin-bottom:16px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ newGoalImgId }}" src="{{ newGoalImgSrc }}" shape="rect" radius="14" placeholder="Add a photo for this goal"></x-import></div>
+          <input onChange="{{ onDraftNameChange }}" defaultValue="{{ draftName }}" placeholder="Goal name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftAmountChange }}" defaultValue="{{ draftAmount }}" placeholder="Target (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitAddGoalFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">{{ goalModalSubmitLabel }}</button>
+          </sc-if>
+
+          <sc-if value="{{ modalAddGrocery }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Add Grocery Item</div>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Item name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftAmountChange }}" placeholder="Price (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitAddGroceryFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Item</button>
+          </sc-if>
+
+          <sc-if value="{{ modalEditBudget }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Adjust Grocery Budget</div>
+          <input onChange="{{ onDraftAmountChange }}" defaultValue="{{ groceryBudget }}" placeholder="Monthly budget (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitEditBudgetFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Budget</button>
+          </sc-if>
+
+          <sc-if value="{{ modalEditPersonalBudget }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Adjust Monthly Budget</div>
+          <input onChange="{{ onDraftAmountChange }}" defaultValue="{{ monthlyBudget }}" placeholder="Monthly budget (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitEditPersonalBudgetFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Budget</button>
+          </sc-if>
+
+          <sc-if value="{{ modalEditCatBudget }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">{{ editCatLabel }} Budget</div>
+          <input onChange="{{ onDraftAmountChange }}" defaultValue="{{ editCatCurrent }}" placeholder="Monthly budget (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitEditCatBudgetFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Budget</button>
+          </sc-if>
+
+          <sc-if value="{{ modalAddMember }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Add Family Member</div>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Full name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitAddMemberFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Add Member</button>
+          </sc-if>
+
+          <sc-if value="{{ modalFamilyGate }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:6px">Add a Family Account</div>
+          <div style="font-size:12.5px;color:#8A8296;margin-bottom:16px">Join an existing family with a code, or create a new one.</div>
+          <button onClick="{{ chooseFamilyGateJoin }}" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1.5px solid #E8E1DC;background:#fff;cursor:pointer;text-align:left;font-family:inherit;margin-bottom:10px;width:100%">
+            <div style="width:44px;height:44px;border-radius:13px;background:#FBF1E6;display:flex;align-items:center;justify-content:center;font-size:20px">🔑</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:700;color:#241B35;margin-bottom:2px">Join Family Account</div><div style="font-size:12px;color:#8A8296">Enter the code from your admin.</div></div>
+          </button>
+          <button onClick="{{ chooseFamilyGateCreate }}" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1.5px solid #E8E1DC;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%">
+            <div style="width:44px;height:44px;border-radius:13px;background:#F3ECFA;display:flex;align-items:center;justify-content:center;font-size:20px">👑</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:700;color:#241B35;margin-bottom:2px">Create Family Account</div><div style="font-size:12px;color:#8A8296">You'll be the admin. Get a join code.</div></div>
+          </button>
+          </sc-if>
+
+          <sc-if value="{{ modalFamilyGateJoin }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Join Family Account</div>
+          <input onChange="{{ onJoinCodeChange }}" placeholder="e.g. 4821" style="width:100%;text-align:center;letter-spacing:6px;font-size:22px;font-weight:800;color:#9B6FE0;background:#fff;border:2px solid #E8E1DC;border-radius:14px;padding:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitFamilyGateJoinFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Join Family Account</button>
+          </sc-if>
+
+          <sc-if value="{{ modalFamilyGateCreate }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">Create Family Account</div>
+          <input onChange="{{ onFamilyNameChange }}" placeholder="Family name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:16px"/>
+          <button onClick="{{ submitFamilyGateCreateFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Create Family Account</button>
+          </sc-if>
+
+          <sc-if value="{{ modalPayChoose }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:4px">Pay {{ billDetail.name }}</div>
+          <div style="font-size:12.5px;color:#8A8296;margin-bottom:16px">€{{ billDetail.remaining }} remaining</div>
+          <button onClick="{{ choosePayFull }}" style="width:100%;padding:15px;border-radius:14px;border:1.5px solid #E8E1DC;background:#fff;text-align:left;cursor:pointer;font-family:inherit;margin-bottom:10px">
+            <div style="font-size:14px;font-weight:700;color:#241B35;margin-bottom:2px">Pay full amount</div>
+            <div style="font-size:12px;color:#8A8296">€{{ billDetail.remaining }} · mark as fully paid</div>
+          </button>
+          <button onClick="{{ choosePayPartial }}" style="width:100%;padding:15px;border-radius:14px;border:1.5px solid #E8E1DC;background:#fff;text-align:left;cursor:pointer;font-family:inherit">
+            <div style="font-size:14px;font-weight:700;color:#241B35;margin-bottom:2px">Pay part of it</div>
+            <div style="font-size:12px;color:#8A8296">Log a partial payment and notify the family</div>
+          </button>
+          </sc-if>
+
+          <sc-if value="{{ modalPayFull }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:4px">Confirm Full Payment</div>
+          <div style="font-size:12.5px;color:#8A8296;margin-bottom:14px">€{{ billDetail.remaining }} · {{ billDetail.name }}</div>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Your name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Evidence (optional)</div>
+          <div style="width:100%;height:120px;border-radius:12px;overflow:hidden;margin-bottom:10px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ draftEvidenceId }}" shape="rect" radius="12" placeholder="Drop payment proof"></x-import></div>
+          <textarea onChange="{{ onDraftNotesChange }}" placeholder="Notes (optional)" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:13px;margin-bottom:16px;min-height:48px;resize:none;font-family:inherit"></textarea>
+          <button onClick="{{ submitPayFullFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Done</button>
+          </sc-if>
+
+          <sc-if value="{{ modalPayPartial }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:4px">Log Partial Payment</div>
+          <div style="font-size:12.5px;color:#8A8296;margin-bottom:14px">€{{ billDetail.remaining }} remaining · {{ billDetail.name }}</div>
+          <input onChange="{{ onDraftAmountChange }}" defaultValue="{{ billDetail.remaining }}" placeholder="Amount paid (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftNameChange }}" placeholder="Your name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Evidence (optional)</div>
+          <div style="width:100%;height:120px;border-radius:12px;overflow:hidden;margin-bottom:10px"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ draftEvidenceId }}" shape="rect" radius="12" placeholder="Drop payment proof"></x-import></div>
+          <textarea onChange="{{ onDraftNotesChange }}" placeholder="Notes (optional)" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:13px;margin-bottom:16px;min-height:48px;resize:none;font-family:inherit"></textarea>
+          <button onClick="{{ submitPayPartialFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Done — notify family</button>
+          </sc-if>
+
+          <sc-if value="{{ modalPlanSavingsForm }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:2px">Plan My Savings</div>
+          <div style="font-size:12.5px;color:#8A8296;margin-bottom:16px">We'll help you find how much you can save and for what.</div>
+
+          <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Ideas to save for</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+            <sc-for list="{{ planIdeaChips }}" as="idea" hint-placeholder-count="4">
+              <button onClick="{{ idea.onPick }}" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:50px;border:1.5px solid {{ idea.borderColor }};background:{{ idea.bg }};cursor:pointer;font-family:inherit">
+                <span style="font-size:14px">{{ idea.icon }}</span><span style="font-size:12.5px;font-weight:700;color:#241B35">{{ idea.label }}</span>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Goal</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+            <sc-for list="{{ planGoalOptions }}" as="pg" hint-placeholder-count="2">
+              <button onClick="{{ pg.onSelect }}" style="display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:12px;border:1.5px solid {{ pg.borderColor }};background:{{ pg.bg }};cursor:pointer;text-align:left;font-family:inherit;width:100%">
+                <div style="width:40px;height:40px;border-radius:10px;overflow:hidden;flex-shrink:0"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ pg.imgId }}" src="{{ pg.imgSrc }}" shape="rounded" radius="10" placeholder="photo"></x-import></div>
+                <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:#241B35">{{ pg.name }}</div><div style="font-size:11.5px;color:#8A8296">€{{ pg.saved }} of €{{ pg.target }}</div></div>
+                <div style="width:18px;height:18px;border-radius:50%;border:2px solid {{ pg.borderColor }};background:{{ pg.circleBg }};flex-shrink:0"></div>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="font-size:11.5px;color:#8A8296;margin-bottom:8px">or create a new goal:</div>
+          <div style="display:flex;gap:8px;margin-bottom:16px">
+            <input onChange="{{ onPlanNewNameChange }}" defaultValue="{{ planNewNameDefault }}" placeholder="Goal name" style="flex:1.4;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:13.5px"/>
+            <input onChange="{{ onPlanNewTargetChange }}" defaultValue="{{ planNewTargetDefault }}" placeholder="Target €" type="number" style="flex:1;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:13.5px"/>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Needs / mo</div>
+              <div style="display:inline-flex;align-items:center;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;gap:4px;width:100%">
+                <span style="font-size:13px;color:#241B35;font-weight:700">€</span>
+                <input onChange="{{ onPlanNeedsChange }}" defaultValue="{{ planNeedsDefault }}" type="number" style="border:none;font-size:14px;font-weight:700;color:#241B35;background:transparent;outline:none;width:100%;font-family:inherit"/>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Wants / mo</div>
+              <div style="display:inline-flex;align-items:center;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;gap:4px;width:100%">
+                <span style="font-size:13px;color:#241B35;font-weight:700">€</span>
+                <input onChange="{{ onPlanWantsChange }}" defaultValue="{{ planWantsDefault }}" type="number" style="border:none;font-size:14px;font-weight:700;color:#241B35;background:transparent;outline:none;width:100%;font-family:inherit"/>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#F3ECFA;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+            <span style="font-size:16px">💡</span>
+            <div style="font-size:12px;color:#241B35;flex:1">Based on your income, you could save about <strong>€{{ planSuggestedMonthly }}</strong>/month.</div>
+          </div>
+
+          <div style="font-size:11px;font-weight:700;color:#8A8296;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Monthly amount to save</div>
+          <div style="display:inline-flex;align-items:center;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;gap:4px;margin-bottom:18px;width:100%">
+            <span style="font-size:14px;color:#241B35;font-weight:700">€</span>
+            <input onChange="{{ onPlanMonthlyChange }}" defaultValue="{{ planMonthlyDefault }}" type="number" style="border:none;font-size:15px;font-weight:700;color:#241B35;background:transparent;outline:none;width:100%;font-family:inherit"/>
+          </div>
+          <button onClick="{{ calcPlanSavingsFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Calculate</button>
+          </sc-if>
+
+          <sc-if value="{{ modalPlanSavingsResult }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+            <div style="width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ planResult.imgId }}" src="{{ planResult.imgSrc }}" shape="rounded" radius="14" placeholder="photo"></x-import></div>
+            <div><div style="font-size:17px;font-weight:800;color:#241B35">{{ planResult.name }}</div><div style="font-size:12.5px;color:#8A8296">Saving €{{ planResult.monthly }}/month</div></div>
+          </div>
+
+          <div style="background:linear-gradient(135deg,#2B2440,#6B3F9E);border-radius:22px;padding:34px 22px;margin-bottom:14px;text-align:center;position:relative;overflow:hidden">
+            <div style="width:100%;height:100%;position:absolute;inset:0;background:conic-gradient(#22B37D {{ planResult.pctDeg }}deg,rgba(255,255,255,.08) 0deg);opacity:.18;transition:background 1s cubic-bezier(.34,1.56,.64,1)"></div>
+            <div style="position:relative;font-size:56px;font-weight:900;color:#fff;margin-bottom:4px;animation:popIn .45s cubic-bezier(.34,1.56,.64,1)">{{ planResult.months }}</div>
+            <div style="position:relative;font-size:14px;color:rgba(255,255,255,.75);font-weight:600">months to reach your goal</div>
+          </div>
+
+          <div style="height:8px;background:#F1ECE8;border-radius:4px;overflow:hidden;margin-bottom:14px"><div style="height:100%;background:linear-gradient(to right,#E8677D,#22B37D);border-radius:4px;width:{{ planResult.pct }}%;transition:width .7s cubic-bezier(.34,1.56,.64,1)"></div></div>
+
+          <div style="background:#F4F0FA;border-radius:14px;padding:16px;text-align:center;margin-bottom:20px"><div style="font-size:22px;font-weight:800;color:#241B35">€{{ planResult.remaining }}</div><div style="font-size:11.5px;color:#8A8296;font-weight:600;margin-top:3px">still needed to reach your goal</div></div>
+
+          <button onClick="{{ backPlanFormFn }}" style="width:100%;padding:13px;border-radius:13px;border:1px solid #E8E1DC;background:#fff;color:#241B35;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:10px">← Adjust</button>
+          <button onClick="{{ doneClose }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Done</button>
+          </sc-if>
+
+          <sc-if value="{{ modalScan }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:14px">{{ scanTitle }}</div>
+          <div style="height:220px;border-radius:18px;background:repeating-linear-gradient(135deg,#EFE9E3,#EFE9E3 10px,#F6F2EE 10px,#F6F2EE 20px);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:16px">
+            <div style="position:absolute;inset:16px;border:2px dashed #9B6FE0;border-radius:14px"></div>
+            <sc-if value="{{ scanning }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#8A8296;font-weight:600">Reading…</div></sc-if>
+            <sc-if value="{{ notScanning }}" hint-placeholder-val="{{ true }}"><div style="font-size:11px;color:#8A8296;font-family:monospace;text-align:center">camera viewfinder<br/>align document</div></sc-if>
+          </div>
+          <button onClick="{{ startScanFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#F0B429,#E8677D);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Capture</button>
+          </sc-if>
+
+          <sc-if value="{{ modalScanResult }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:17px;font-weight:800;color:#241B35;margin-bottom:4px">{{ scanResultTitle }}</div>
+          <div style="font-size:12.5px;color:#8A8296;margin-bottom:14px">Review the details and category before saving.</div>
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+            <div style="width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0;background:#F1ECE8"><x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="100%,100%" id="{{ pendingLogoId }}" shape="rounded" radius="14" placeholder="Logo"></x-import></div>
+            <div style="flex:1;font-size:12px;color:#8A8296;line-height:1.4">Add the company logo (optional)</div>
+          </div>
+          <input onChange="{{ onDraftNameChange }}" defaultValue="{{ draftName }}" placeholder="Name" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:10px"/>
+          <input onChange="{{ onDraftAmountChange }}" defaultValue="{{ draftAmount }}" placeholder="Amount (€)" type="number" style="width:100%;background:#fff;border:1px solid #E8E1DC;border-radius:10px;padding:11px 13px;color:#241B35;font-size:14px;margin-bottom:12px"/>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px">
+            <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="7">
+              <button onClick="{{ c.onClick }}" style="padding:7px 12px;border-radius:20px;border:1.5px solid {{ c.borderColor }};background:{{ c.bg }};color:{{ c.textColor }};font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <button onClick="{{ submitScanFn }}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#E8677D,#9B6FE0);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save</button>
+          </sc-if>
+
+          <button onClick="{{ closeModalFn }}" style="width:100%;padding:10px;background:none;border:none;color:#8A8296;font-size:13px;cursor:pointer;font-family:inherit;margin-top:10px">Cancel</button>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    screen:'splash', profile:null, viewMode:'personal', tab:'home',
+    profileSection:null, modal:null, subView:null, subViewId:null,
+    billsTab:'upcoming', onboardStep:'type', onboardChosen:null,
+    familyName:'', adminName:'', joinCodeInput:'',
+    draft:{name:'',amount:'',extra:'',category:'other',notes:''}, scanning:false, scanTarget:'expense',
+    groceryViewIndex:-1, isPreview:false, draftEvidenceId:'', pendingId:null,
+    personal:null, family:null, businessViewIndex:-1,
+  };
+
+  CATS = [
+    {k:'groceries',l:'Groceries',c:'#22B37D'},
+    {k:'transport',l:'Transport',c:'#9B6FE0'},
+    {k:'dining',l:'Dining',c:'#F0B429'},
+    {k:'utilities',l:'Utilities',c:'#E8677D'},
+    {k:'housing',l:'Housing',c:'#3E8FB0'},
+    {k:'work',l:'Work',c:'#2F6FE0'},
+    {k:'other',l:'Other',c:'#B24FA6'},
+  ];
+  BUDGET_CATS = [
+    {k:'groceries',l:'Groceries',icon:'🛒',c:'#22B37D',tint:'rgba(34,179,125,.15)'},
+    {k:'dining',l:'Dining',icon:'🍽️',c:'#F0B429',tint:'rgba(240,180,41,.18)'},
+    {k:'transport',l:'Transport',icon:'🚗',c:'#9B6FE0',tint:'rgba(155,111,224,.16)'},
+    {k:'travel',l:'Travel',icon:'✈️',c:'#3E8FB0',tint:'rgba(62,143,176,.16)'},
+    {k:'bills',l:'Bills',icon:'🧾',c:'#E8677D',tint:'rgba(232,103,125,.16)'},
+    {k:'shopping',l:'Shopping',icon:'🛍️',c:'#B24FA6',tint:'rgba(178,79,166,.16)'},
+    {k:'gifts',l:'Gifts',icon:'🎁',c:'#2F6FE0',tint:'rgba(47,111,224,.14)'},
+  ];
+  LOGO_COLORS = ['#E8677D','#9B6FE0','#22B37D','#F0B429','#3E8FB0','#2F6FE0','#B24FA6'];
+
+  constructor(props){
+    super(props);
+    this.state.personal = this.initData('personal');
+    this.state.family = this.initData('family');
+    this.state.business = this.initBusinessData();
+    const p=props||{};
+    if(p.initScreen) this.state.screen=p.initScreen;
+    if(p.initTab) this.state.tab=p.initTab;
+    if(p.initViewMode) this.state.viewMode=p.initViewMode;
+    if(p.initSubView) this.state.subView=p.initSubView;
+    if(p.initSubViewId) this.state.subViewId=p.initSubViewId;
+    if(p.initProfileSection) this.state.profileSection=p.initProfileSection;
+    if(p.initBillsTab) this.state.billsTab=p.initBillsTab;
+    if(p.initModal) this.state.modal=p.initModal;
+    if(p.initOnboardStep) this.state.onboardStep=p.initOnboardStep;
+    if(this.state.screen==='app' && !this.state.profile){
+      this.state.profile={name:'Alex',email:'alex@email.com',avatar:'👩🏾',accountType:'both',familyName:'The Tendo Family',joinCode:'4821'};
+    }
+  }
+
+  initData(kind){
+    if(kind==='personal') return {
+      bills:[
+        {id:1,name:'Electricity',amount:72.3,date:'May 17',daysUntil:3,status:'upcoming',urgent:true,category:'utilities',payments:[]},
+        {id:2,name:'Internet',amount:25,date:'May 20',daysUntil:6,status:'upcoming',urgent:false,category:'utilities',payments:[]},
+        {id:3,name:'Rent',amount:650,date:'May 25',daysUntil:15,status:'upcoming',urgent:false,category:'housing',payments:[]},
+        {id:4,name:'Phone',amount:35,date:'Apr 28',daysUntil:0,status:'paid',urgent:false,category:'utilities',payments:[{id:1,amount:35,payer:'Alex',notes:'Paid via app',evidenceId:'',date:'Apr 28'}]},
+      ],
+      incomes:[{id:1,source:'Salary',amount:2500,date:'May 2026'},{id:2,source:'Freelance',amount:700,date:'May 2026'}],
+      expenses:[
+        {id:1,name:'Albert Heijn',amount:24.6,date:'May 12',category:'groceries',receipt:true},
+        {id:2,name:'NS Trein',amount:8.4,date:'May 11',category:'transport',receipt:false},
+        {id:3,name:'Cafe Lunch',amount:14.5,date:'May 10',category:'dining',receipt:false},
+      ],
+      loans:[{id:1,name:'Student Loan',lender:'DUO',total:15000,paid:5000,monthly:300}],
+      savingsGoals:[{id:1,name:'Trip to Japan',saved:1500,target:3000,img:'uploads/pasted-1784024929241-0.png'},{id:2,name:'Emergency Fund',saved:800,target:2000,img:'uploads/pasted-1784025041763-0.png'}],
+      groceryItems:[{id:1,name:'Milk',price:1.5,checked:false},{id:2,name:'Eggs',price:2.1,checked:false},{id:3,name:'Bread',price:1.6,checked:true}],
+      groceryPurchases:[{id:101,name:'Bananas',date:'May 14',price:1.9}],
+      groceryHistory:[{id:1,month:'Apr 2026',spent:378},{id:2,month:'Mar 2026',spent:405},{id:3,month:'Feb 2026',spent:362},{id:4,month:'Jan 2026',spent:390}],
+      groceryBudget:400,
+      monthlyBudget:2200,
+      categoryBudgets:{groceries:400,dining:150,transport:120,travel:200,bills:900,shopping:100,gifts:50},
+      connectedBanks:[],
+    };
+    return {
+      bills:[
+        {id:101,name:'Family Rent',amount:1200,date:'May 25',daysUntil:15,status:'upcoming',urgent:false,category:'housing',payments:[]},
+        {id:102,name:'Electricity',amount:95.4,date:'May 17',daysUntil:3,status:'upcoming',urgent:true,category:'utilities',payments:[]},
+        {id:103,name:'Internet',amount:38,date:'May 22',daysUntil:8,status:'upcoming',urgent:false,category:'utilities',payments:[]},
+      ],
+      incomes:[{id:201,source:'Partner Salary',amount:2800,date:'May 2026'}],
+      expenses:[{id:301,name:'Grocery Shop',amount:87.4,date:'May 12',category:'groceries',receipt:true}],
+      loans:[{id:501,name:'Mortgage',lender:'ABN AMRO',total:220000,paid:45000,monthly:950}],
+      savingsGoals:[{id:401,name:'Family Vacation',saved:1200,target:4000,img:''}],
+      groceryItems:[{id:601,name:'Pasta',price:1.9,checked:false}],
+      groceryPurchases:[{id:701,name:'Weekly Shop',date:'May 13',price:87.4}],
+      groceryHistory:[{id:1,month:'Apr 2026',spent:710},{id:2,month:'Mar 2026',spent:680},{id:3,month:'Feb 2026',spent:740}],
+      groceryBudget:800,
+      monthlyBudget:3500,
+      categoryBudgets:{groceries:800,dining:300,transport:200,travel:400,bills:1400,shopping:200,gifts:100},
+      connectedBanks:[],
+      members:[{id:1,name:'Alex Tendo',avatar:'👩🏾',role:'Admin'},{id:2,name:'Marco Tendo',avatar:'👨🏼',role:'Member'}],
+    };
+  }
+  initBusinessData(){
+    return {
+      bills:[
+        {id:801,name:'Office Rent',amount:450,date:'May 20',daysUntil:6,status:'upcoming',urgent:false,category:'housing',payments:[]},
+        {id:802,name:'Software Subscriptions',amount:120,date:'May 18',daysUntil:4,status:'upcoming',urgent:true,category:'work',payments:[]},
+        {id:803,name:'Contractor Invoice',amount:675.6,date:'May 22',daysUntil:8,status:'upcoming',urgent:false,category:'work',payments:[]},
+      ],
+      incomes:[{id:901,source:'Client Payment',amount:850,date:'May 15'},{id:902,source:'Product Sales',amount:1645,date:'May 2026'}],
+      expenses:[
+        {id:1001,name:'Office Supplies',amount:64.2,date:'May 12',category:'shopping',receipt:false},
+        {id:1002,name:'Ad Campaign',amount:230,date:'May 9',category:'other',receipt:false},
+      ],
+      loans:[],
+      savingsGoals:[{id:1101,name:'Invest in New Equipment',saved:1230,target:5000,img:''}],
+      businessHistory:[
+        {id:1,month:'Apr 2026',expenses:812.4,income:2100},
+        {id:2,month:'Mar 2026',expenses:960,income:1780},
+        {id:3,month:'Feb 2026',expenses:704.5,income:1520},
+        {id:4,month:'Jan 2026',expenses:1105,income:2340},
+        {id:5,month:'Dec 2025',expenses:890,income:1950},
+      ],
+      groceryItems:[], groceryPurchases:[], groceryHistory:[],
+      groceryBudget:0, monthlyBudget:0,
+      categoryBudgets:{groceries:0,dining:0,transport:0,travel:0,bills:0,shopping:200,gifts:0},
+      connectedBanks:[], members:[],
+    };
+  }
+
+  data(){ return this.state[this.state.viewMode]; }
+  fmt(n){ return (+(n||0)).toFixed(2); }
+  catInfo(key){ return this.CATS.find(c=>c.k===key) || this.CATS[this.CATS.length-1]; }
+  greeting(){ const h=new Date().getHours(); return h<12?'Good morning':h<17?'Good afternoon':'Good evening'; }
+  billIconFor(name,category){
+    const n=(name||'').toLowerCase();
+    if(n.includes('electric')) return '⚡';
+    if(n.includes('rent')) return '🏠';
+    if(n.includes('internet')) return '📶';
+    const map={utilities:'💡',housing:'🏠',transport:'🚗',dining:'🍽️',work:'💼',other:'🧾'};
+    return map[category]||'🧾';
+  }
+  logoSrcFor(name){
+    const n=(name||'').toLowerCase();
+    if(n.includes('electric')) return './assets/logo-electricity.png';
+    if(n.includes('internet')) return './assets/logo-internet.png';
+    if(n.includes('rent')) return './assets/logo-rent.png';
+    return '';
+  }
+  logoColorFor(name){ let h=0; for(let i=0;i<(name||'').length;i++) h=(h*31+name.charCodeAt(i))>>>0; return this.LOGO_COLORS[h%this.LOGO_COLORS.length]; }
+  initialFor(name){ return (name||'?').trim().charAt(0).toUpperCase(); }
+
+  go(screen){ this.setState({screen, modal:null}); }
+  quickPersonal(){ this.setState({profile:{name:'Alex',email:'alex@email.com',avatar:'👩🏾',accountType:'personal',familyName:null,joinCode:null}, viewMode:'personal', screen:'app'}); }
+  explorePreview(){ this.setState({profile:{name:'Guest',email:'',avatar:'👩🏾',accountType:'personal',familyName:null,joinCode:null}, viewMode:'personal', screen:'app', isPreview:true}); }
+  guard(fn){ return ()=>{ if(this.state.isPreview){ this.setState({screen:'login'}); } else { fn(); } }; }
+  authDone(){
+    if(this.state.isPreview){
+      this.setState(s=>({profile:{...s.profile, name:this._name||s.profile.name||'Lisa', email:this._email||s.profile.email||'lisa@email.com'}, isPreview:false, screen:'app'}));
+      return;
+    }
+    this.setState({profile:{name:this._name||'Alex',email:this._email||'alex@email.com',avatar:'👩🏾',accountType:'personal',familyName:null,joinCode:null}, screen:'onboarding', onboardStep:'type', onboardChosen:null});
+  }
+  onNameChange=(e)=>{ this._name=e.target.value; }
+  onEmailChange=(e)=>{ this._email=e.target.value; }
+  logout(){ this.setState({screen:'splash', profile:null, tab:'home', profileSection:null, subView:null, modal:null, isPreview:false}); }
+  socialAuth(){ if(!this._name) this._name='Alex'; if(!this._email) this._email='alex@email.com'; this.authDone(); }
+
+  openFamilyGate(){ this.setState({modal:'family-gate'}); }
+  chooseFamilyGateJoin(){ this.setState({modal:'family-gate-join'}); }
+  chooseFamilyGateCreate(){ this.setState({modal:'family-gate-create'}); }
+  submitFamilyGateJoin=()=>{
+    const code=this.state.joinCodeInput||'4821';
+    this.setState(s=>({profile:{...s.profile, accountType: s.profile.accountType==='personal'?'both':(s.profile.accountType||'both'), familyName:s.profile.familyName||'The Family', joinCode:code}, viewMode:'family', modal:null}));
+  }
+  submitFamilyGateCreate=()=>{
+    const name=this.state.familyName||'My Family';
+    this.setState(s=>({profile:{...s.profile, accountType: s.profile.accountType==='personal'?'both':(s.profile.accountType||'both'), familyName:name, joinCode:'4821', isAdmin:true}, viewMode:'family', modal:null}));
+  }
+
+  chooseType(id){ this.setState({onboardChosen:id}); }
+  continueOnboard(){
+    const c=this.state.onboardChosen; if(!c) return;
+    if(c==='personal') this.finishOnboard({accountType:'personal'});
+    else this.setState({onboardStep:'family-choose'});
+  }
+  backOnboard(step){ this.setState({onboardStep:step}); }
+  onFamilyNameChange=(e)=>{ this.setState({familyName:e.target.value}); }
+  onAdminNameChange=(e)=>{ this.setState({adminName:e.target.value}); }
+  goCreateStep2(){ if(!this.state.familyName||!this.state.adminName) return; this.setState({onboardStep:'family-create2'}); }
+  onJoinCodeChange=(e)=>{ this.setState({joinCodeInput:e.target.value}); }
+  doJoin(){ this.finishOnboard({accountType:this.state.onboardChosen||'both', familyName:'The Family', isAdmin:false, joinCode: this.state.joinCodeInput||'4821'}); }
+  finishOnboard(extra){
+    this.setState(s=>({
+      profile:{...s.profile, accountType:'personal', familyName:null, joinCode:null, ...extra, joinCode: extra.joinCode || '4821'},
+      viewMode:(extra.accountType==='family'||extra.accountType==='both')?'family':'personal',
+      screen:'app', tab:'home',
+    }));
+  }
+
+  goTab(tab){ this.setState({tab, profileSection:null, subView:null, modal:null}); }
+  goSection(sec){ this.setState({profileSection:sec, modal:null}); }
+  closeSection(){ this.setState({profileSection:null}); }
+  openBillDetail(id){ this.setState({subView:'bill-detail', subViewId:id}); }
+  closeSubView(){ this.setState({subView:null}); }
+
+  openModal(name){ this.setState({modal:name, draft:{name:'',amount:'',extra:'',category:'other',notes:''}, pendingId:Date.now()}); }
+  paidAmountFor(bill){ return (bill.payments||[]).reduce((sum,p)=>sum+(+p.amount||0),0); }
+  closeModal(){ this.setState({modal:null, scanning:false}); }
+  PLAN_IDEAS = [
+    {id:'driving',label:'Driving license',icon:'🚗',target:1200},
+    {id:'travel',label:'Travel',icon:'✈️',target:1500},
+    {id:'emergency',label:'Emergency fund',icon:'🛡️',target:2000},
+    {id:'other',label:'Other',icon:'🎯',target:500},
+  ];
+  INVEST_IDEAS = [
+    {id:'index',title:'Index Funds',icon:'📊',desc:'Broad market ETFs for steady, long-term growth with low fees.',risk:'Low risk',target:3000,tint:'#F3ECFA',riskColor:'#22B37D',riskBg:'rgba(34,179,125,.15)'},
+    {id:'emergency',title:'Emergency Fund',icon:'🛡️',desc:'3–6 months of expenses set aside before investing further.',risk:'No risk',target:2500,tint:'#E7F7EF',riskColor:'#22B37D',riskBg:'rgba(34,179,125,.15)'},
+    {id:'realestate',title:'Real Estate',icon:'🏠',desc:'Save toward a deposit for property or REIT shares.',risk:'Medium risk',target:8000,tint:'#FBF1E6',riskColor:'#F0B429',riskBg:'rgba(240,180,41,.2)'},
+    {id:'retirement',title:'Retirement',icon:'🌅',desc:'Long-horizon pension or retirement account contributions.',risk:'Low risk',target:5000,tint:'#F3ECFA',riskColor:'#22B37D',riskBg:'rgba(34,179,125,.15)'},
+    {id:'stocks',title:'Individual Stocks',icon:'📈',desc:'Pick companies you believe in for higher potential returns.',risk:'High risk',target:1500,tint:'#FDEDF0',riskColor:'#E8677D',riskBg:'rgba(232,103,125,.18)'},
+  ];
+  openPlanSavings(){ this.setState({modal:'plan-savings', planStep:'form', planGoalId:null, planMonthly:null, planNeeds:null, planWants:null, planNewName:'', planNewTarget:null}); }
+  selectPlanGoal(id){ this.setState({planGoalId:id}); }
+  pickPlanIdea(idea){
+    const d=this.data();
+    let existing=(d.savingsGoals||[]).find(g=>g.name.toLowerCase()===idea.label.toLowerCase());
+    if(!existing){
+      existing={id:Date.now(),name:idea.label,saved:0,target:idea.target,img:''};
+      this.updateData(dd=>{ dd.savingsGoals=[...(dd.savingsGoals||[]),existing]; });
+    }
+    this.setState({planGoalId:existing.id});
+  }
+  addInvestGoal(idea){
+    const d=this.data();
+    let existing=(d.savingsGoals||[]).find(g=>g.name===idea.title);
+    if(!existing){
+      this.updateData(dd=>{ dd.savingsGoals=[...(dd.savingsGoals||[]),{id:Date.now(),name:idea.title,saved:0,target:idea.target,img:''}]; });
+    }
+    this.goSection('goals');
+  }
+  onPlanMonthlyChange=(e)=>{ this.setState({planMonthly:+e.target.value||0}); }
+  onPlanNeedsChange=(e)=>{ this.setState({planNeeds:+e.target.value||0}); }
+  onPlanWantsChange=(e)=>{ this.setState({planWants:+e.target.value||0}); }
+  onPlanNewNameChange=(e)=>{ this.setState({planNewName:e.target.value, planGoalId:null}); }
+  onPlanNewTargetChange=(e)=>{ this.setState({planNewTarget:+e.target.value||0, planGoalId:null}); }
+  calcPlanSavings=()=>{
+    const s=this.state;
+    if(!s.planGoalId && s.planNewName && s.planNewTarget){
+      const id=Date.now();
+      this.updateData(d=>{ d.savingsGoals=[...(d.savingsGoals||[]),{id,name:s.planNewName,saved:0,target:+s.planNewTarget,img:''}]; });
+      this.setState({planGoalId:id, planStep:'result'});
+      return;
+    }
+    if(!s.planGoalId) return;
+    this.setState({planStep:'result'});
+  }
+  backPlanForm(){ this.setState({planStep:'form'}); }
+  onDraftNameChange=(e)=>{ this.setState(s=>({draft:{...s.draft,name:e.target.value}})); }
+  onDraftAmountChange=(e)=>{ this.setState(s=>({draft:{...s.draft,amount:e.target.value}})); }
+  onDraftExtraChange=(e)=>{ this.setState(s=>({draft:{...s.draft,extra:e.target.value}})); }
+  onDraftNotesChange=(e)=>{ this.setState(s=>({draft:{...s.draft,notes:e.target.value}})); }
+  selectCategory(key){ this.setState(s=>({draft:{...s.draft,category:key}})); }
+
+  updateData(mutator){
+    this.setState(s=>{ const vm=s.viewMode; const d={...s[vm]}; mutator(d); return {[vm]:d}; });
+  }
+
+  submitAddBill=()=>{
+    const {name,amount,category,notes}=this.state.draft; if(!name||!amount) return;
+    const id=this.state.pendingId||Date.now();
+    this.updateData(d=>{ d.bills=[...d.bills,{id,name,amount:+amount,date:'Jun 1',daysUntil:14,status:'upcoming',urgent:false,category:category||'other',payments:[], initialNotes:notes||''}]; });
+    this.closeModal();
+  }
+  deleteBill(id){ this.updateData(d=>{ d.bills=d.bills.filter(b=>b.id!==id); }); this.setState({subView:null}); }
+
+  openModalPayChoose(){ this.setState({modal:'pay-choose'}); }
+  choosePayFull(){ this.setState({modal:'pay-full', draft:{name:'',amount:'',extra:'',category:'other',notes:''}, draftEvidenceId:'evidence-'+Date.now()}); }
+  choosePayPartial(){
+    const bill=(this.data().bills||[]).find(b=>b.id===this.state.subViewId);
+    const remaining = bill ? +(bill.amount-this.paidAmountFor(bill)).toFixed(2) : 0;
+    this.setState({modal:'pay-partial', draft:{name:'',amount:String(remaining),extra:'',category:'other',notes:''}, draftEvidenceId:'evidence-'+Date.now()});
+  }
+  submitPayFull=()=>{
+    const id=this.state.subViewId; const {name,notes}=this.state.draft; const evId=this.state.draftEvidenceId;
+    this.updateData(d=>{
+      d.bills=d.bills.map(b=>{
+        if(b.id!==id) return b;
+        const remaining=+(b.amount-this.paidAmountFor(b)).toFixed(2);
+        const payments=[...(b.payments||[]),{id:Date.now(),amount:remaining,payer:name||'You',notes:notes||'',evidenceId:evId,date:'Today'}];
+        return {...b,payments,status:'paid'};
+      });
+    });
+    this.closeModal();
+  }
+  submitPayPartial=()=>{
+    const id=this.state.subViewId; const {name,amount,notes}=this.state.draft; const evId=this.state.draftEvidenceId;
+    if(!amount) return;
+    this.updateData(d=>{
+      d.bills=d.bills.map(b=>{
+        if(b.id!==id) return b;
+        const paidSoFar=this.paidAmountFor(b);
+        const payments=[...(b.payments||[]),{id:Date.now(),amount:+amount,payer:name||'You',notes:notes||'',evidenceId:evId,date:'Today'}];
+        const newPaid=paidSoFar+(+amount);
+        const status = newPaid>=b.amount-0.001 ? 'paid':'partial';
+        return {...b,payments,status};
+      });
+    });
+    this.closeModal();
+  }
+
+  submitAddIncome=()=>{
+    const {name,amount}=this.state.draft; if(!name||!amount) return;
+    this.updateData(d=>{ d.incomes=[...d.incomes,{id:Date.now(),source:name,amount:+amount,date:'Jun 2026'}]; });
+    this.closeModal();
+  }
+  deleteIncome(id){ this.updateData(d=>{ d.incomes=d.incomes.filter(i=>i.id!==id); }); }
+
+  submitAddExpense=()=>{
+    const {name,amount,category}=this.state.draft; if(!name||!amount) return;
+    this.updateData(d=>{ d.expenses=[{id:Date.now(),name,amount:+amount,date:'Jun 2',category:category||'other',receipt:false},...d.expenses]; });
+    this.closeModal();
+  }
+  deleteExpense(id){ this.updateData(d=>{ d.expenses=d.expenses.filter(e=>e.id!==id); }); }
+
+  submitAddLoan=()=>{
+    const {name,amount,extra}=this.state.draft; if(!name||!amount) return;
+    this.updateData(d=>{ d.loans=[...d.loans,{id:Date.now(),name,lender:name,total:+amount,paid:0,monthly:+extra||0}]; });
+    this.closeModal();
+  }
+  deleteLoan(id){ this.updateData(d=>{ d.loans=d.loans.filter(l=>l.id!==id); }); }
+
+  submitAddGoal=()=>{
+    const {name,amount}=this.state.draft; if(!name||!amount) return;
+    if(this.state.editGoalId){
+      const gid=this.state.editGoalId;
+      this.updateData(d=>{ d.savingsGoals=d.savingsGoals.map(g=>g.id===gid?{...g,name,target:+amount}:g); });
+      this.setState({editGoalId:null});
+    } else {
+      const id=this.state.pendingId||Date.now();
+      this.updateData(d=>{ d.savingsGoals=[...d.savingsGoals,{id,name,saved:0,target:+amount,img:''}]; });
+    }
+    this.closeModal();
+  }
+  deleteGoal(id){ this.updateData(d=>{ d.savingsGoals=d.savingsGoals.filter(g=>g.id!==id); }); }
+  openHomeAddGoal(){ this.setState({modal:'add-goal', editGoalId:null, pendingId:Date.now(), draft:{name:'',amount:'',extra:'',category:'other',notes:''}}); }
+  openEditGoal(g){ this.setState({modal:'add-goal', editGoalId:g.id, pendingId:g.id, draft:{name:g.name,amount:String(g.target),extra:'',category:'other',notes:''}}); }
+
+  submitAddGrocery=()=>{
+    const {name,amount}=this.state.draft; if(!name||!amount) return;
+    this.updateData(d=>{ d.groceryItems=[...d.groceryItems,{id:Date.now(),name,price:+amount,checked:false}]; });
+    this.closeModal();
+  }
+  toggleGrocery(id){ this.updateData(d=>{ d.groceryItems=d.groceryItems.map(i=>i.id===id?{...i,checked:!i.checked}:i); }); }
+  deleteGrocery(id){ this.updateData(d=>{ d.groceryItems=d.groceryItems.filter(i=>i.id!==id); }); }
+  deleteGroceryHistory(id){ this.updateData(d=>{ d.groceryHistory=(d.groceryHistory||[]).filter(h=>h.id!==id); }); }
+  groceryPrevMonth(){ this.setState(s=>{ const max=(this.data().groceryHistory||[]).length-1; return {groceryViewIndex:Math.min(s.groceryViewIndex+1,max)}; }); this.pulseGrocery(); }
+  groceryNextMonth(){ this.setState(s=>({groceryViewIndex:Math.max(s.groceryViewIndex-1,-1)})); this.pulseGrocery(); }
+  pulseGrocery(){ this.setState({groceryPulse:true}); clearTimeout(this._pulseT); this._pulseT=setTimeout(()=>this.setState({groceryPulse:false}),260); }
+  bizPrevMonth(){ this.setState(s=>{ const max=(this.state.business.businessHistory||[]).length-1; return {businessViewIndex:Math.min(s.businessViewIndex+1,max)}; }); }
+  bizNextMonth(){ this.setState(s=>({businessViewIndex:Math.max(s.businessViewIndex-1,-1)})); }
+  jumpGrocery(idx){ this.setState({groceryViewIndex:idx}); this.pulseGrocery(); }
+  submitEditBudget=()=>{
+    const amt=this.state.draft.amount; if(!amt) return;
+    this.updateData(d=>{ d.groceryBudget=+amt; });
+    this.closeModal();
+  }
+  openEditCatBudget(key){ this.setState({modal:'edit-cat-budget', editCatKey:key}); }
+  submitEditCatBudget=()=>{
+    const amt=this.state.draft.amount, key=this.state.editCatKey; if(!amt||!key) return;
+    this.updateData(d=>{ d.categoryBudgets={...(d.categoryBudgets||{}), [key]:+amt}; });
+    this.closeModal();
+  }
+  submitEditPersonalBudget=()=>{
+    const amt=this.state.draft.amount; if(!amt) return;
+    this.updateData(d=>{ d.monthlyBudget=+amt; });
+    this.closeModal();
+  }
+
+  connectBank(){ this.updateData(d=>{ d.connectedBanks=[...(d.connectedBanks||[]),{id:Date.now(),name:'ING Bank'}]; }); }
+  submitAddMember=()=>{
+    const {name}=this.state.draft; if(!name) return;
+    const avatars=['🧑🏾','🧑🏼','👩🏻','👨🏿','🦁','🐼'];
+    this.updateData(d=>{ d.members=[...(d.members||[]),{id:Date.now(),name,avatar:avatars[Math.floor(Math.random()*avatars.length)],role:'Member'}]; });
+    this.closeModal();
+  }
+  deleteMember(id){ this.updateData(d=>{ d.members=(d.members||[]).filter(m=>m.id!==id); }); }
+
+  editAvatar(a){ this.setState(s=>({profile:{...s.profile, avatar:a}})); }
+  onProfileNameChange=(e)=>{ this._profName=e.target.value; }
+  onProfileEmailChange=(e)=>{ this._profEmail=e.target.value; }
+  saveProfile=()=>{ this.setState(s=>({profile:{...s.profile, name:this._profName||s.profile.name, email:this._profEmail||s.profile.email}, profileSection:null})); }
+
+  openModalScan(target){ this.setState({modal:'scan', scanTarget:target, draft:{name:'',amount:'',extra:'',category:'other',notes:''}, pendingId:Date.now()}); }
+  startScan(){
+    this.setState({scanning:true});
+    setTimeout(()=>{
+      const target=this.state.scanTarget;
+      const mocksExpense=[{name:'Albert Heijn',amount:'18.42',category:'groceries'},{name:'Shell Gas Station',amount:'52.10',category:'transport'},{name:'De Kroon Cafe',amount:'9.80',category:'dining'}];
+      const mocksBill=[{name:'Vattenfall Energy',amount:'84.20',category:'utilities'},{name:'KPN Internet',amount:'42.00',category:'utilities'},{name:'Woonstad Rent',amount:'720.00',category:'housing'}];
+      const pool = target==='bill'?mocksBill:mocksExpense;
+      const m=pool[Math.floor(Math.random()*pool.length)];
+      this.setState({scanning:false, modal:'scan-result', draft:{name:m.name,amount:m.amount,extra:'',category:m.category,notes:''}});
+    },1100);
+  }
+  submitScan=()=>{
+    const {name,amount,category,notes}=this.state.draft; if(!name||!amount) return;
+    if(this.state.scanTarget==='bill'){
+      const id=this.state.pendingId||Date.now();
+      this.updateData(d=>{ d.bills=[...d.bills,{id,name,amount:+amount,date:'Jun 10',daysUntil:20,status:'upcoming',urgent:false,category:category||'other',payments:[],initialNotes:notes||''}]; });
+    } else {
+      this.updateData(d=>{ d.expenses=[{id:Date.now(),name,amount:+amount,date:'Today',category:category||'other',receipt:true},...d.expenses]; });
+    }
+    this.closeModal();
+  }
+
+  spendingByCategory(){
+    const map={};
+    (this.data().expenses||[]).forEach(e=>{ map[e.category]=(map[e.category]||0)+(+e.amount||0); });
+    const rows=Object.keys(map).map(k=>({key:k,amount:map[k]}));
+    rows.sort((a,b)=>b.amount-a.amount);
+    const max=Math.max(...rows.map(r=>r.amount),1);
+    return rows.map(r=>{ const c=this.catInfo(r.key); return {label:c.l,color:c.c,amountFmt:this.fmt(r.amount),pct:Math.max(Math.round(r.amount/max*100),6)}; });
+  }
+
+  renderVals(){
+    const s=this.state; const d=this.data(); const P=s.profile||{};
+    const hasFamily = P.accountType==='family'||P.accountType==='both';
+    const totalExp=(d.expenses||[]).reduce((sum,e)=>sum+(+e.amount||0),0) + (d.bills||[]).reduce((sum,b)=>sum+(+b.amount||0),0);
+    const totalInc=(d.incomes||[]).reduce((sum,i)=>sum+(+i.amount||0),0);
+
+    const upcoming=(d.bills||[]).filter(b=>b.status!=='paid').sort((a,b)=>(a.daysUntil||99)-(b.daysUntil||99));
+    const paidBills=(d.bills||[]).filter(b=>b.status==='paid');
+    const overdueCount=upcoming.filter(b=>b.urgent).length;
+    const totalDue=upcoming.reduce((sum,b)=>sum+(+b.amount||0),0);
+
+    const billRow=(b)=>{
+      const cat=this.catInfo(b.category);
+      const paidSoFar=this.paidAmountFor(b);
+      const remaining=+(b.amount-paidSoFar).toFixed(2);
+      const daysLabel = b.status==='paid'?'Paid ✓':(b.status==='partial'?`€${this.fmt(remaining)} left`:(b.urgent?'Due soon':`In ${b.daysUntil} days`));
+      return {id:b.id,name:b.name,amount:this.fmt(b.amount),date:b.date,
+        daysLabel, catLabel:cat.l, logoColor:this.logoColorFor(b.name), initial:this.initialFor(b.name),
+        logoId:'bill-logo-'+b.id, logoSrc:this.logoSrcFor(b.name), icon:this.billIconFor(b.name,b.category),
+        onOpen:()=>this.openBillDetail(b.id)};
+    };
+    const priorityBills=upcoming.slice(0,3).map(billRow);
+    const upcomingBillRows=upcoming.map(billRow);
+    const paidBillRows=paidBills.map(billRow);
+
+    const billDetailBill=(d.bills||[]).find(x=>x.id===s.subViewId);
+    const billDetail = billDetailBill ? (()=>{
+      const cat=this.catInfo(billDetailBill.category);
+      const paidSoFar=this.paidAmountFor(billDetailBill);
+      const remaining=Math.max(+(billDetailBill.amount-paidSoFar).toFixed(2),0);
+      const paidPct=Math.min(Math.round(paidSoFar/billDetailBill.amount*100),100);
+      const statusLabel = billDetailBill.status==='paid'?'Paid in full':billDetailBill.status==='partial'?'Partially paid':'Not paid yet';
+      const paymentRows=(billDetailBill.payments||[]).map(p=>({id:p.id,payer:p.payer,amount:this.fmt(p.amount),date:p.date,notes:p.notes,hasNotes:!!p.notes,hasEvidence:!!p.evidenceId,evidenceId:p.evidenceId||'no-evidence'}));
+      return {name:billDetailBill.name,amount:this.fmt(billDetailBill.amount),date:billDetailBill.date,catLabel:cat.l,
+        logoColor:this.logoColorFor(billDetailBill.name), initial:this.initialFor(billDetailBill.name), logoId:'bill-logo-'+billDetailBill.id,
+        logoSrc:this.logoSrcFor(billDetailBill.name), icon:this.billIconFor(billDetailBill.name,billDetailBill.category),
+        photoId:'bill-photo-'+billDetailBill.id,
+        paidAmount:this.fmt(paidSoFar), remaining:this.fmt(remaining), paidPct, paidDeg:Math.round(paidPct*3.6), statusLabel,
+        hasPayments:paymentRows.length>0, paymentRows,
+        payCta: paidSoFar>0?`Pay remaining €${this.fmt(remaining)}`:'Pay Now',
+        onDelete:()=>this.deleteBill(billDetailBill.id)};
+    })() : {name:'',amount:'0.00',date:'',catLabel:'',photoId:'bill-photo-none',logoId:'bill-logo-none',logoSrc:'',logoColor:'#9B6FE0',initial:'?',icon:'🧾',
+        paidAmount:'0.00',remaining:'0.00',paidPct:0,paidDeg:0,statusLabel:'',hasPayments:false,paymentRows:[],payCta:'Pay Now',onDelete:()=>{}};
+
+    const expenseRows=(d.expenses||[]).map(e=>{
+      const cat=this.catInfo(e.category);
+      return {id:e.id,name:e.name,amount:this.fmt(e.amount),date:e.date,catLabel:cat.l,catColor:cat.c,
+        receiptTag: e.receipt?' · 📎 receipt':'', onDelete:()=>this.deleteExpense(e.id)};
+    });
+    const totalExpenses=(d.expenses||[]).reduce((sum,e)=>sum+(+e.amount||0),0);
+    const receiptCount=(d.expenses||[]).filter(e=>e.receipt).length;
+
+    const incomeRows=(d.incomes||[]).map(i=>({id:i.id,source:i.source,amount:this.fmt(i.amount),date:i.date,onDelete:()=>this.deleteIncome(i.id)}));
+    const totalIncome=(d.incomes||[]).reduce((sum,i)=>sum+(+i.amount||0),0);
+
+    const loanRows=(d.loans||[]).map(l=>{
+      const pct=Math.min(Math.round((+l.paid||0)/(+l.total||1)*100),100);
+      return {id:l.id,name:l.name,lender:l.lender,paid:this.fmt(l.paid),monthly:this.fmt(l.monthly),pct,
+        remaining:this.fmt((+l.total||0)-(+l.paid||0)),onDelete:()=>this.deleteLoan(l.id)};
+    });
+    const totalDebt=(d.loans||[]).reduce((sum,l)=>sum+((+l.total||0)-(+l.paid||0)),0);
+
+    const goalRows=(d.savingsGoals||[]).map(g=>{
+      const pct=Math.min(Math.round((+g.saved||0)/(+g.target||1)*100),100);
+      return {id:g.id,name:g.name,saved:this.fmt(g.saved),target:this.fmt(g.target),pct,imgId:'goal-img-'+g.id,imgSrc:g.img||'',onDelete:()=>this.deleteGoal(g.id),onEdit:()=>this.openEditGoal(g),onMenu:(e)=>{e.stopPropagation();this.setState({modal:'goal-actions',actionGoalId:g.id});}};
+    });
+
+    const groceryItemRows=(d.groceryItems||[]).map(i=>({id:i.id,name:i.name,price:this.fmt(i.price),
+      checkColor:i.checked?'#9B6FE0':'#E8E1DC', checkBg:i.checked?'#9B6FE0':'#fff', strike:i.checked?'line-through':'none',
+      onToggle:()=>this.toggleGrocery(i.id), onDelete:()=>this.deleteGrocery(i.id)}));
+    const groceryPurchaseRows=(d.groceryPurchases||[]).map(p=>({id:p.id,name:p.name,date:p.date,price:this.fmt(p.price)}));
+    const liveGrocerySpent=(d.groceryItems||[]).reduce((sum,i)=>sum+(+i.price||0),0)+(d.groceryPurchases||[]).reduce((sum,p)=>sum+(+p.price||0),0);
+    const groceryBudget=d.groceryBudget||400;
+    const groceryPct=Math.min(Math.round(liveGrocerySpent/groceryBudget*100),100);
+
+    const history=d.groceryHistory||[];
+    const vIdx=s.groceryViewIndex;
+    const groceryIsCurrent=vIdx===-1;
+    const groceryViewSpent=groceryIsCurrent?liveGrocerySpent:(history[vIdx]?history[vIdx].spent:0);
+    const groceryViewPct=Math.min(Math.round(groceryViewSpent/groceryBudget*100),100);
+    const groceryMonthLabel=groceryIsCurrent?'This month':(history[vIdx]?history[vIdx].month:'');
+    let _lastYear=null;
+    const groceryHistoryRows=history.map((h,i)=>{
+      const year=(String(h.month).match(/\d{4}/)||[])[0]||'';
+      const showYear=year!==_lastYear; _lastYear=year;
+      return {id:h.id,month:h.month,spent:this.fmt(h.spent),year,showYear,
+        bg:i===vIdx?'#F3ECFA':'#FBF8FC', onView:()=>this.jumpGrocery(i), onDelete:()=>this.deleteGroceryHistory(h.id)};
+    });
+
+    const catChips=this.CATS.map(c=>{
+      const active=s.draft.category===c.k;
+      return {key:c.k,label:c.l,onClick:()=>this.selectCategory(c.k),
+        bg: active? c.c : '#fff', textColor: active? '#fff' : '#241B35', borderColor: c.c};
+    });
+
+    const onboardTypes=[
+      {id:'personal',label:'Personal Account',desc:'Private bills, budget & savings — only visible to you.',onClick:()=>this.chooseType('personal')},
+      {id:'family',label:'Family Account',desc:'Shared household budget visible to all family members.',onClick:()=>this.chooseType('family')},
+      {id:'both',label:'Personal + Family',desc:'Your private account AND a shared family account.',onClick:()=>this.chooseType('both')},
+    ].map(t=>{
+      const active=s.onboardChosen===t.id;
+      return {...t, borderColor:active?'#9B6FE0':'#E8E1DC', cardBg:active?'#F8F4FD':'#fff', circleBg:active?'#9B6FE0':'#fff', check:active?'✓':''};
+    });
+
+    const avatarEmojis=['👩🏾','👩🏼','🧑🏾','👨🏼','🦁','🐼'];
+    const avatarOptions=avatarEmojis.map(a=>({emoji:a,onClick:()=>this.editAvatar(a),
+      bg:P.avatar===a?'#F3ECFA':'#FAF7F5', border:P.avatar===a?'#9B6FE0':'transparent'}));
+
+    const quickAddOptions=[
+      {icon:'bill',label:'Add Bill',onClick:()=>this.openModal('add-bill')},
+      {icon:'📷',label:'Scan a Bill',onClick:()=>this.openModalScan('bill')},
+      {icon:'💸',label:'Add Expense',onClick:()=>this.openModal('add-expense')},
+      {icon:'📸',label:'Scan Receipt',onClick:()=>this.openModalScan('expense')},
+      {icon:'💼',label:'Add Income',onClick:()=>this.openModal('add-income')},
+      {icon:'🛒',label:'Add Grocery Item',onClick:()=>this.openModal('add-grocery')},
+    ];
+
+    const bankRows=(d.connectedBanks||[]).map(b=>({id:b.id,name:b.name}));
+    const memberRows=(d.members||[]).map((m,i)=>({id:m.id,name:m.name,avatar:m.avatar,role:m.role,canDelete:i>0,onDelete:()=>this.deleteMember(m.id)}));
+
+    const inSection=!!s.profileSection, inBillDetail=s.subView==='bill-detail', inBusiness=s.subView==='business';
+    const sectionTitles={income:'My Income',expenses:'My Expenses',loans:'My Loans',goals:'Savings Goals',budget:'Budget by Category',banks:'Bank Accounts',members:'Family Members',edit:'Edit Profile'};
+    const sectionAdds={income:()=>this.openModal('add-income'),expenses:()=>this.openModal('add-expense'),loans:()=>this.openModal('add-loan'),goals:()=>this.openPlanSavings(),members:()=>this.openModal('add-member')};
+
+    return {
+      onSplash:s.screen==='splash', dotGrid:Array.from({length:16}), onLogin:s.screen==='login', onSignup:s.screen==='signup', onOnboarding:s.screen==='onboarding', onApp:s.screen==='app',
+      stepType:s.onboardStep==='type', stepFamilyChoose:s.onboardStep==='family-choose', stepCreate1:s.onboardStep==='family-create1', stepCreate2:s.onboardStep==='family-create2', stepJoin:s.onboardStep==='family-join',
+      onboardTypes, chosenLabel:s.onboardChosen?'Continue →':'Select an option first',
+      familyName:s.familyName, adminName:s.adminName,
+      backSplash:()=>this.go('splash'), goLogin:()=>this.go('login'), goSignup:()=>this.go('signup'),
+      quickPersonalFn:()=>this.quickPersonal(), submitLoginFn:()=>this.authDone(), submitSignupFn:()=>this.authDone(),
+      onNameChange:this.onNameChange, onEmailChange:this.onEmailChange,
+      continueOnboardFn:()=>this.continueOnboard(), backToType:()=>this.backOnboard('type'), backToChoose:()=>this.backOnboard('family-choose'),
+      goCreate1:()=>this.setState({onboardStep:'family-create1'}), goJoinStep:()=>this.setState({onboardStep:'family-join'}),
+      onFamilyNameChange:this.onFamilyNameChange, onAdminNameChange:this.onAdminNameChange,
+      goCreateStep2Fn:()=>this.goCreateStep2(), finishCreateFn:()=>this.finishOnboard({accountType:s.onboardChosen||'both',familyName:s.familyName,isAdmin:true,joinCode:'4821'}),
+      onJoinCodeChange:this.onJoinCodeChange, doJoinFn:()=>this.doJoin(),
+
+      profile:P, hasFamily, noFamily:!hasFamily,
+      googleAuthFn:()=>this.socialAuth(), appleAuthFn:()=>this.socialAuth(),
+      openFamilyGateFn:()=>this.openFamilyGate(), chooseFamilyGateJoin:()=>this.chooseFamilyGateJoin(), chooseFamilyGateCreate:()=>this.chooseFamilyGateCreate(),
+      submitFamilyGateJoinFn:this.submitFamilyGateJoin, submitFamilyGateCreateFn:this.submitFamilyGateCreate,
+      modalFamilyGate:s.modal==='family-gate', modalFamilyGateJoin:s.modal==='family-gate-join', modalFamilyGateCreate:s.modal==='family-gate-create',
+      personalPillBgLight:s.viewMode==='personal'?'#fff':'transparent', personalPillColorLight:s.viewMode==='personal'?'#241B35':'#8A8296',
+      familyPillBgLight:s.viewMode==='family'?'#fff':'transparent', familyPillColorLight:s.viewMode==='family'?'#241B35':'#8A8296',
+      personalPillBgLight2:s.viewMode==='personal'?'#fff':'transparent', personalPillColorLight2:s.viewMode==='personal'?'#9B6FE0':'#8A6FB0',
+      familyPillBgLight2:s.viewMode==='family'?'#fff':'transparent', familyPillColorLight2:s.viewMode==='family'?'#9B6FE0':'#8A6FB0',
+      showNav:!inSection && !inBillDetail && !inBusiness,
+      inSection, inBillDetail, inBusiness,
+      tabHome:s.tab==='home'&&!inSection&&!inBillDetail&&!inBusiness, tabBills:s.tab==='bills'&&!inSection&&!inBillDetail&&!inBusiness,
+      tabGrocery:s.tab==='grocery'&&!inSection&&!inBillDetail&&!inBusiness, tabProfile:s.tab==='profile'&&!inSection&&!inBillDetail&&!inBusiness,
+      navHomeColor:s.tab==='home'?'#241B35':'#B0A9BC', navBillsColor:s.tab==='bills'?'#241B35':'#B0A9BC',
+      navGroceryColor:s.tab==='grocery'?'#241B35':'#B0A9BC', navProfileColor:s.tab==='profile'?'#241B35':'#B0A9BC',
+      navHomeBg:s.tab==='home'?'#F3ECFA':'transparent', navBillsBg:s.tab==='bills'?'#F3ECFA':'transparent',
+      navGroceryBg:s.tab==='grocery'?'#F3ECFA':'transparent', navProfileBg:s.tab==='profile'?'#F3ECFA':'transparent',
+      goHome:()=>this.goTab('home'), goBillsTab:()=>this.goTab('bills'), goGroceryTab:()=>this.goTab('grocery'), goProfileTab:()=>this.goTab('profile'),
+      goDueBills:()=>{ this.setState({billsTab:'upcoming'}); this.goTab('bills'); },
+      goPaidBills:()=>{ this.setState({billsTab:'paid'}); this.goTab('bills'); },
+
+      greeting:this.greeting(),
+      viewModePersonal:s.viewMode==='personal', viewModeFamily:s.viewMode==='family',
+      personalPillBg:s.viewMode==='personal'?'linear-gradient(135deg,#E8677D,#9B6FE0)':'transparent', personalPillColor:s.viewMode==='personal'?'#fff':'rgba(255,255,255,.8)',
+      familyPillBg:s.viewMode==='family'?'#fff':'transparent', familyPillColor:s.viewMode==='family'?'#9B6FE0':'rgba(255,255,255,.8)',
+      familyLabel:(P.familyName||'Family').split(' ')[0],
+      hasBusiness:!!P.hasBusiness, isBusinessMode:false, noBusiness:!P.hasBusiness,
+      overviewExpensesFmt:this.fmt(totalExp), overviewIncomeFmt:this.fmt(totalInc), overviewNetFmt:this.fmt(totalInc-totalExp),
+      businessPillBg:'#fff', businessPillColor:'#9B6FE0',
+      businessPillBgLight:'#fff', businessPillColorLight:'#241B35',
+      setBusinessMode:()=>this.setState({subView:'business'}),
+      openBusinessGateFn:()=>this.setState({profile:{...P,hasBusiness:true}, subView:'business'}),
+      closeBusinessFn:()=>this.setState({subView:null}),
+      businessOverviewExpFmt:(()=>{ const bh=s.business?.businessHistory||[]; const idx=s.businessViewIndex??-1; if(idx===-1) return this.fmt((s.business?.expenses||[]).reduce((sum,e)=>sum+(+e.amount||0),0) + (s.business?.bills||[]).reduce((sum,b)=>sum+(+b.amount||0),0)); return this.fmt(bh[idx]?bh[idx].expenses:0); })(),
+      businessOverviewIncFmt:(()=>{ const bh=s.business?.businessHistory||[]; const idx=s.businessViewIndex??-1; if(idx===-1) return this.fmt((s.business?.incomes||[]).reduce((sum,i)=>sum+(+i.amount||0),0)); return this.fmt(bh[idx]?bh[idx].income:0); })(),
+      businessExpenseRows:[...(s.business?.bills||[]).map(b=>({id:'b'+b.id,name:b.name,amount:this.fmt(b.amount),date:b.date})),...(s.business?.expenses||[]).map(e=>({id:'e'+e.id,name:e.name,amount:this.fmt(e.amount),date:e.date}))],
+      businessIncomeRows:(s.business?.incomes||[]).map(i=>({id:i.id,source:i.source,amount:this.fmt(i.amount),date:i.date})),
+      businessGoalRows:(s.business?.savingsGoals||[]).map(g=>{
+        const pct=Math.min(Math.round((+g.saved||0)/(+g.target||1)*100),100);
+        return {id:g.id,name:g.name,saved:this.fmt(g.saved),target:this.fmt(g.target),pct,imgId:'biz-goal-img-'+g.id,imgSrc:g.img||''};
+      }),
+      addBizGoalToPersonalFn:(name,target)=>{
+        this.setState(st=>{ const p={...st.personal}; p.savingsGoals=[...(p.savingsGoals||[]),{id:Date.now(),name,saved:0,target,img:''}]; return {personal:p}; });
+      },
+      bizIsCurrent:(s.businessViewIndex??-1)===-1,
+      bizMonthLabel:(()=>{ const bh=s.business?.businessHistory||[]; const idx=s.businessViewIndex??-1; return idx===-1?'This month':(bh[idx]?bh[idx].month:'This month'); })(),
+      bizNextBg:(s.businessViewIndex??-1)<=-1?'#F1ECE8':'#F3ECFA',
+      bizPrevMonthFn:()=>this.bizPrevMonth(), bizNextMonthFn:()=>this.bizNextMonth(),
+      businessHistoryRows:(s.business?.businessHistory||[]).map((h,i)=>({
+        id:h.id, month:h.month, income:this.fmt(h.income), expenses:this.fmt(h.expenses),
+        bg:i===(s.businessViewIndex??-1)?'#F3ECFA':'#fff', onView:()=>this.setState({businessViewIndex:i}),
+      })),
+      setPersonalMode:()=>this.setState({viewMode:'personal'}), setFamilyMode:()=>this.setState({viewMode:'family'}),
+
+      totalDue:totalDue.toFixed(0), overdueCount, overdueBg:overdueCount>0?'rgba(232,103,125,.4)':'rgba(155,111,224,.3)', paidCount:paidBills.length,
+      priorityBills, hasPriority:priorityBills.length>0, upcomingCount:upcoming.length,
+
+      billsUpcomingBg:s.billsTab==='upcoming'?'#fff':'transparent', billsPaidBg:s.billsTab==='paid'?'#fff':'transparent',
+      setBillsUpcoming:()=>this.setState({billsTab:'upcoming'}), setBillsPaid:()=>this.setState({billsTab:'paid'}),
+      visibleBillRows: s.billsTab==='upcoming'?upcomingBillRows:paidBillRows,
+      openModalAddBill:this.guard(()=>this.openModal('add-bill')), openModalScanBill:this.guard(()=>this.openModalScan('bill')), openModalScanReceipt:this.guard(()=>this.openModalScan('expense')),
+
+      grocerySpent:this.fmt(liveGrocerySpent), groceryBudget, groceryPct, groceryRemaining:this.fmt(groceryBudget-liveGrocerySpent),
+      groceryItemRows, groceryPurchaseRows, openModalAddGrocery:()=>this.openModal('add-grocery'),
+      groceryIsCurrent, groceryViewSpent:this.fmt(groceryViewSpent), groceryViewPct, groceryMonthLabel, groceryHistoryRows:groceryHistoryRows.slice(0,1),
+      groceryPulseScale:s.groceryPulse?'scale(1.03)':'scale(1)',
+      groceryAvgMonthly:(()=>{ const all=[liveGrocerySpent,...history.map(h=>h.spent)]; return this.fmt(all.reduce((a,b)=>a+b,0)/all.length); })(),
+      groceryYearProjection:(()=>{ const all=[liveGrocerySpent,...history.map(h=>h.spent)]; return this.fmt((all.reduce((a,b)=>a+b,0)/all.length)*12); })(),
+      chartBars:(()=>{
+        const entries=[{idx:-1,label:'Now',spent:liveGrocerySpent},...history.map((h,i)=>({idx:i,label:String(h.month).split(' ')[0],spent:h.spent}))].reverse();
+        const max=Math.max(...entries.map(e=>e.spent),1);
+        return entries.map(e=>{
+          const active=e.idx===vIdx;
+          return {heightPct:Math.max(Math.round(e.spent/max*100),4), label:e.label,
+            color:active?'linear-gradient(to top,#E8677D,#9B6FE0)':'linear-gradient(to top,#F3ECFA,#DCC9F0)',
+            labelColor:active?'#241B35':'#8A8296', labelWeight:active?700:600,
+            onClick:()=>this.jumpGrocery(e.idx)};
+        });
+      })(),
+      groceryPrevMonth:()=>this.groceryPrevMonth(), groceryNextMonth:()=>this.groceryNextMonth(),
+      groceryNextBg: vIdx>-1 ? '#F3ECFA' : '#F1ECE8',
+      openModalEditBudget:()=>this.openModal('edit-budget'), submitEditBudgetFn:this.submitEditBudget,
+
+      spendCats:this.spendingByCategory(), goalRows, topGoalRows:goalRows.slice(0,1), newGoalImgId:'goal-img-'+(s.pendingId||0),
+      modalGoalActions:s.modal==='goal-actions', stopProp:(e)=>e.stopPropagation(),
+      editActiveGoalFn:()=>{ const g=(d.savingsGoals||[]).find(x=>x.id===s.actionGoalId); if(g) this.openEditGoal(g); },
+      deleteActiveGoalFn:()=>{ this.deleteGoal(s.actionGoalId); this.closeModal(); },
+      newGoalImgSrc:(d.savingsGoals||[]).find(g=>g.id===s.pendingId)?.img||'',
+      goalModalTitle:s.editGoalId?'Edit Savings Goal':'Add Savings Goal',
+      goalModalSubmitLabel:s.editGoalId?'Save Changes':'Save Goal',
+      openHomeAddGoalFn:()=>this.openHomeAddGoal(),
+      modalEditCatBudget:s.modal==='edit-cat-budget',
+      editCatLabel:(this.BUDGET_CATS.find(c=>c.k===s.editCatKey)||{}).l||'',
+      editCatCurrent:(d.categoryBudgets||{})[s.editCatKey]||0,
+      submitEditCatBudgetFn:this.submitEditCatBudget,
+      catBudgetRows:(()=>{
+        const spendMap={}; (d.expenses||[]).forEach(e=>{ spendMap[e.category]=(spendMap[e.category]||0)+(+e.amount||0); });
+        const billsSpend=(d.bills||[]).reduce((sum,b)=>sum+(+b.amount||0),0);
+        const budgets=d.categoryBudgets||{};
+        return this.BUDGET_CATS.map(c=>{
+          const spent = c.k==='bills' ? billsSpend : (spendMap[c.k]||0);
+          const budget = budgets[c.k]||0;
+          const pct=budget>0?Math.min(Math.round(spent/budget*100),100):0;
+          return {label:c.l, icon:c.icon, color:c.c, tint:c.tint, spentFmt:this.fmt(spent), budgetFmt:this.fmt(budget), pct,
+            onEdit:()=>this.openEditCatBudget(c.k)};
+        });
+      })(),
+
+      modalPlanSavingsForm:s.modal==='plan-savings'&&(s.planStep||'form')==='form',
+      modalPlanSavingsResult:s.modal==='plan-savings'&&s.planStep==='result',
+      openPlanSavingsFn:()=>this.openPlanSavings(),
+      planGoalOptions:(d.savingsGoals||[]).map(g=>{
+        const sel=s.planGoalId===g.id;
+        return {id:g.id, name:g.name, saved:this.fmt(g.saved), target:this.fmt(g.target),
+          borderColor:sel?'#9B6FE0':'#E8E1DC', bg:sel?'#F8F4FD':'#fff', circleBg:sel?'#9B6FE0':'#fff',
+          imgId:'goal-img-'+g.id, imgSrc:g.img||'',
+          onSelect:()=>this.selectPlanGoal(g.id)};
+      }),
+      planMonthlyDefault:s.planMonthly||50,
+      onPlanMonthlyChange:this.onPlanMonthlyChange,
+      planNewNameDefault:s.planNewName||'', planNewTargetDefault:s.planNewTarget||'',
+      onPlanNewNameChange:this.onPlanNewNameChange, onPlanNewTargetChange:this.onPlanNewTargetChange,
+      planIdeaChips:this.PLAN_IDEAS.map(idea=>({
+        icon:idea.icon, label:idea.label,
+        borderColor:'#E8E1DC', bg:'#fff', onPick:()=>this.pickPlanIdea(idea),
+      })),
+      investIdeas:this.INVEST_IDEAS.map(inv=>({...inv, suggestedTarget:this.fmt(inv.target), onSetGoal:()=>this.addInvestGoal(inv)})),
+      planNeedsDefault:s.planNeeds??Math.round(totalIncome*0.5),
+      planWantsDefault:s.planWants??Math.round(totalIncome*0.2),
+      onPlanNeedsChange:this.onPlanNeedsChange, onPlanWantsChange:this.onPlanWantsChange,
+      planSuggestedMonthly:(()=>{
+        const needs=s.planNeeds??Math.round(totalIncome*0.5);
+        const wants=s.planWants??Math.round(totalIncome*0.2);
+        return Math.max(Math.round(totalIncome-needs-wants),0);
+      })(),
+      calcPlanSavingsFn:this.calcPlanSavings,
+      backPlanFormFn:()=>this.backPlanForm(),
+      doneClose:()=>this.closeModal(),
+      planResult:(()=>{
+        const g=(d.savingsGoals||[]).find(x=>x.id===s.planGoalId)||{name:'',saved:0,target:1,id:0,img:''};
+        const monthly=s.planMonthly||50;
+        const remaining=Math.max((+g.target||0)-(+g.saved||0),0);
+        const months=monthly>0?Math.ceil(remaining/monthly):0;
+        const pct=Math.min(Math.round((+g.saved||0)/(+g.target||1)*100),100);
+        return {name:g.name, monthly, months, pct, pctDeg:Math.round(pct*3.6), saved:this.fmt(g.saved), target:this.fmt(g.target),
+          remaining:this.fmt(remaining), imgId:'goal-img-'+g.id, imgSrc:g.img||''};
+      })(),
+
+      totalIncomeFmt:totalIncome.toFixed(0), totalExpensesFmt:totalExpenses.toFixed(0), totalDebtFmt:totalDebt.toFixed(0),
+      receiptCount, bankCount:(d.connectedBanks||[]).length, memberCount:(d.members||[]).length,
+      goSectionIncome:()=>this.goSection('income'), goSectionExpenses:()=>this.goSection('expenses'),
+      goSectionLoans:()=>this.goSection('loans'), goSectionGoals:()=>this.goSection('goals'),
+      goSectionBudget:()=>this.goSection('budget'), goSectionBanks:()=>this.goSection('banks'),
+      goSectionMembers:()=>this.goSection('members'), goSectionEdit:()=>this.goSection('edit'),
+
+      sectionTitle: sectionTitles[s.profileSection]||'', closeSectionFn:()=>this.closeSection(),
+      priorityLabel:'Priority bills', goalsLabel:'🎯 Savings goals',
+      billsTabTitle:'Bills', navBillsLabel:'Bills',
+      sectionHasAdd: !!sectionAdds[s.profileSection], sectionAddAction: sectionAdds[s.profileSection]||(()=>{}),
+      sectionIncome:s.profileSection==='income', sectionExpenses:s.profileSection==='expenses',
+      sectionLoans:s.profileSection==='loans', sectionGoals:s.profileSection==='goals',
+      sectionBudget:s.profileSection==='budget', sectionBanks:s.profileSection==='banks',
+      sectionMembers:s.profileSection==='members', sectionEdit:s.profileSection==='edit',
+      incomeRows, expenseRows, loanRows, bankRows, memberRows,
+      connectBankFn:()=>this.connectBank(), avatarOptions,
+      onProfileNameChange:this.onProfileNameChange, saveProfileFn:()=>this.saveProfile(),
+      submitAddMemberFn:this.submitAddMember,
+
+      billDetail, billNotPaid: billDetailBill?billDetailBill.status!=='paid':true, closeBillDetail:()=>this.closeSubView(),
+      openPayModal:()=>this.openModalPayChoose(), choosePayFull:()=>this.choosePayFull(), choosePayPartial:()=>this.choosePayPartial(),
+      submitPayFullFn:this.submitPayFull, submitPayPartialFn:this.submitPayPartial, draftEvidenceId:s.draftEvidenceId||'',
+
+      anyModal:!!s.modal, modalQuickAdd:s.modal==='quick-add', modalAddBill:s.modal==='add-bill', modalAddIncome:s.modal==='add-income',
+      modalAddExpense:s.modal==='add-expense', modalAddLoan:s.modal==='add-loan', modalAddGoal:s.modal==='add-goal',
+      modalAddGrocery:s.modal==='add-grocery', modalEditBudget:s.modal==='edit-budget', modalAddMember:s.modal==='add-member',
+      modalPayChoose:s.modal==='pay-choose', modalPayFull:s.modal==='pay-full', modalPayPartial:s.modal==='pay-partial',
+      modalEditPersonalBudget:s.modal==='edit-personal-budget',
+      pendingLogoId:'bill-logo-'+(s.pendingId||'new'), pendingBillPhotoId:'bill-photo-'+(s.pendingId||'new'),
+      monthlyBudget:d.monthlyBudget||2000, personalBudgetPct:Math.min(Math.round(totalExpenses/(d.monthlyBudget||2000)*100),100),
+      openModalEditPersonalBudget:()=>this.openModal('edit-personal-budget'), submitEditPersonalBudgetFn:this.submitEditPersonalBudget,
+      modalScan:s.modal==='scan', modalScanResult:s.modal==='scan-result',
+      scanTitle: s.scanTarget==='bill'?'Scan a Bill':'Scan a Receipt',
+      scanResultTitle: s.scanTarget==='bill'?'Bill captured ✓':'Receipt captured ✓',
+      scanning:s.scanning, notScanning:!s.scanning,
+      openModalQuickAdd:()=>this.openModal('quick-add'), closeModalFn:()=>this.closeModal(),
+      quickAddOptions:quickAddOptions.map(q=>({...q, isBillIcon:q.icon==='bill'})), catChips, draftName:s.draft.name, draftAmount:s.draft.amount,
+      onDraftNameChange:this.onDraftNameChange, onDraftAmountChange:this.onDraftAmountChange, onDraftExtraChange:this.onDraftExtraChange, onDraftNotesChange:this.onDraftNotesChange,
+      submitAddBillFn:this.submitAddBill, submitAddIncomeFn:this.submitAddIncome, submitAddExpenseFn:this.submitAddExpense,
+      submitAddLoanFn:this.submitAddLoan, submitAddGoalFn:this.submitAddGoal, submitAddGroceryFn:this.submitAddGrocery,
+      startScanFn:()=>this.startScan(), submitScanFn:this.submitScan,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

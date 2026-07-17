@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Finora</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:#0B1A3E;display:flex;align-items:flex-start;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:16px;overflow-y:auto}
+.phone{width:390px;min-height:844px;background:#f0f4fa;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 32px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;margin:0 auto}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+.screen{flex:1;overflow:hidden;display:flex;flex-direction:column;position:relative;min-height:0}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{font-family:inherit;font-size:14px}
+button{font-family:inherit;cursor:pointer}
+input:focus,select:focus,textarea:focus{outline:none}
+
+/* Buttons */
+.btn{display:block;width:100%;padding:14px;border-radius:13px;border:none;font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:opacity .15s}
+.btn:active{opacity:.85}
+.btn-primary{background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.28);color:#fff}
+.btn-outline{background:#EEF3FB;border:1px solid #BFDBFE;color:#0F2B5B}
+.btn-danger{background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:20px;font-weight:600;border:none}
+.btn-white{background:#fff;color:#0F2B5B}
+
+/* Form */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11px;font-weight:700;color:#5E7290;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px}
+.field textarea{resize:none;line-height:1.5}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Cards */
+.card{background:#fff;border:1px solid #D1DCF0;border-radius:16px;padding:16px;margin-bottom:12px}
+
+/* Tabs */
+.tabs{display:flex;background:#EBEBEB;border-radius:10px;padding:3px;margin-bottom:14px}
+.tab{flex:1;padding:9px;border-radius:8px;border:none;background:transparent;font-size:13.5px;font-weight:500;color:#8A8A8A;cursor:pointer;transition:all .2s}
+.tab.active{background:#fff;color:#0F2B5B;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+
+/* Bottom nav */
+.nav{height:80px;border-top:1px solid #D1DCF0;display:flex;align-items:center;justify-content:space-around;background:#fff;padding-bottom:8px;flex-shrink:0}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:6px 10px}
+.nav-btn span{font-size:10px;color:#8A8A8A;font-weight:400}
+.nav-btn.active span{color:#0F2B5B;font-weight:600}
+.nav-plus{width:54px;height:54px;border-radius:27px;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(15,43,91,.4);margin-bottom:8px}
+
+/* Modal */
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:flex-end}
+.sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;padding:16px 20px 40px;max-height:90%;overflow-y:auto}
+.handle{width:40px;height:4px;background:#D1DCF0;border-radius:4px;margin:0 auto 16px}
+
+/* Header */
+.header{padding:13px 18px 10px;display:flex;align-items:center;gap:11px;background:#fff;border-bottom:1px solid #D1DCF0;flex-shrink:0}
+.back-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;color:#5E7290;padding:0}
+
+/* Progress bar */
+.progress-track{height:6px;background:#F4F7FC;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(to right,#0F2B5B,#4A1A9A);border-radius:4px;transition:width .5s}
+
+/* Badge */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+
+/* Section row */
+.section-row{display:flex;align-items:center;gap:13px;padding:14px 16px;background:transparent;border:none;border-bottom:1px solid #D1DCF0;cursor:pointer;width:100%;text-align:left}
+.section-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+
+/* Checkbox */
+.check-box{width:22px;height:22px;border-radius:7px;border:2px solid #D1DCF0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .15s}
+.check-box.checked{background:#0F2B5B;border-color:#0F2B5B}
+
+/* Animations */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet{animation:slideUp .25s ease}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="phone" id="phone">
+    <div class="status" id="status-bar" style="background:#0B1A3E">
+      <span style="font-size:15px;font-weight:600;color:#fff">9:41</span>
+      <div style="display:flex;gap:5px;align-items:center">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="3" width="3" height="8" rx="1"/><rect x="5" y="1.5" width="3" height="9.5" rx="1"/><rect x="10" y="0" width="3" height="11" rx="1"/><rect x="15" y="0" width="2" height="11" rx="1" opacity=".35"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><path d="M8 2.2C5.4 2.2 3.1 3.3 1.6 5L0 3.3A10 10 0 0 1 8 0c3 0 5.6 1.2 7.5 3.2L14 5A7.8 7.8 0 0 0 8 2.2z" opacity=".4"/><path d="M8 5.4c-1.6 0-3.1.7-4.1 1.8L2 5.5A6.8 6.8 0 0 1 8 3c2.3 0 4.4 1 5.8 2.6L12.1 7.2A5.3 5.3 0 0 0 8 5.4z" opacity=".7"/><circle cx="8" cy="10" r="1.6"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="#fff" stroke-opacity=".35"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><path d="M24 4.5v3a1.5 1.5 0 0 0 0-3z" fill="#fff" opacity=".4"/></svg>
+      </div>
+    </div>
+    <div class="screen" id="screen"></div>
+  </div>
+</div>
+
+<script>
+const initPersonal = () => ({
+  bills:[
+    {id:1,name:'Electricity Bill',amount:72.30,date:'May 17, 2024',daysUntil:3,daysLeft:'Due in 3 days',status:'upcoming',urgent:true,category:'Utilities',iban:'NL91 ABNA 0417 1643 00',reference:'REF-ELEC-2024-05',notes:'Check solar credit',proof:null},
+    {id:2,name:'Internet Bill',amount:25.00,date:'May 20, 2024',daysUntil:6,daysLeft:'Due in 6 days',status:'upcoming',urgent:false,category:'Utilities',iban:'NL20 INGB 0001 2345 67',reference:'ZIGGO-2024-05',notes:'',proof:null},
+    {id:3,name:'Water Bill',amount:30.00,date:'May 22, 2024',daysUntil:8,daysLeft:'In 8 days',status:'upcoming',urgent:false,category:'Utilities',iban:'NL56 RABO 0123 4567 89',reference:'WATER-Q2-2024',notes:'',proof:null},
+    {id:4,name:'Rent',amount:650.00,date:'May 25, 2024',daysUntil:15,daysLeft:'In 15 days',status:'upcoming',urgent:false,category:'Housing',iban:'NL02 ABNA 0123 4567 89',reference:'RENT-2024-05',notes:'Transfer before 25th',proof:null},
+    {id:5,name:'Phone Bill',amount:35.00,date:'May 28, 2024',daysUntil:18,daysLeft:'In 18 days',status:'upcoming',urgent:false,category:'Utilities',iban:'NL44 TRIO 0254 4567 89',reference:'TMOB-2024-05',notes:'',proof:null},
+    {id:6,name:'Insurance',amount:80.00,date:'May 31, 2024',daysUntil:21,daysLeft:'In 21 days',status:'upcoming',urgent:false,category:'Insurance',iban:'NL91 SNSB 0777 1234 56',reference:'ZILV-2024-05',notes:'Review December',proof:null},
+  ],
+  incomes:[{id:1,source:'Salary',amount:2500,date:'May 2024',icon:'💼'},{id:2,source:'Freelance',amount:700,date:'May 2024',icon:'💻'}],
+  homeIncomes:[{id:10,source:'Partner Income',amount:1800,date:'May 2024',icon:'🤝'}],
+  expenses:[{id:1,name:'Shopping',amount:120,date:'May 12',icon:'🛍️'},{id:2,name:'Transport',amount:45,date:'May 11',icon:'🚌'},{id:3,name:'Dining Out',amount:30,date:'May 10',icon:'🍽️'}],
+  loans:[{id:1,name:'Student Loan',lender:'DUO',total:15000,paid:5000,rate:0,monthly:300,nextDate:'May 31',iban:'NL12 INGB 0009 0001 11',notes:'Interest-free'},{id:2,name:'Car Loan',lender:'ING Bank',total:8000,paid:2400,rate:3.5,monthly:180,nextDate:'May 25',iban:'NL44 INGB 0002 4567 89',notes:'Fixed 3.5%'}],
+  savingsGoals:[{id:1,name:'Trip to Japan',saved:1500,target:3000},{id:2,name:'New Laptop',saved:450,target:1200},{id:3,name:'Emergency Fund',saved:800,target:2000}],
+  budgetCats:[{id:1,name:'Needs',amount:1400,pct:50},{id:2,name:'Savings',amount:700,pct:25},{id:3,name:'Wants',amount:700,pct:25}],
+  groceryItems:[{id:1,name:'Apples',category:'Fruits',price:3.20,checked:true},{id:2,name:'Chicken Breast',category:'Meat',price:8.50,checked:true},{id:3,name:'Milk',category:'Dairy',price:1.50,checked:false},{id:4,name:'Eggs',category:'Dairy',price:2.10,checked:false},{id:5,name:'Tomatoes',category:'Vegetables',price:1.80,checked:false},{id:6,name:'Bread',category:'Bakery',price:1.60,checked:false}],
+  groceryPurchases:[{id:101,name:'Bananas',date:'May 14',price:1.90,icon:'🍌'},{id:102,name:'Rice 2kg',date:'May 15',price:2.80,icon:'🌾'}],
+  connectedBanks:[],
+});
+
+const initFamily = () => ({
+  bills:[
+    {id:101,name:'Family Rent',amount:1200,date:'May 25, 2024',daysUntil:15,daysLeft:'In 15 days',status:'upcoming',urgent:false,category:'Housing',iban:'NL02 ABNA 0123 4567 89',reference:'RENT-FAM-2024',notes:'Split between members',proof:null},
+    {id:102,name:'Family Electricity',amount:95.40,date:'May 17, 2024',daysUntil:3,daysLeft:'Due in 3 days',status:'upcoming',urgent:true,category:'Utilities',iban:'NL91 ABNA 0417 1643 00',reference:'ELEC-FAM-2024',notes:'',proof:null},
+    {id:103,name:'Internet',amount:45,date:'May 20, 2024',daysUntil:6,daysLeft:'Due in 6 days',status:'upcoming',urgent:false,category:'Utilities',iban:'NL20 INGB 0001 2345 67',reference:'INET-FAM-2024',notes:'',proof:null},
+  ],
+  incomes:[{id:201,source:'Partner Salary',amount:2800,date:'May 2024',icon:'🤝'},{id:202,source:'Rental Income',amount:600,date:'May 2024',icon:'🏠'}],
+  homeIncomes:[],
+  expenses:[{id:301,name:'Grocery Shop',amount:87.40,date:'May 12',icon:'🛒'},{id:302,name:'School Trip',amount:45,date:'May 10',icon:'🎒'},{id:303,name:'Family Dinner',amount:62.50,date:'May 8',icon:'🍽️'}],
+  loans:[{id:501,name:'Mortgage',lender:'ABN AMRO',total:220000,paid:45000,rate:3.2,monthly:950,nextDate:'May 31',iban:'NL02 ABNA 0123 4567 89',notes:'30-year fixed'}],
+  savingsGoals:[{id:401,name:'Family Vacation',saved:1200,target:4000},{id:402,name:'Home Renovation',saved:800,target:8000}],
+  budgetCats:[{id:1,name:'Household',amount:2000,pct:50},{id:2,name:'Food',amount:800,pct:20},{id:3,name:'Activities',amount:400,pct:10}],
+  groceryItems:[{id:601,name:'Orange Juice',category:'Drinks',price:3.50,checked:false},{id:602,name:'Pasta',category:'Grains',price:1.90,checked:false},{id:603,name:'Cheese',category:'Dairy',price:4.80,checked:true},{id:604,name:'Chicken',category:'Meat',price:12.50,checked:false}],
+  groceryPurchases:[{id:701,name:'Weekly Shop',date:'May 13',price:87.40,icon:'🛒'}],
+  connectedBanks:[],
+});
+
+let S = {
+  screen:'splash',
+  profile:null,
+  viewMode:'personal',
+  tab:'home',
+  profileSection:null,
+  modal:null,
+  modalData:{},
+  subView:null,
+  subViewId:null,
+  billsTab:'upcoming',
+  grocTab:'personal',
+  onboardStep:'type',
+  onboardChosen:null,
+  familyName:'',
+  adminName:'',
+  joinCode:String(Math.floor(1000+Math.random()*9000)),
+  joinDigits:['','','',''],
+  personal:initPersonal(),
+  family:initFamily(),
+  aiMessages:[],
+  aiLoading:false,
+};
+
+const D = () => S.viewMode==='family' ? S.family : S.personal;
+const $ = id => document.getElementById(id);
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt = n => (+(+n||0)).toFixed(2);
+const hour = new Date().getHours();
+const greeting = hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+
+const AVATARS = ['👩🏾','👩🏼','👩🏻','👩🏿','🧑🏾','🧑🏼','🧑🏻','👨🏾','👨🏼','👨🏻','🦁','🐺','🦊','🐻','🐼'];
+
+const ico = {
+  back:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>`,
+  check:`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg>`,
+  chev:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8BCCF" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+  plus:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  send:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+  trash:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
+  star:`<svg width="20" height="20" viewBox="0 0 24 24" fill="#E8873A" stroke="#E8873A" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  bell:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+  homeN:(a)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="${a?'#0F2B5B':'none'}" stroke="${a?'#0F2B5B':'#8A8A8A'}" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  billN:(a)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${a?'#0F2B5B':'#8A8A8A'}" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
+  grocN:(a)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${a?'#0F2B5B':'#8A8A8A'}" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+  profN:(a)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${a?'#0F2B5B':'#8A8A8A'}" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+};
+
+function billIcon(name=''){
+  const n=name.toLowerCase();
+  if(n.includes('electric')||n.includes('power'))return`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
+  if(n.includes('internet')||n.includes('wifi')||n.includes('ziggo')||n.includes('kpn'))return`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>`;
+  if(n.includes('water'))return`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`;
+  if(n.includes('rent')||n.includes('mortgage')||n.includes('huur'))return`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`;
+  if(n.includes('phone')||n.includes('mobile')||n.includes('tmob'))return`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>`;
+  if(n.includes('insur')||n.includes('zilver'))return`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+  return`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`;
+}
+
+// Router
+function go(screen,extra={}){Object.assign(S,extra,{screen});if(screen==='app'){S.tab=S.tab||'home';S.profileSection=null;S.subView=null;S.modal=null;}render();}
+function goTab(tab){S.tab=tab;S.profileSection=null;S.subView=null;S.subViewId=null;S.modal=null;render();}
+function goSection(sec){if(sec==='grocery-section'){S.profileSection=null;goTab('grocery');return;}S.profileSection=sec;S.modal=null;S.subView=null;render();}
+function openModal(name,data={}){S.modal=name;S.modalData={...data};render();}
+function closeModal(){S.modal=null;S.modalData={};render();}
+
+// Main render
+function render(){
+  const scr=$('screen');if(!scr)return;
+  const sb=$('status-bar');
+
+  if(S.screen==='splash'){sb.style.background='linear-gradient(160deg,#0B1A3E 0%,#1A1468 35%,#3B1B8A 65%,#6B21A8 100%)';sb.querySelector('span').style.color='white';}
+  else if(S.screen==='onboarding'){sb.style.background='#f8f8f8';sb.querySelector('span').style.color='#0A1628';}
+  else{sb.style.background='#fff';sb.querySelector('span').style.color='#0A1628';}
+
+  let html='';
+  if(S.screen==='splash') html=renderSplash();
+  else if(S.screen==='login') html=renderLogin();
+  else if(S.screen==='signup') html=renderSignup();
+  else if(S.screen==='onboarding') html=renderOnboarding();
+  else if(S.screen==='app') html=renderApp();
+  scr.innerHTML=html;
+}
+
+// Splash
+function renderSplash(){return`<div style="flex:1;background:linear-gradient(160deg,#0B1A3E 0%,#1A1468 35%,#3B1B8A 65%,#6B21A8 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 32px 48px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-40px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(139,49,199,.18);filter:blur(40px)"></div>
+  <div style="position:absolute;bottom:-60px;left:-30px;width:200px;height:200px;border-radius:50%;background:rgba(15,43,91,.35);filter:blur(50px)"></div>
+  <div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;position:relative;z-index:1">
+    <div style="width:110px;height:110px;border-radius:32px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;margin-bottom:26px">
+      <span style="font-size:54px;font-weight:900;color:white">F</span>
+    </div>
+    <div style="font-size:44px;font-weight:900;color:#fff;letter-spacing:-1.5px;margin-bottom:10px">Finora</div>
+    <div style="font-size:16px;color:rgba(255,255,255,.55)">Smart money management</div>
+  </div>
+  <div style="width:100%;display:flex;flex-direction:column;gap:11px;position:relative;z-index:1">
+    <button onclick="go('signup')" style="width:100%;padding:15px;border-radius:16px;background:#fff;border:none;color:#0F2B5B;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit">Get Started</button>
+    <button onclick="go('login')" style="width:100%;padding:15px;border-radius:16px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.28);color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit">Log In</button>
+    <button onclick="quickPersonal()" style="background:none;border:none;color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;padding:8px;font-family:inherit">Skip — try as Personal Account →</button>
+  </div>
+</div>`;}
+
+function quickPersonal(){S.profile={name:'Lisa',email:'lisa@email.com',avatar:'👩🏾',accountType:'personal',familyName:null,joinCode:null,isAdmin:false};S.viewMode='personal';go('app');}
+
+// Auth screens
+function socialBtns(){return`
+<button onclick="socialAuth()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:12px;border:1.5px solid #D1DCF0;background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:#0A1628;margin-bottom:11px;font-family:inherit">
+  <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+  Continue with Google
+</button>
+<button onclick="socialAuth()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:12px;border:1.5px solid #D1DCF0;background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:#0A1628;margin-bottom:11px;font-family:inherit">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="#000"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+  Continue with Apple
+</button>`;}
+
+function socialAuth(){S.profile={name:'Lisa',email:'lisa@email.com',avatar:'👩🏾',accountType:'personal',familyName:null,joinCode:null,isAdmin:false};go('onboarding',{onboardStep:'type',onboardChosen:null});}
+
+function renderLogin(){return`<div style="flex:1;padding:16px 26px 28px;overflow-y:auto;background:#fff">
+  <button onclick="go('splash')" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:18px;font-size:13px">${ico.back} Back</button>
+  <div style="font-size:26px;font-weight:800;color:#0A1628;margin-bottom:4px">Welcome back 👋</div>
+  <div style="font-size:13.5px;color:#5E7290;margin-bottom:22px">Log in to your Finora account</div>
+  ${socialBtns()}
+  <div style="display:flex;align-items:center;gap:10px;margin:4px 0 16px"><div style="flex:1;height:1px;background:#D1DCF0"></div><span style="font-size:12px;color:#A8BCCF">or with email</span><div style="flex:1;height:1px;background:#D1DCF0"></div></div>
+  <div class="field"><label>Email</label><input id="le" type="email" value="lisa.tendo@email.com" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+  <div class="field"><label>Password</label><input id="lp" type="password" placeholder="••••••••" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+  <div style="text-align:right;margin-bottom:14px"><span style="font-size:13px;color:#0F2B5B;font-weight:600;cursor:pointer">Forgot Password?</span></div>
+  <button onclick="S.profile={name:'Lisa',email:$('le')?.value||'lisa@email.com',avatar:'👩🏾',accountType:'personal',familyName:null,joinCode:null,isAdmin:false};go('onboarding',{onboardStep:'type',onboardChosen:null})" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Log In</button>
+  <p style="text-align:center;font-size:13px;color:#5E7290;margin-top:14px">No account? <span style="color:#0F2B5B;font-weight:600;cursor:pointer" onclick="go('signup')">Sign up</span></p>
+</div>`;}
+
+function renderSignup(){return`<div style="flex:1;padding:16px 26px 28px;overflow-y:auto;background:#fff">
+  <button onclick="go('splash')" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:16px;font-size:13px">${ico.back} Back</button>
+  <div style="font-size:26px;font-weight:800;color:#0A1628;margin-bottom:4px">Create account</div>
+  <div style="font-size:13.5px;color:#5E7290;margin-bottom:22px">Start managing your money smarter</div>
+  ${socialBtns()}
+  <div style="display:flex;align-items:center;gap:10px;margin:4px 0 16px"><div style="flex:1;height:1px;background:#D1DCF0"></div><span style="font-size:12px;color:#A8BCCF">or with email</span><div style="flex:1;height:1px;background:#D1DCF0"></div></div>
+  <div class="field"><label>Full Name</label><input id="sn" placeholder="e.g. Lisa Tendo" value="Lisa Tendo" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+  <div class="field"><label>Email</label><input id="se" type="email" placeholder="you@email.com" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+  <div class="field"><label>Password</label><input id="sp" type="password" placeholder="Min. 8 characters" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+  <button onclick="S.profile={name:$('sn')?.value||'Lisa',email:$('se')?.value||'lisa@email.com',avatar:'👩🏾',accountType:'personal',familyName:null,joinCode:null,isAdmin:false};go('onboarding',{onboardStep:'type',onboardChosen:null})" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px">Create Account</button>
+  <p style="text-align:center;font-size:13px;color:#5E7290;margin-top:14px">Already have one? <span style="color:#0F2B5B;font-weight:600;cursor:pointer" onclick="go('login')">Log in</span></p>
+</div>`;}
+
+// Onboarding
+function renderOnboarding(){
+  const types=[
+    {id:'personal',icon:'👤',label:'Personal Account',color:'#0F2B5B',bg:'#EEF3FB',desc:'Private bills, budget & savings — only visible to you.'},
+    {id:'family',icon:'👨‍👩‍👧',label:'Family Account',color:'#D97706',bg:'#FFF7ED',desc:'Shared household budget visible to all family members.'},
+    {id:'both',icon:'🔀',label:'Personal + Family',color:'#7C3AED',bg:'#EDE9FE',desc:'Your private account AND a shared family account. Switch anytime.'},
+  ];
+  const B=(t,b)=>`<button onclick="go('app')" style="display:none"></button>`;
+  const step=S.onboardStep;
+
+  if(step==='type')return`<div style="flex:1;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+    <div style="height:4px;background:#F4F7FC;flex-shrink:0"><div style="height:100%;width:40%;background:linear-gradient(to right,#0F2B5B,#4A1A9A)"></div></div>
+    <div style="flex:1;overflow-y:auto;padding:22px 22px 28px">
+      <div style="font-size:22px;font-weight:800;color:#0A1628;margin-bottom:6px">How will you use Finora?</div>
+      <div style="font-size:13.5px;color:#5E7290;margin-bottom:20px">Choose your account type. You can change this later.</div>
+      ${types.map(t=>`<button onclick="S.onboardChosen='${t.id}';render()" style="display:flex;align-items:center;gap:13px;padding:14px;border-radius:15px;border:2px solid ${S.onboardChosen===t.id?t.color:'#D1DCF0'};background:${S.onboardChosen===t.id?t.bg:'#fff'};cursor:pointer;text-align:left;font-family:inherit;margin-bottom:10px;width:100%;transition:all .18s">
+        <div style="width:44px;height:44px;border-radius:12px;background:${S.onboardChosen===t.id?t.color:'#F4F7FC'};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${t.icon}</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:700;color:#0A1628;margin-bottom:2px">${t.label}</div><div style="font-size:12px;color:#5E7290;line-height:1.5">${t.desc}</div></div>
+        <div style="width:20px;height:20px;border-radius:50%;border:2px solid ${S.onboardChosen===t.id?t.color:'#D1DCF0'};background:${S.onboardChosen===t.id?t.color:'white'};flex-shrink:0;display:flex;align-items:center;justify-content:center">${S.onboardChosen===t.id?'<div style="width:7px;height:7px;border-radius:50%;background:white"></div>':''}</div>
+      </button>`).join('')}
+      <button onclick="continueOnboard()" style="width:100%;padding:15px;border-radius:14px;border:none;background:${S.onboardChosen?'linear-gradient(135deg,#0F2B5B,#4A1A9A)':'#D1DCF0'};color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px;transition:all .3s">
+        ${S.onboardChosen?'Continue →':'Select an option first'}
+      </button>
+    </div>
+  </div>`;
+
+  if(step==='family-choose')return`<div style="flex:1;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+    <div style="height:4px;background:#F4F7FC;flex-shrink:0"><div style="height:100%;width:70%;background:linear-gradient(to right,#0F2B5B,#4A1A9A)"></div></div>
+    <div style="flex:1;overflow-y:auto;padding:22px">
+      <button onclick="S.onboardStep='type';render()" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:20px;font-size:13px">${ico.back} Back</button>
+      <div style="font-size:22px;font-weight:800;color:#0A1628;margin-bottom:6px">Set Up Family Account</div>
+      <div style="font-size:13.5px;color:#5E7290;margin-bottom:26px">Create a new family or join one that exists.</div>
+      <button onclick="S.onboardStep='family-create1';render()" style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;border:1.5px solid #D1DCF0;background:#fff;cursor:pointer;text-align:left;font-family:inherit;margin-bottom:12px;width:100%">
+        <div style="width:52px;height:52px;border-radius:15px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:26px">👑</div>
+        <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#0A1628;margin-bottom:3px">Create Family Account</div><div style="font-size:12.5px;color:#5E7290">You're the admin. Share a 4-digit code.</div></div>${ico.chev}
+      </button>
+      <button onclick="S.onboardStep='family-join';render()" style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;border:1.5px solid #D1DCF0;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%">
+        <div style="width:52px;height:52px;border-radius:15px;background:#FFF7ED;display:flex;align-items:center;justify-content:center;font-size:26px">🔑</div>
+        <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#0A1628;margin-bottom:3px">Join Family Account</div><div style="font-size:12.5px;color:#5E7290">Enter the 4-digit code from your admin.</div></div>${ico.chev}
+      </button>
+      ${S.onboardChosen==='both'?`<button onclick="finishOnboard({accountType:'both'})" style="margin-top:16px;background:none;border:none;color:#5E7290;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline">Skip for now, set up later</button>`:''}
+    </div>
+  </div>`;
+
+  if(step==='family-create1')return`<div style="flex:1;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+    <div style="height:4px;background:#F4F7FC;flex-shrink:0"><div style="height:100%;width:80%;background:linear-gradient(to right,#0F2B5B,#4A1A9A)"></div></div>
+    <div style="flex:1;overflow-y:auto;padding:22px">
+      <button onclick="S.onboardStep='family-choose';render()" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:20px;font-size:13px">${ico.back} Back</button>
+      <div style="font-size:22px;font-weight:800;color:#0A1628;margin-bottom:6px">Create Family Account</div>
+      <div style="font-size:13.5px;color:#5E7290;margin-bottom:22px">You'll be the admin. Share the join code with family.</div>
+      <div class="field"><label>Family Name *</label><input id="ob-fn" placeholder="e.g. The Tendo Family" value="${esc(S.familyName)}" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+      <div class="field" style="margin-bottom:26px"><label>Your Name *</label><input id="ob-an" placeholder="e.g. Lisa" value="${esc(S.adminName||S.profile?.name||'')}" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+      <button onclick="obCreate()" style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Next — Get Join Code →</button>
+    </div>
+  </div>`;
+
+  if(step==='family-create2'){const jc=S.joinCode;return`<div style="flex:1;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+    <div style="height:4px;background:#F4F7FC;flex-shrink:0"><div style="height:100%;width:100%;background:linear-gradient(to right,#0F2B5B,#4A1A9A)"></div></div>
+    <div style="flex:1;overflow-y:auto;padding:22px 28px 32px;text-align:center">
+      <button onclick="S.onboardStep='family-create1';render()" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:20px;font-size:13px;margin-left:-6px">${ico.back} Back</button>
+      <div style="width:64px;height:64px;border-radius:20px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px">👑</div>
+      <div style="font-size:20px;font-weight:800;color:#0A1628;margin-bottom:8px">Family Join Code</div>
+      <div style="font-size:13px;color:#5E7290;line-height:1.6;margin-bottom:22px">Share with family to join <strong>${esc(S.familyName)}</strong>.</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:10px">
+        ${String(jc).split('').map(d=>`<div style="width:62px;height:72px;border-radius:16px;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:white;box-shadow:0 4px 16px rgba(15,43,91,.3)">${d}</div>`).join('')}
+      </div>
+      <div style="font-size:12px;color:#5E7290;margin-bottom:18px">Admin: <strong>${esc(S.adminName)}</strong></div>
+      <div style="background:#EEF3FB;border:1px solid #BFDBFE;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#5E7290;line-height:1.6;text-align:left">💡 Family members: Finora → Log In → Onboarding → Join Family → enter code <strong style="color:#0F2B5B;font-size:15px;letter-spacing:2px">${jc}</strong></div>
+      <div style="display:flex;gap:9px;margin-bottom:12px">
+        <button onclick="try{navigator.clipboard.writeText('${jc}')}catch(e){}" style="flex:1;padding:11px;font-size:13px;font-weight:600;background:#EEF3FB;border:1px solid #BFDBFE;border-radius:11px;color:#0F2B5B;cursor:pointer;font-family:inherit">📋 Copy Code</button>
+        <button onclick="try{navigator.share({title:'Join on Finora',text:'Code: ${jc}'})}catch(e){}" style="flex:1;padding:11px;font-size:13px;font-weight:600;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:11px;color:white;cursor:pointer;font-family:inherit">↗ Share</button>
+      </div>
+      <button onclick="finishOnboard({accountType:S.onboardChosen||'both',familyName:S.familyName,adminName:S.adminName,joinCode:S.joinCode,isAdmin:true})" style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Start Using Finora 🚀</button>
+    </div>
+  </div>`;}
+
+  if(step==='family-join')return`<div style="flex:1;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+    <div style="height:4px;background:#F4F7FC;flex-shrink:0"><div style="height:100%;width:90%;background:linear-gradient(to right,#0F2B5B,#4A1A9A)"></div></div>
+    <div style="flex:1;overflow-y:auto;padding:22px 28px 36px;display:flex;flex-direction:column;align-items:center">
+      <div style="align-self:flex-start;margin-bottom:20px"><button onclick="S.onboardStep='family-choose';render()" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;font-size:13px">${ico.back} Back</button></div>
+      <div style="width:64px;height:64px;border-radius:20px;background:#FFF7ED;border:2px solid #FCD34D;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:18px">🔑</div>
+      <div style="font-size:22px;font-weight:800;color:#0A1628;margin-bottom:8px;text-align:center">Enter Family Code</div>
+      <div style="font-size:13.5px;color:#5E7290;text-align:center;line-height:1.6;margin-bottom:28px;max-width:280px">Get the 4-digit code from your family admin.</div>
+      <div style="display:flex;gap:12px;margin-bottom:28px">
+        ${[0,1,2,3].map(i=>`<input id="jd${i}" type="tel" maxlength="1" value="${S.joinDigits[i]||''}" oninput="jdInput(this,${i})" onkeydown="jdKey(event,${i})" style="width:64px;height:74px;border-radius:16px;border:2.5px solid ${S.joinDigits[i]?'#0F2B5B':'#D1DCF0'};background:${S.joinDigits[i]?'#EEF3FB':'#F4F7FC'};font-size:30px;font-weight:800;color:#0F2B5B;text-align:center;font-family:monospace;outline:none">`).join('')}
+      </div>
+      <button onclick="doJoin()" style="width:100%;padding:15px;border-radius:14px;border:none;background:${S.joinDigits.every(d=>d)?'linear-gradient(135deg,#0F2B5B,#4A1A9A)':'#D1DCF0'};color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s">
+        ${S.joinDigits.every(d=>d)?'Join Family Account':'Enter all 4 digits'}
+      </button>
+    </div>
+  </div>`;
+  return'';
+}
+
+function continueOnboard(){
+  if(!S.onboardChosen)return;
+  if(S.onboardChosen==='personal'){finishOnboard({accountType:'personal'});}
+  else{S.onboardStep='family-choose';render();}
+}
+
+function obCreate(){
+  const fn=$('ob-fn')?.value?.trim();const an=$('ob-an')?.value?.trim();
+  if(!fn||!an){alert('Please fill in both fields.');return;}
+  S.familyName=fn;S.adminName=an;S.onboardStep='family-create2';render();
+}
+
+function jdInput(el,i){const v=el.value.replace(/[^0-9]/g,'').slice(-1);el.value=v;S.joinDigits[i]=v;if(v&&i<3)setTimeout(()=>$(`jd${i+1}`)?.focus(),10);render();}
+function jdKey(e,i){if(e.key==='Backspace'&&!S.joinDigits[i]&&i>0)$(`jd${i-1}`)?.focus();}
+
+function doJoin(){
+  if(!S.joinDigits.every(d=>d))return;
+  finishOnboard({accountType:S.onboardChosen||'both',familyName:'The Family',joinCode:S.joinDigits.join(''),isAdmin:false});
+}
+
+function finishOnboard(profile){
+  S.profile={name:S.profile?.name||'Lisa',email:S.profile?.email||'lisa@email.com',avatar:S.profile?.avatar||'👩🏾',accountType:'personal',familyName:null,joinCode:null,isAdmin:false,...profile};
+  S.viewMode=S.profile.accountType==='family'?'family':'personal';
+  go('app');
+}
+
+// App shell
+function renderApp(){
+  let main='',showNav=true;
+  if(S.profileSection){main=renderSection();showNav=false;}
+  else if(S.subView==='bill-detail'){main=renderBillDetail();showNav=false;}
+  else if(S.tab==='home')main=renderHome();
+  else if(S.tab==='bills')main=renderBills();
+  else if(S.tab==='grocery')main=renderGrocery();
+  else if(S.tab==='profile')main=renderProfile();
+  const nav=showNav?`<div class="nav"><button class="nav-btn${S.tab==='home'?' active':''}" onclick="goTab('home')">${ico.homeN(S.tab==='home')}<span>Home</span></button><button class="nav-btn${S.tab==='bills'?' active':''}" onclick="goTab('bills')">${ico.billN(S.tab==='bills')}<span>Bills</span></button><button class="nav-plus" onclick="openModal('quick-add')">${ico.plus}</button><button class="nav-btn${S.tab==='grocery'?' active':''}" onclick="goTab('grocery')">${ico.grocN(S.tab==='grocery')}<span>Grocery</span></button><button class="nav-btn${S.tab==='profile'?' active':''}" onclick="goTab('profile')">${ico.profN(S.tab==='profile')}<span>Profile</span></button></div>`:'';
+  const modal=S.modal?renderModal():'';
+  return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative">${main}${nav}${modal}</div>`;
+}
+
+// Home tab
+function renderHome(){
+  const d=D();const bills=d.bills||[];const p=S.profile||{};
+  const upcoming=bills.filter(b=>b.status==='upcoming').sort((a,b)=>(a.daysUntil||99)-(b.daysUntil||99));
+  const paid=bills.filter(b=>b.status==='paid');
+  const overdue=upcoming.filter(b=>b.urgent).length;
+  const totalDue=upcoming.reduce((s,b)=>s+(+b.amount||0),0);
+  const gi=d.groceryItems||[];const gp=d.groceryPurchases||[];
+  const gSpent=gi.reduce((s,i)=>s+(+i.price||0),0)+gp.reduce((s,p)=>s+(+p.price||0),0);
+  const gBudget=400;const gPct=Math.min(Math.round(gSpent/gBudget*100),100);
+  const top2=upcoming.slice(0,2);
+  const hasFamily=['family','both'].includes(p.accountType);
+
+  return`<div class="scroll" style="background:#f0f4fa">
+  <div style="background:linear-gradient(135deg,#0F2B5B 0%,#1B4B9A 60%,#2563EB 100%);padding:18px 20px 26px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-50px;right:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)"></div>
+    <div style="position:absolute;bottom:-40px;left:-20px;width:130px;height:130px;border-radius:50%;background:rgba(232,135,58,.12)"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:${hasFamily?'10px':'22px'};position:relative;z-index:1">
+      <div><div style="font-size:14px;color:rgba(255,255,255,.78);margin-bottom:3px">Hello, ${esc(p.name||'Lisa')} 👋</div><div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-.5px">${greeting}!</div></div>
+      <div style="display:flex;gap:9px">
+        <button onclick="openModal('ai')" style="width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer">${ico.star}</button>
+        <button style="width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;cursor:pointer">${ico.bell}</button>
+      </div>
+    </div>
+    ${hasFamily?`<div style="position:relative;z-index:1;margin-bottom:14px"><div style="display:inline-flex;background:rgba(255,255,255,.15);border-radius:50px;padding:3px;border:1px solid rgba(255,255,255,.2)">
+      <button onclick="S.viewMode='personal';render()" style="display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:50px;background:${S.viewMode==='personal'?'#fff':'transparent'};border:none;cursor:pointer;font-family:inherit;transition:all .2s"><span style="font-size:13px">👤</span><span style="font-size:12px;font-weight:700;color:${S.viewMode==='personal'?'#0F2B5B':'rgba(255,255,255,.8)'}">Personal</span></button>
+      <button onclick="S.viewMode='family';render()" style="display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:50px;background:${S.viewMode==='family'?'#fff':'transparent'};border:none;cursor:pointer;font-family:inherit;transition:all .2s"><span style="font-size:13px">👨‍👩‍👧</span><span style="font-size:12px;font-weight:700;color:${S.viewMode==='family'?'#0F2B5B':'rgba(255,255,255,.8)'}">${p.familyName?.split(' ')[0]||'Family'}</span></button>
+    </div></div>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;position:relative;z-index:1">
+      <div style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:13px 11px;backdrop-filter:blur(10px)">
+        <div style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div style="font-size:10.5px;color:rgba(255,255,255,.7);margin-bottom:5px;line-height:1.2">Due This Month</div>
+        <div style="font-size:20px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:2px">€${(+totalDue||0).toFixed(0)}</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.55)">${upcoming.length} pending</div>
+      </div>
+      <div style="background:rgba(22,163,74,.25);border:1px solid rgba(22,163,74,.4);border-radius:18px;padding:13px 11px">
+        <div style="width:30px;height:30px;border-radius:9px;background:rgba(22,163,74,.4);display:flex;align-items:center;justify-content:center;margin-bottom:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div style="font-size:10.5px;color:rgba(255,255,255,.7);margin-bottom:5px">Paid</div>
+        <div style="font-size:20px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:2px">${paid.length}</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.55)">€${paid.reduce((s,b)=>s+(+b.amount||0),0).toFixed(0)} cleared</div>
+      </div>
+      <div style="background:${overdue>0?'rgba(220,38,38,.28)':'rgba(255,255,255,.1)'};border:1px solid ${overdue>0?'rgba(220,38,38,.45)':'rgba(255,255,255,.15)'};border-radius:18px;padding:13px 11px">
+        <div style="width:30px;height:30px;border-radius:9px;background:${overdue>0?'rgba(220,38,38,.45)':'rgba(255,255,255,.15)'};display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:14px;font-weight:800;color:white">!</div>
+        <div style="font-size:10.5px;color:rgba(255,255,255,.7);margin-bottom:5px">Overdue</div>
+        <div style="font-size:20px;font-weight:800;color:${overdue>0?'#FCA5A5':'#fff'};letter-spacing:-.5px;margin-bottom:2px">${overdue}</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.55)">${overdue>0?'Needs attention':'All on track'}</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:18px 18px 4px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:15px;font-weight:700;color:#0A1628">Priority Bills</div>
+      <button onclick="goTab('bills')" style="background:none;border:none;cursor:pointer;font-size:13px;color:#0F2B5B;font-weight:600;font-family:inherit">See all (${upcoming.length})</button>
+    </div>
+    <div style="background:#fff;border-radius:16px;border:1px solid #D1DCF0;overflow:hidden">
+      ${top2.length===0?'<div style="padding:24px;text-align:center;color:#A8BCCF;font-size:13px">🎉 No upcoming bills!</div>':
+        top2.map((b,i)=>{const uc=b.urgent?'#DC2626':b.daysUntil<=6?'#D97706':'#0F2B5B';const ub=b.urgent?'#FEE2E2':b.daysUntil<=6?'#FFF7ED':'#EEF3FB';
+          return`<button onclick="S.subView='bill-detail';S.subViewId=${b.id};render()" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;background:transparent;border:none;border-bottom:${i<top2.length-1?'1px solid #D1DCF0':'none'};cursor:pointer;text-align:left;font-family:inherit">
+            <div style="width:40px;height:40px;border-radius:12px;background:${ub};color:${uc};display:flex;align-items:center;justify-content:center;flex-shrink:0">${billIcon(b.name)}</div>
+            <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;color:#0A1628">${esc(b.name)}</div><div style="font-size:11.5px;color:${uc};font-weight:600;margin-top:2px">${esc(b.daysLeft)}</div></div>
+            <div style="font-size:14px;font-weight:700;color:#0A1628">€${fmt(b.amount)}</div>
+          </button>`;
+        }).join('')}
+      ${upcoming.length>2?`<button onclick="goTab('bills')" style="width:100%;padding:10px;background:#F4F7FC;border:none;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:inherit"><span style="font-size:12.5px;font-weight:600;color:#0F2B5B">View all ${upcoming.length} bills</span>${ico.chev}</button>`:''}
+    </div>
+  </div>
+
+  <div style="padding:14px 18px 4px">
+    <button onclick="goTab('grocery')" style="width:100%;background:#fff;border:1px solid #D1DCF0;border-radius:16px;padding:15px;cursor:pointer;text-align:left;font-family:inherit">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:34px;height:34px;border-radius:10px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:17px">🛒</div><div style="font-size:14px;font-weight:700;color:#0A1628">Grocery Budget</div></div>
+        <div style="font-size:12px;color:#0F2B5B;font-weight:600">View →</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px">
+        <div><div style="font-size:22px;font-weight:800;color:#0A1628">€${fmt(gSpent)}</div><div style="font-size:11.5px;color:#5E7290">of €${gBudget} budget</div></div>
+        <div style="text-align:right"><div style="font-size:15px;font-weight:700;color:${gPct>85?'#DC2626':'#E8873A'}">€${fmt(gBudget-gSpent)}</div><div style="font-size:11.5px;color:#5E7290">remaining</div></div>
+      </div>
+      <div style="height:6px;background:#F4F7FC;border-radius:4px;overflow:hidden;margin-bottom:8px"><div style="height:100%;background:${gPct>85?'#DC2626':'linear-gradient(to right,#0F2B5B,#1B4B9A)'};border-radius:4px;width:${gPct}%"></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${gi.filter(i=>!i.checked).slice(0,4).map(i=>`<div style="background:#F4F7FC;border-radius:20px;padding:3px 9px;font-size:11.5px;color:#5E7290">${esc(i.name)}</div>`).join('')}
+        ${gi.filter(i=>!i.checked).length===0?'<div style="font-size:12px;color:#16A34A;font-weight:600">✓ All checked!</div>':''}
+      </div>
+    </button>
+  </div>
+
+  <div style="padding:14px 18px 28px">
+    <div style="font-size:14px;font-weight:700;color:#0A1628;margin-bottom:12px">Spending Overview</div>
+    <div class="card">
+      ${[{n:'Housing',v:850,c:'#0F2B5B'},{n:'Food',v:620,c:'#1B4B9A'},{n:'Transport',v:420,c:'#2563EB'},{n:'Utilities',v:230,c:'#E8873A'},{n:'Other',v:340,c:'#F59E4A'}].map(x=>`
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+        <div style="width:90px;font-size:12.5px;color:#5E7290">${x.n}</div>
+        <div style="flex:1;height:6px;background:#F4F7FC;border-radius:4px;overflow:hidden"><div style="height:100%;background:${x.c};border-radius:4px;width:${Math.round(x.v/850*100)}%"></div></div>
+        <div style="font-size:12.5px;font-weight:700;color:#0A1628;min-width:38px;text-align:right">€${x.v}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>`;
+}
+
+// Bills tab
+function renderBills(){
+  const d=D();const bills=d.bills||[];
+  const tab=S.billsTab||'upcoming';
+  const upcoming=bills.filter(b=>b.status==='upcoming').sort((a,b)=>(a.daysUntil||99)-(b.daysUntil||99));
+  const paid=bills.filter(b=>b.status==='paid');
+  const list=tab==='upcoming'?upcoming:paid;
+  return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+  <div class="header" style="background:#fff">
+    <div style="font-size:22px;font-weight:800;color:#0A1628;flex:1">Bills</div>
+    <button onclick="openModal('scan-bill')" style="background:#F4F7FC;border:1px solid #D1DCF0;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:#0A1628;font-family:inherit;margin-right:6px">📄 Scan</button>
+    <button onclick="openModal('add-bill')" style="background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:600;color:white;font-family:inherit">+ Add</button>
+  </div>
+  <div style="margin:10px 18px 0;background:#fff;border:1px solid #D1DCF0;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:11px;flex-shrink:0">
+    <div style="width:36px;height:36px;border-radius:10px;background:#EEF3FB;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px">🎙️</div>
+    <div><div style="font-size:13px;font-weight:600;color:#0A1628">Add bill with your voice</div><div style="font-size:11.5px;color:#5E7290">e.g. "Electricity 72 euros due May 17"</div></div>
+  </div>
+  <div style="padding:10px 18px 6px;flex-shrink:0"><div class="tabs"><button class="tab${tab==='upcoming'?' active':''}" onclick="S.billsTab='upcoming';render()">Upcoming (${upcoming.length})</button><button class="tab${tab==='paid'?' active':''}" onclick="S.billsTab='paid';render()">Paid (${paid.length})</button></div></div>
+  <div class="scroll" style="padding:0 18px 16px">
+    ${list.length===0?`<div style="text-align:center;padding:40px;color:#A8BCCF;font-size:13px">${tab==='upcoming'?'🎉 All bills paid! Add a new one below.':'No paid bills yet.'}</div>`:
+      `<div class="card" style="padding:0;overflow:hidden">
+        ${list.map((b,i)=>{const uc=b.urgent?'#DC2626':b.daysUntil<=6?'#D97706':'#16A34A';
+          return`<button onclick="S.subView='bill-detail';S.subViewId=${b.id};render()" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;background:transparent;border:none;border-bottom:${i<list.length-1?'1px solid #D1DCF0':'none'};cursor:pointer;text-align:left;font-family:inherit">
+            <div style="width:40px;height:40px;border-radius:12px;background:#EEF3FB;color:#0F2B5B;display:flex;align-items:center;justify-content:center;flex-shrink:0">${billIcon(b.name)}</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:${b.status==='paid'?'#A8BCCF':'#0A1628'};text-decoration:${b.status==='paid'?'line-through':'none'}">${esc(b.name)}</div><div style="font-size:12px;color:#5E7290;margin-top:1px">${esc(b.date)}</div></div>
+            <div style="text-align:right"><div style="font-size:14px;font-weight:700;color:${b.status==='paid'?'#A8BCCF':'#0A1628'}">€${fmt(b.amount)}</div><div style="font-size:11.5px;font-weight:600;color:${b.status==='paid'?'#16A34A':uc}">${b.status==='paid'?'Paid ✓':esc(b.daysLeft)}</div></div>
+          </button>`;
+        }).join('')}
+      </div>`}
+  </div>
+</div>`;
+}
+
+// Bill detail
+function renderBillDetail(){
+  const b=(D().bills||[]).find(x=>x.id===S.subViewId);
+  if(!b)return`<div class="header"><button class="back-btn" onclick="S.subView=null;render()">${ico.back}</button><div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">Bill</div></div>`;
+  const uc=b.urgent?'#DC2626':b.daysUntil<=6?'#D97706':'#0F2B5B';
+  return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+  <div class="header" style="background:#fff">
+    <button class="back-btn" onclick="S.subView=null;render()">${ico.back}</button>
+    <div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">${esc(b.name)}</div>
+    ${b.status==='upcoming'?`<button onclick="payBill(${b.id})" style="background:#0F2B5B;border:none;border-radius:20px;padding:7px 14px;color:white;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit">Pay Now</button>`:''}
+  </div>
+  <div class="scroll" style="padding:16px 18px 28px">
+    <div style="background:linear-gradient(135deg,#0F2B5B,#1B4B9A);border-radius:16px;padding:20px;text-align:center;color:white;margin-bottom:14px;border:none">
+      <div style="font-size:36px;font-weight:900;margin-bottom:4px">€${fmt(b.amount)}</div>
+      <div style="font-size:13px;opacity:.8">${esc(b.name)}</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px">${b.status==='paid'?'✓ Paid':esc(b.daysLeft)}</div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      ${[['Due Date',b.date],['Category',b.category||'—'],['Status',b.status==='paid'?'✓ Paid':'Upcoming'],['Days Until',b.daysLeft]].map(r=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F4F7FC"><span style="font-size:12.5px;color:#5E7290">${r[0]}</span><span style="font-size:13px;font-weight:600;color:#0A1628">${esc(r[1])}</span></div>`).join('')}
+    </div>
+    ${b.iban?`<div class="card" style="margin-bottom:14px">
+      <div style="font-size:11px;color:#5E7290;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">IBAN</div>
+      <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-family:monospace;font-size:12px;color:#0A1628;font-weight:600;letter-spacing:.4px">${esc(b.iban)}</span><button onclick="try{navigator.clipboard.writeText('${esc(b.iban)}')}catch(e){}" style="background:#EEF3FB;border:none;border-radius:6px;padding:4px 10px;font-size:11px;color:#0F2B5B;font-weight:600;cursor:pointer;font-family:inherit">Copy</button></div>
+      ${b.reference?`<div style="margin-top:10px"><div style="font-size:11px;color:#5E7290;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Reference</div><div style="font-family:monospace;font-size:12px;color:#0A1628;font-weight:600">${esc(b.reference)}</div></div>`:''}
+    </div>`:''}
+    ${b.notes?`<div style="background:#FFF7ED;border-left:3px solid #E8873A;border-radius:0 8px 8px 0;padding:9px 12px;margin-bottom:14px;font-size:13px;color:#0A1628;line-height:1.5">📝 ${esc(b.notes)}</div>`:''}
+    ${b.status==='upcoming'?`<button onclick="payBill(${b.id})" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:9px">Pay Now</button>
+    <button onclick="if(confirm('Delete this bill?'))deleteBill(${b.id})" style="width:100%;padding:12px;border-radius:13px;border:none;background:#FEE2E2;color:#DC2626;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Delete Bill</button>`:''}
+  </div>
+</div>`;
+}
+
+function payBill(id){const d=D();const b=(d.bills||[]).find(x=>x.id===id);if(b){b.status='paid';S.subView=null;}render();}
+function deleteBill(id){const d=D();d.bills=(d.bills||[]).filter(b=>b.id!==id);S.subView=null;render();}
+
+// Grocery tab
+function renderGrocery(){
+  const d=D();
+  const grocTab=S.grocTab||(S.viewMode==='personal'?'personal':'family');
+  const mOff=S.grocMonthOff||0; // 0=current, -1=last month, etc.
+  const mLabel=monthLabel(mOff);
+  const isCurrent=mOff===0;
+  const items=isCurrent?(d.groceryItems||[]):[];
+  const purchases=isCurrent?(d.groceryPurchases||[]):[];
+  const budget=grocTab==='personal'?400:800;
+  const histSpent=GROC_HIST[grocTab]?.[mOff];
+  const currentSpent=items.reduce((s,i)=>s+(+i.price||0),0)+purchases.reduce((s,p)=>s+(+p.price||0),0);
+  const spent=isCurrent?currentSpent:(histSpent??currentSpent);
+  const pct=Math.min(Math.round(spent/budget*100),100);
+
+  // Build 6-month bar chart data
+  const barData=[-5,-4,-3,-2,-1,0].map(off=>{
+    const s=off===0?currentSpent:(GROC_HIST[grocTab]?.[off]??0);
+    return{off,label:monthLabel(off).slice(0,3),spent:s,pct:Math.min(Math.round(s/budget*100),100),active:off===mOff};
+  });
+  const maxBar=Math.max(...barData.map(b=>b.spent),1);
+
+  return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+  <div class="header" style="background:#fff">
+    <div style="font-size:22px;font-weight:800;color:#0A1628;flex:1">Grocery</div>
+    ${isCurrent?`<button onclick="openModal('add-grocery')" style="background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:600;color:white;font-family:inherit">+ Add</button>`:''}
+  </div>
+  <!-- Personal/Family tabs -->
+  <div style="margin:10px 18px 0;flex-shrink:0"><div style="display:flex;border:1px solid #D1DCF0;border-radius:12px;overflow:hidden">
+    <button onclick="S.grocTab='family';render()" style="flex:1;padding:11px;background:${grocTab==='family'?'#0F2B5B':'transparent'};color:${grocTab==='family'?'white':'#5E7290'};font-size:13.5px;font-weight:${grocTab==='family'?700:400};border:none;cursor:pointer;font-family:inherit">👨‍👩‍👧 Family</button>
+    <button onclick="S.grocTab='personal';render()" style="flex:1;padding:11px;background:${grocTab==='personal'?'#0F2B5B':'transparent'};color:${grocTab==='personal'?'white':'#5E7290'};font-size:13.5px;font-weight:${grocTab==='personal'?700:400};border:none;cursor:pointer;font-family:inherit">🔒 Personal</button>
+  </div></div>
+
+  <div class="scroll" style="padding:14px 18px 20px">
+    <!-- Month navigator -->
+    <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #D1DCF0;border-radius:14px;padding:4px 6px;margin-bottom:14px">
+      <button onclick="S.grocMonthOff=Math.max((S.grocMonthOff||0)-1,-5);render()" style="width:36px;height:36px;border-radius:10px;background:${mOff<=-5?'#F4F7FC':'#EEF3FB'};border:none;cursor:${mOff<=-5?'default':'pointer'};font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:${mOff<=-5?'#D1DCF0':'#0F2B5B'}">‹</button>
+      <div style="flex:1;text-align:center">
+        <div style="font-size:15px;font-weight:700;color:#0A1628">${mLabel}</div>
+        <div style="font-size:11px;color:#5E7290">${isCurrent?'Current month':'Historical view'}</div>
+      </div>
+      <button onclick="S.grocMonthOff=Math.min((S.grocMonthOff||0)+1,0);render()" style="width:36px;height:36px;border-radius:10px;background:${mOff>=0?'#F4F7FC':'#EEF3FB'};border:none;cursor:${mOff>=0?'default':'pointer'};font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:${mOff>=0?'#D1DCF0':'#0F2B5B'}">›</button>
+    </div>
+
+    <!-- Budget card -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#5E7290;margin-bottom:6px"><span>${mLabel}</span><span>Budget €${budget}</span></div>
+      <div style="font-size:28px;font-weight:800;color:#0A1628;margin-bottom:12px">€${fmt(spent)}</div>
+      <div style="height:6px;background:#F4F7FC;border-radius:4px;overflow:hidden;margin-bottom:6px"><div style="height:100%;background:${pct>85?'#DC2626':'linear-gradient(to right,#0F2B5B,#1B4B9A)'};border-radius:4px;width:${pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span style="color:${pct>85?'#DC2626':'#5E7290'}">${pct}% used</span><span style="color:${pct>85?'#DC2626':'#E8873A'};font-weight:600">€${fmt(budget-spent)} ${budget-spent>=0?'left':'over budget'}</span></div>
+    </div>
+
+    <!-- 6-month bar chart -->
+    <div class="card" style="margin-bottom:14px">
+      <div style="font-size:13px;font-weight:700;color:#0A1628;margin-bottom:14px">6-Month Overview</div>
+      <div style="display:flex;align-items:flex-end;gap:8px;height:90px;margin-bottom:8px">
+        ${barData.map(b=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer" onclick="S.grocMonthOff=${b.off};render()">
+          <div style="font-size:9.5px;font-weight:600;color:${b.active?'#0F2B5B':'#A8BCCF'}">€${b.spent>0?Math.round(b.spent):'-'}</div>
+          <div style="width:100%;border-radius:6px 6px 0 0;background:${b.active?'#0F2B5B':b.spent>0?'#BFDBFE':'#F4F7FC'};height:${b.spent>0?Math.max(Math.round(b.spent/maxBar*64),8):4}px;transition:height .3s;min-height:4px"></div>
+          <div style="font-size:10px;color:${b.active?'#0F2B5B':'#A8BCCF'};font-weight:${b.active?700:400}">${b.label}</div>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:11px;color:#A8BCCF;text-align:center">Tap a bar to view that month</div>
+    </div>
+
+    <!-- Privacy notice -->
+    <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border:1px solid #D1DCF0;border-radius:11px;margin-bottom:14px;font-size:12.5px;color:#5E7290">
+      <span style="font-size:14px">${grocTab==='personal'?'🔒':'👨‍👩‍👧'}</span>
+      ${grocTab==='personal'?'Personal list — only visible to you':'Family list — shared with all members'}
+    </div>
+
+    ${isCurrent?`
+    <!-- Current month shopping list -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="font-size:15px;font-weight:700;color:#0A1628">Shopping list</div>
+      <button onclick="openModal('add-grocery')" style="background:none;border:none;color:#0F2B5B;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit">+ Add item</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
+      ${items.length===0?'<div style="padding:24px;text-align:center;color:#A8BCCF;font-size:13px">No items yet. Tap + Add item.</div>':
+        items.map((item,i)=>`<div style="display:flex;align-items:center;gap:13px;padding:12px 15px;border-bottom:${i<items.length-1?'1px solid #D1DCF0':'none'}">
+          <div onclick="toggleGrocery(${item.id})" style="width:22px;height:22px;border-radius:7px;border:2px solid ${item.checked?'#0F2B5B':'#D1DCF0'};background:${item.checked?'#0F2B5B':'#fff'};display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">${item.checked?ico.check:''}</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:500;color:${item.checked?'#A8BCCF':'#0A1628'};text-decoration:${item.checked?'line-through':'none'}">${esc(item.name)}</div><div style="font-size:12px;color:#A8BCCF">${esc(item.category)}</div></div>
+          <div style="font-size:14px;font-weight:500;color:#0A1628">€${fmt(item.price)}</div>
+          <button onclick="delGrocery(${item.id})" style="background:none;border:none;cursor:pointer;color:#A8BCCF;font-size:20px;line-height:1;padding:0 2px">×</button>
+        </div>`).join('')}
+    </div>
+    <div style="font-size:15px;font-weight:700;color:#0A1628;margin-bottom:12px">Recent purchases</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      ${purchases.length===0?'<div style="padding:20px;text-align:center;color:#A8BCCF;font-size:13px">No recent purchases.</div>':
+        purchases.map((p,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:${i<purchases.length-1?'1px solid #D1DCF0':'none'}">
+          <div style="width:40px;height:40px;border-radius:12px;background:#F4F7FC;display:flex;align-items:center;justify-content:center;font-size:20px">${p.icon||'🛒'}</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:500;color:#0A1628">${esc(p.name)}</div><div style="font-size:12px;color:#5E7290">${esc(p.date)}</div></div>
+          <div style="font-size:14px;font-weight:500;color:#0A1628">€${fmt(p.price)}</div>
+        </div>`).join('')}
+    </div>`:`
+    <!-- Past month summary -->
+    <div style="font-size:15px;font-weight:700;color:#0A1628;margin-bottom:12px">${mLabel} Summary</div>
+    <div class="card" style="text-align:center;background:linear-gradient(135deg,#EEF3FB,#EDE9FE);border:none;margin-bottom:14px">
+      <div style="font-size:13px;color:#5E7290;margin-bottom:6px">Total spent in ${mLabel.split(' ')[0]}</div>
+      <div style="font-size:36px;font-weight:900;color:#0F2B5B;margin-bottom:4px">€${fmt(spent)}</div>
+      <div style="font-size:13px;color:${spent<=budget?'#16A34A':'#DC2626'};font-weight:600">${spent<=budget?`€${fmt(budget-spent)} under budget`:`€${fmt(spent-budget)} over budget`}</div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      ${[{l:'Items bought',v:Math.round(spent/3.2)},{l:'Budget used',v:`${pct}%`},{l:'vs prev month',v:`${GROC_HIST[grocTab]?.[mOff-1]?((spent-(GROC_HIST[grocTab]?.[mOff-1]||0))<0?'▼ €'+fmt(Math.abs(spent-(GROC_HIST[grocTab]?.[mOff-1]||0))):'▲ €'+fmt(spent-(GROC_HIST[grocTab]?.[mOff-1]||0))):'—'}`}].map((r,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:${i<2?'1px solid #D1DCF0':'none'}">
+        <span style="font-size:13.5px;color:#5E7290">${r.l}</span>
+        <span style="font-size:14px;font-weight:700;color:#0A1628">${r.v}</span>
+      </div>`).join('')}
+    </div>`}
+  </div>
+</div>`;
+}
+
+
+function toggleGrocery(id){const d=D();const it=(d.groceryItems||[]).find(i=>i.id===id);if(it){it.checked=!it.checked;render();}}
+function delGrocery(id){const d=D();d.groceryItems=(d.groceryItems||[]).filter(i=>i.id!==id);render();}
+
+// Profile tab
+function renderProfile(){
+  const d=D();const p=S.profile||{};
+  const hasFamily=['family','both'].includes(p.accountType);
+  const totalInc=(d.incomes||[]).reduce((s,i)=>s+(+i.amount||0),0);
+  const totalExp=(d.expenses||[]).reduce((s,e)=>s+(+e.amount||0),0);
+  const totalDebt=(d.loans||[]).reduce((s,l)=>s+((+l.total||0)-(+l.paid||0)),0);
+  const banks=(d.connectedBanks||[]).length;
+  return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+  <div class="scroll">
+    <div style="background:linear-gradient(135deg,#0F2B5B 0%,#1B4B9A 60%,#2563EB 100%);padding:20px 20px 26px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06)"></div>
+      <div style="display:flex;align-items:center;gap:13px;position:relative;z-index:1;margin-bottom:16px">
+        <div style="width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:28px">${p.avatar||'👩🏾'}</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:800;color:white;margin-bottom:2px">${esc(p.name||'Lisa Tendo')}</div><div style="font-size:12.5px;color:rgba(255,255,255,.7)">${p.familyName?`👑 ${esc(p.familyName)}`:esc(p.email||'lisa@email.com')}</div></div>
+        <button onclick="goSection('edit-profile')" style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;position:relative;z-index:1">
+        ${[{l:'Income',v:`€${(+totalInc||0).toLocaleString()}`,s:'income'},{l:'Expenses',v:`€${(+totalExp||0).toLocaleString()}`,s:'expenses'},{l:'Debt',v:`€${(+totalDebt||0).toLocaleString()}`,s:'loans'},{l:'Banks',v:String(banks),s:'banks'}].map(st=>`<button onclick="goSection('${st.s}')" style="background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 6px;text-align:center;cursor:pointer;font-family:inherit"><div style="font-size:12.5px;font-weight:800;color:white;margin-bottom:2px">${st.v}</div><div style="font-size:10px;color:rgba(255,255,255,.65)">${st.l}</div></button>`).join('')}
+      </div>
+    </div>
+    <div style="padding:16px 18px 28px">
+      ${hasFamily?`<div style="background:linear-gradient(135deg,#0F2B5B,#1A1468);border-radius:16px;padding:16px 18px;margin-bottom:16px">
+        <div style="font-size:12.5px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Current View</div>
+        <div style="display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;gap:3px">
+          <button onclick="S.viewMode='personal';render()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:9px;background:${S.viewMode==='personal'?'#fff':'transparent'};border:none;cursor:pointer;font-family:inherit;transition:all .2s">
+            <span style="font-size:15px">👤</span><div style="text-align:left"><div style="font-size:13px;font-weight:700;color:${S.viewMode==='personal'?'#0F2B5B':'rgba(255,255,255,.9)'}">Personal</div><div style="font-size:10.5px;color:${S.viewMode==='personal'?'#5E7290':'rgba(255,255,255,.5)'}">Private</div></div>
+            ${S.viewMode==='personal'?'<div style="width:8px;height:8px;border-radius:50%;background:#16A34A;margin-left:auto"></div>':''}
+          </button>
+          <button onclick="S.viewMode='family';render()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:9px;background:${S.viewMode==='family'?'#fff':'transparent'};border:none;cursor:pointer;font-family:inherit;transition:all .2s">
+            <span style="font-size:15px">👨‍👩‍👧</span><div style="text-align:left"><div style="font-size:13px;font-weight:700;color:${S.viewMode==='family'?'#0F2B5B':'rgba(255,255,255,.9)'}">${p.familyName?.split(' ')[0]||'Family'}</div><div style="font-size:10.5px;color:${S.viewMode==='family'?'#5E7290':'rgba(255,255,255,.5)'}">Shared</div></div>
+            ${S.viewMode==='family'?'<div style="width:8px;height:8px;border-radius:50%;background:#16A34A;margin-left:auto"></div>':''}
+          </button>
+        </div>
+      </div>`:`<button onclick="openModal('family-connect')" style="width:100%;background:linear-gradient(135deg,#0F2B5B,#1A1468);border:none;border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;margin-bottom:16px;text-align:left;font-family:inherit">
+        <div style="width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👨‍👩‍👧</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:700;color:white;margin-bottom:3px">Add Family Account</div><div style="font-size:12px;color:rgba(255,255,255,.7)">Create or join a shared family account</div></div>
+        ${ico.chev}
+      </button>`}
+      ${p.joinCode?`<div class="card" style="margin-bottom:16px">
+        <div style="font-size:13.5px;font-weight:700;color:#0A1628;margin-bottom:12px">Family Join Code</div>
+        <div style="display:flex;gap:9px;justify-content:center;margin-bottom:10px">
+          ${String(p.joinCode).split('').map(d=>`<div style="width:52px;height:60px;border-radius:13px;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:white">${d}</div>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px">
+          <button onclick="try{navigator.clipboard.writeText('${p.joinCode}')}catch(e){}" style="flex:1;padding:10px;font-size:13px;font-weight:600;background:#EEF3FB;border:1px solid #BFDBFE;border-radius:11px;color:#0F2B5B;cursor:pointer;font-family:inherit">📋 Copy</button>
+          <button onclick="try{navigator.share({title:'Join on Finora',text:'Code: ${p.joinCode}'})}catch(e){}" style="flex:1;padding:10px;font-size:13px;font-weight:600;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:11px;color:white;cursor:pointer;font-family:inherit">↗ Share</button>
+        </div>
+      </div>`:''}
+      <div style="font-size:11.5px;font-weight:700;color:#5E7290;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px">🔒 Private — only you</div>
+      <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
+        ${[{i:'💼',bg:'#EEF3FB',t:'My Income',sub:`${(d.incomes||[]).length} sources · €${(+totalInc||0).toLocaleString()}`,s:'income'},
+           {i:'🏠',bg:'#EEF3FB',t:'Home Income',sub:`${(d.homeIncomes||[]).length} sources`,s:'home-income'},
+           {i:'💸',bg:'#FEE2E2',t:'My Expenses',sub:`${(d.expenses||[]).length} entries · €${(+totalExp||0).toLocaleString()}`,s:'expenses'},
+           {i:'💳',bg:'#FFF7ED',t:'My Loans',sub:`${(d.loans||[]).length} loans · €${(+totalDebt||0).toLocaleString()} remaining`,s:'loans'},
+        ].map((r,i,a)=>`<button onclick="goSection('${r.s}')" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:transparent;border:none;border-bottom:${i<a.length-1?'1px solid #D1DCF0':'none'};cursor:pointer;width:100%;text-align:left;font-family:inherit">
+          <div style="width:40px;height:40px;border-radius:12px;background:${r.bg};display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${r.i}</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:600;color:#0A1628;margin-bottom:2px">${r.t}</div><div style="font-size:12.5px;color:#5E7290">${r.sub}</div></div>
+          ${ico.chev}
+        </button>`).join('')}
+      </div>
+      <div style="font-size:11.5px;font-weight:700;color:#5E7290;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px">Planning</div>
+      <div class="card" style="padding:0;overflow:hidden;margin-bottom:14px">
+        ${[{i:'📊',bg:'#EEF3FB',t:'Budget Planner',sub:'Manage categories',s:'budget'},
+           {i:'🎯',bg:'#E0F2FE',t:'Savings Goals',sub:`${(d.savingsGoals||[]).length} goals active`,s:'goals'},
+           {i:'🏦',bg:'#DCFCE7',t:'Bank Accounts',sub:`${banks} connected`,s:'banks'},
+           {i:'🛒',bg:'#EDE9FE',t:'Grocery Tracker',sub:'Personal + Family lists',s:'grocery-section'},
+        ].map((r,i,a)=>`<button onclick="goSection('${r.s}')" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:transparent;border:none;border-bottom:${i<a.length-1?'1px solid #D1DCF0':'none'};cursor:pointer;width:100%;text-align:left;font-family:inherit">
+          <div style="width:40px;height:40px;border-radius:12px;background:${r.bg};display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${r.i}</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:600;color:#0A1628;margin-bottom:2px">${r.t}</div><div style="font-size:12.5px;color:#5E7290">${r.sub}</div></div>
+          ${ico.chev}
+        </button>`).join('')}
+      </div>
+      <button onclick="goSection('edit-profile')" style="width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;background:#fff;border:1px solid #D1DCF0;border-radius:13px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:#0A1628">✏️ Edit Profile</button>
+    </div>
+  </div>
+</div>`;
+}
+
+// Profile sections
+function renderSection(){
+  const s=S.profileSection;const d=D();
+  const back=`<button class="back-btn" onclick="S.profileSection=null;render()">${ico.back}</button>`;
+
+  if(s==='edit-profile'){
+    const p=S.profile||{};
+    return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+    <div class="header" style="background:#fff">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">Edit Profile</div>
+    <button onclick="saveProfile()" style="background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:20px;padding:7px 16px;color:white;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Save</button></div>
+    <div class="scroll" style="padding:18px 18px 32px">
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+          <div id="av-prev" style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);display:flex;align-items:center;justify-content:center;font-size:32px">${p.avatar||'👩🏾'}</div>
+          <div><div id="nm-prev" style="font-size:15px;font-weight:700;color:#0A1628">${esc(p.name||'')}</div><div style="font-size:12.5px;color:#5E7290">${esc(p.email||'')}</div></div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:#5E7290;margin-bottom:9px;text-transform:uppercase;letter-spacing:.5px">Choose Avatar</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${AVATARS.map(a=>`<button onclick="selAv('${a}')" id="avb-${a.codePointAt(0)}" style="width:42px;height:42px;border-radius:12px;background:${(p.avatar||'👩🏾')===a?'#EEF3FB':'#F4F7FC'};border:2px solid ${(p.avatar||'👩🏾')===a?'#0F2B5B':'transparent'};font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s">${a}</button>`).join('')}
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="field"><label>Full Name</label><input id="en" value="${esc(p.name||'')}" oninput="$('nm-prev').textContent=this.value" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+        <div class="field"><label>Email</label><input id="ee" type="email" value="${esc(p.email||'')}" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>
+        <div class="field"><label>Currency</label><select id="ec" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"><option ${p.currency==='EUR'?'selected':''}>EUR</option><option ${p.currency==='USD'?'selected':''}>USD</option><option ${p.currency==='GBP'?'selected':''}>GBP</option></select></div>
+        <div class="field" style="margin-bottom:0"><label>Language</label><select id="el" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"><option ${p.language==='English'?'selected':''}>English</option><option ${p.language==='Nederlands'?'selected':''}>Nederlands</option><option ${p.language==='Deutsch'?'selected':''}>Deutsch</option></select></div>
+      </div>
+      <button onclick="saveProfile()" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Save Profile</button>
+    </div>
+  </div>`;
+  }
+
+  if(s==='income'||s==='home-income'){
+    const isH=s==='home-income';const key=isH?'homeIncomes':'incomes';const items=d[key]||[];
+    const total=items.reduce((s,i)=>s+(+i.amount||0),0);
+    return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#fff">
+    <div class="header">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">${isH?'Home Income':'My Income'}</div>
+    <button onclick="openModal('add-income',{isHome:${isH}})" style="background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:600;color:white;font-family:inherit">+ Add</button></div>
+    <div class="scroll" style="padding:0 18px">
+      ${items.length===0?'<div style="padding:40px;text-align:center;color:#A8BCCF;font-size:13px">No income entries yet.</div>':
+        items.map(x=>`<div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #D1DCF0">
+          <div style="width:42px;height:42px;border-radius:13px;background:#EEF3FB;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${x.icon||'💼'}</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:600;color:#0A1628">${esc(x.source)}</div><div style="font-size:12px;color:#5E7290">${esc(x.date)}</div></div>
+          <div style="font-size:14px;font-weight:700;color:#0F2B5B">€${fmt(x.amount)}</div>
+          <button onclick="delItem('${key}',${x.id})" style="background:none;border:none;cursor:pointer;color:#A8BCCF;font-size:20px;padding:0 4px">×</button>
+        </div>`).join('')}
+      ${items.length?`<div style="display:flex;justify-content:space-between;padding:13px 0"><span style="font-size:14px;font-weight:700;color:#0A1628">Total</span><span style="font-size:15px;font-weight:800;color:#0F2B5B">€${fmt(total)}</span></div>`:''}
+    </div></div>`;
+  }
+
+  if(s==='expenses'){
+    const mOff=S.expMonthOff||0;const mLabel=monthLabel(mOff);const isCurrent=mOff===0;
+    const viewMode=S.viewMode;const histKey=viewMode==='family'?'family':'personal';
+    const items=isCurrent?(d.expenses||[]):(EXP_HIST[histKey]?.[String(mOff)]||[]);
+    const total=items.reduce((s,e)=>s+(+e.amount||0),0);
+
+    // 6-month bar data
+    const expBars=[-5,-4,-3,-2,-1,0].map(off=>{
+      const hi=EXP_HIST[histKey]?.[String(off)]||[];
+      const amt=off===0?(d.expenses||[]).reduce((s,e)=>s+(+e.amount||0),0):hi.reduce((s,e)=>s+(+e.amount||0),0);
+      return{off,label:monthLabel(off).slice(0,3),amt,active:off===mOff};
+    });
+    const maxBar=Math.max(...expBars.map(b=>b.amt),1);
+
+    return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#fff">
+    <div class="header">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">My Expenses</div>
+    ${isCurrent?`<button onclick="openModal('add-expense')" style="background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:600;color:white;font-family:inherit">+ Add</button>`:''}
+    </div>
+    <div class="scroll" style="padding:0 18px 24px">
+      <!-- Month navigator -->
+      <div style="display:flex;align-items:center;gap:10px;background:#F4F7FC;border-radius:14px;padding:4px 6px;margin:10px 0 14px">
+        <button onclick="S.expMonthOff=Math.max((S.expMonthOff||0)-1,-5);render()" style="width:36px;height:36px;border-radius:10px;background:${mOff<=-5?'#EEE':'#EEF3FB'};border:none;cursor:${mOff<=-5?'default':'pointer'};font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:${mOff<=-5?'#D1DCF0':'#0F2B5B'}">‹</button>
+        <div style="flex:1;text-align:center">
+          <div style="font-size:15px;font-weight:700;color:#0A1628">${mLabel}</div>
+          <div style="font-size:11px;color:#5E7290">${isCurrent?'Current month':'Historical view'}</div>
+        </div>
+        <button onclick="S.expMonthOff=Math.min((S.expMonthOff||0)+1,0);render()" style="width:36px;height:36px;border-radius:10px;background:${mOff>=0?'#EEE':'#EEF3FB'};border:none;cursor:${mOff>=0?'default':'pointer'};font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:${mOff>=0?'#D1DCF0':'#0F2B5B'}">›</button>
+      </div>
+
+      <!-- Mini bar chart -->
+      <div class="card" style="margin-bottom:14px">
+        <div style="font-size:12.5px;font-weight:700;color:#0A1628;margin-bottom:12px">6-Month Spending</div>
+        <div style="display:flex;align-items:flex-end;gap:8px;height:72px;margin-bottom:6px">
+          ${expBars.map(b=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer" onclick="S.expMonthOff=${b.off};render()">
+            <div style="font-size:9px;font-weight:600;color:${b.active?'#DC2626':'#A8BCCF'}">${b.amt>0?'€'+Math.round(b.amt):''}</div>
+            <div style="width:100%;border-radius:5px 5px 0 0;background:${b.active?'#DC2626':b.amt>0?'#FCA5A5':'#F4F7FC'};height:${b.amt>0?Math.max(Math.round(b.amt/maxBar*52),6):4}px;min-height:4px"></div>
+            <div style="font-size:10px;color:${b.active?'#DC2626':'#A8BCCF'};font-weight:${b.active?700:400}">${b.label}</div>
+          </div>`).join('')}
+        </div>
+        <div style="font-size:11px;color:#A8BCCF;text-align:center">Tap a bar to view that month</div>
+      </div>
+
+      <!-- Summary card -->
+      <div style="background:${total>0?'#FEE2E2':'#F4F7FC'};border-radius:13px;padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-size:12px;color:#5E7290;margin-bottom:4px">${mLabel} total</div><div style="font-size:22px;font-weight:800;color:#DC2626">−€${fmt(total)}</div></div>
+        <div style="text-align:right"><div style="font-size:12px;color:#5E7290;margin-bottom:4px">${items.length} expense${items.length!==1?'s':''}</div>${mOff<0&&EXP_HIST[histKey]?.[String(mOff+1)]?`<div style="font-size:12px;font-weight:600;color:${total-(EXP_HIST[histKey][String(mOff+1)]||[]).reduce((s,e)=>s+(+e.amount||0),0)<=0?'#16A34A':'#DC2626'}">${total-(EXP_HIST[histKey][String(mOff+1)]||[]).reduce((s,e)=>s+(+e.amount||0),0)<=0?'▼':'▲'} vs last month</div>`:''}
+        </div>
+      </div>
+
+      <!-- Expense list -->
+      ${items.length===0?`<div style="padding:32px;text-align:center;color:#A8BCCF;font-size:13px">${isCurrent?'No expenses yet. Tap + Add above.':'No expenses recorded for this month.'}</div>`:
+        items.map(x=>`<div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F4F7FC">
+          <div style="width:42px;height:42px;border-radius:13px;background:#FEE2E2;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${x.icon||'💸'}</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:600;color:#0A1628">${esc(x.name)}</div><div style="font-size:12px;color:#5E7290">${esc(x.date)}${x.fromBank?' · via '+esc(x.fromBank):''}</div></div>
+          <div style="font-size:14px;font-weight:700;color:#DC2626">−€${fmt(x.amount)}</div>
+          ${isCurrent?`<button onclick="delItem('expenses',${x.id})" style="background:none;border:none;cursor:pointer;color:#A8BCCF;font-size:20px;padding:0 4px">×</button>`:''}
+        </div>`).join('')}
+      ${items.length?`<div style="display:flex;justify-content:space-between;padding:13px 0 0"><span style="font-size:14px;font-weight:700;color:#0A1628">Total</span><span style="font-size:15px;font-weight:800;color:#DC2626">−€${fmt(total)}</span></div>`:''}
+    </div></div>`;
+  }
+
+  if(s==='loans'){
+    const loans=d.loans||[];const tDebt=loans.reduce((s,l)=>s+((+l.total||0)-(+l.paid||0)),0);
+    return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+    <div class="header" style="background:#fff">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">My Loans</div>
+    <button onclick="openModal('add-loan')" style="background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:600;color:white;font-family:inherit">+ Add</button></div>
+    <div class="scroll" style="padding:12px 18px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        <div class="card"><div style="font-size:11px;color:#5E7290;margin-bottom:3px">Outstanding</div><div style="font-size:22px;font-weight:800;color:#DC2626">€${(+tDebt||0).toLocaleString()}</div></div>
+        <div class="card"><div style="font-size:11px;color:#5E7290;margin-bottom:3px">Monthly</div><div style="font-size:22px;font-weight:800;color:#0A1628">€${loans.reduce((s,l)=>s+(+l.monthly||0),0)}</div></div>
+      </div>
+      ${loans.length===0?'<div style="padding:24px;text-align:center;color:#A8BCCF;font-size:13px">No loans yet.</div>':
+        loans.map(l=>{const rem=(+l.total||0)-(+l.paid||0);const pct=Math.min(Math.round((+l.paid||0)/(+l.total||1)*100),100);
+          return`<div class="card" style="margin-bottom:12px">
+            <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
+              <div style="width:42px;height:42px;border-radius:13px;background:#EEF3FB;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">💳</div>
+              <div style="flex:1"><div style="font-size:14px;font-weight:700;color:#0A1628">${esc(l.name)}</div><div style="font-size:12px;color:#5E7290">${esc(l.lender||'')}${l.rate>0?` · ${l.rate}%`:' · Interest-free'}</div></div>
+              <div style="text-align:right"><div style="font-size:14px;font-weight:800;color:#DC2626">€${(+rem||0).toLocaleString()}</div><div style="font-size:10.5px;color:#5E7290">remaining</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#5E7290;margin-bottom:5px"><span>€${(+l.paid||0).toLocaleString()} paid</span><span>${pct}%</span></div>
+            <div style="height:6px;background:#F4F7FC;border-radius:4px;overflow:hidden;margin-bottom:11px"><div style="height:100%;background:linear-gradient(to right,#0F2B5B,#4A1A9A);border-radius:4px;width:${pct}%"></div></div>
+            ${l.iban?`<div style="background:#F4F7FC;border-radius:9px;padding:9px 11px;margin-bottom:9px"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-family:monospace;font-size:12px;color:#0A1628;font-weight:600;letter-spacing:.4px">${esc(l.iban)}</span><button onclick="try{navigator.clipboard.writeText('${esc(l.iban)}')}catch(e){}" style="background:#EEF3FB;border:none;border-radius:6px;padding:3px 9px;font-size:11px;color:#0F2B5B;font-weight:600;cursor:pointer;font-family:inherit">Copy</button></div></div>`:''}
+            <button onclick="if(confirm('Delete loan?'))delItem('loans',${l.id})" style="width:100%;padding:9px;font-size:12.5px;font-weight:600;background:#FEE2E2;border:none;color:#DC2626;border-radius:10px;cursor:pointer;font-family:inherit">Delete Loan</button>
+          </div>`;
+        }).join('')}
+    </div></div>`;
+  }
+
+  if(s==='goals'){
+    const goals=d.savingsGoals||[];
+    return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+    <div class="header" style="background:#fff">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">Savings Goals</div>
+    <button onclick="openModal('add-goal')" style="background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-weight:600;color:white;font-family:inherit">+ Add</button></div>
+    <div class="scroll" style="padding:14px 18px">
+      ${goals.length===0?'<div style="padding:40px;text-align:center;color:#A8BCCF;font-size:13px">No goals yet.</div>':
+        goals.map(g=>{const pct=Math.min(Math.round((+g.saved||0)/(+g.target||1)*100),100);
+          return`<div class="card" style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:14px;font-weight:700;color:#0A1628">${esc(g.name)}</div><span style="background:#EEF3FB;color:#0F2B5B;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px">${pct}%</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#5E7290;margin-bottom:7px"><span>€${(+g.saved||0).toLocaleString()} saved</span><span>€${((+g.target||0)-(+g.saved||0)).toLocaleString()} to go</span></div>
+            <div style="height:6px;background:#F4F7FC;border-radius:4px;overflow:hidden;margin-bottom:5px"><div style="height:100%;background:linear-gradient(to right,#0F2B5B,#4A1A9A);border-radius:4px;width:${pct}%"></div></div>
+            <div style="font-size:12px;color:#5E7290">Target: €${(+g.target||0).toLocaleString()}</div>
+          </div>`;
+        }).join('')}
+    </div></div>`;
+  }
+
+  if(s==='budget'){
+    const cats=d.budgetCats||[];const colors=['#0F2B5B','#1B4B9A','#2563EB','#E8873A','#F59E4A'];
+    return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+    <div class="header" style="background:#fff">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">Budget Planner</div></div>
+    <div class="scroll" style="padding:14px 18px">
+      <div class="card" style="margin-bottom:14px;text-align:center">
+        <div style="font-size:32px;font-weight:900;color:#0A1628;margin-bottom:4px">€2,800</div>
+        <div style="font-size:13px;color:#5E7290">of €3,500 budget · 80% used</div>
+        <div style="height:6px;background:#F4F7FC;border-radius:4px;overflow:hidden;margin:12px 0"><div style="height:100%;background:linear-gradient(to right,#0F2B5B,#4A1A9A);border-radius:4px;width:80%"></div></div>
+        <div style="font-size:13px;color:#E8873A;font-weight:600">€700 remaining</div>
+      </div>
+      ${cats.map((c,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #D1DCF0">
+        <div style="width:10px;height:10px;border-radius:3px;background:${colors[i%colors.length]};flex-shrink:0"></div>
+        <div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:13.5px;font-weight:600;color:#0A1628">${esc(c.name)}</span><span style="font-size:13.5px;font-weight:700;color:#0A1628">€${(+c.amount||0).toLocaleString()}</span></div>
+        <div style="height:4px;background:#F4F7FC;border-radius:4px;overflow:hidden"><div style="height:100%;background:${colors[i%colors.length]};border-radius:4px;width:${c.pct}%"></div></div></div>
+        <span style="font-size:12px;color:#5E7290;min-width:30px;text-align:right">${c.pct}%</span>
+      </div>`).join('')}
+    </div></div>`;
+  }
+
+  if(s==='banks'){
+    const banks=d.connectedBanks||[];
+    const BANKS=[{id:'ing',name:'ING Bank',color:'#FF6200',bg:'#FFF3EC',icon:'🏦'},{id:'abn',name:'ABN AMRO',color:'#009A44',bg:'#E6F7EE',icon:'🏛️'},{id:'rabo',name:'Rabobank',color:'#E4600A',bg:'#FFF3EC',icon:'🏪'},{id:'bunq',name:'Bunq',color:'#00D179',bg:'#E6FAF4',icon:'📱'},{id:'n26',name:'N26',color:'#1A1A2E',bg:'#F0F0F5',icon:'⚡'},{id:'rev',name:'Revolut',color:'#191C6F',bg:'#EEEEF9',icon:'🔷'}];
+    return`<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f0f4fa">
+    <div class="header" style="background:#fff">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">Bank Accounts</div></div>
+    <div class="scroll" style="padding:14px 18px">
+      ${banks.map(b=>`<div class="card" style="margin-bottom:12px;border:1.5px solid ${b.color}30">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div style="width:46px;height:46px;border-radius:14px;background:${b.bg};display:flex;align-items:center;justify-content:center;font-size:22px">${b.icon}</div>
+          <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#0A1628">${esc(b.name)}</div><div style="font-size:11.5px;color:#5E7290;font-family:monospace">${esc(b.nr||'')}</div></div>
+          <div style="background:#DCFCE7;border:1px solid #86EFAC;border-radius:20px;padding:4px 10px;font-size:11px;color:#16A34A;font-weight:700">● Live</div>
+        </div>
+        <div style="background:${b.bg};border-radius:11px;padding:12px;margin-bottom:11px"><div style="font-size:11px;color:#5E7290;margin-bottom:4px">Balance</div><div style="font-size:24px;font-weight:800;color:${b.color}">€${(b.balance||0).toLocaleString()}.00</div></div>
+        <button onclick="if(confirm('Disconnect ${esc(b.name)}?'))disconnBank('${b.id}')" style="width:100%;padding:9px;font-size:12.5px;font-weight:600;background:#FEE2E2;border:none;color:#DC2626;border-radius:10px;cursor:pointer;font-family:inherit">Disconnect</button>
+      </div>`).join('')}
+      ${BANKS.filter(b=>!banks.find(c=>c.id===b.id)).length?`
+      <div style="font-size:11.5px;font-weight:700;color:#5E7290;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px">${banks.length?'Add Another Bank':'Connect Your Bank'}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${BANKS.filter(b=>!banks.find(c=>c.id===b.id)).map(b=>`<button onclick="connBank('${b.id}','${b.name}','${b.color}','${b.bg}','${b.icon}')" style="display:flex;flex-direction:column;gap:9px;background:#fff;border:1.5px solid #D1DCF0;border-radius:14px;padding:13px 11px;cursor:pointer;text-align:left;font-family:inherit">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:36px;height:36px;border-radius:10px;background:${b.bg};display:flex;align-items:center;justify-content:center;font-size:20px">${b.icon}</div><div style="font-size:13px;font-weight:700;color:#0A1628">${b.name}</div></div>
+          <div style="background:${b.bg};color:${b.color};font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;display:inline-block;border:1px solid ${b.color}25">Connect</div>
+        </button>`).join('')}
+      </div>`:''}
+    </div></div>`;
+  }
+
+  return`<div class="header">${back}<div style="flex:1;font-size:16px;font-weight:700;color:#0A1628">${esc(s)}</div></div><div style="padding:24px;text-align:center;color:#A8BCCF">Coming soon</div>`;
+}
+
+function selAv(a){if(S.profile)S.profile.avatar=a;const p=$('av-prev');if(p)p.textContent=a;document.querySelectorAll('[id^="avb-"]').forEach(el=>{const sel=el.textContent===a;el.style.background=sel?'#EEF3FB':'#F4F7FC';el.style.borderColor=sel?'#0F2B5B':'transparent';});}
+function saveProfile(){if(!S.profile)S.profile={};S.profile.name=$('en')?.value||S.profile.name;S.profile.email=$('ee')?.value||S.profile.email;S.profile.currency=$('ec')?.value||S.profile.currency;S.profile.language=$('el')?.value||S.profile.language;S.profileSection=null;render();}
+function delItem(key,id){const d=D();d[key]=(d[key]||[]).filter(x=>x.id!==id);render();}
+function connBank(id,name,color,bg,icon){setTimeout(()=>{const d=D();if(!(d.connectedBanks||[]).find(b=>b.id===id)){if(!d.connectedBanks)d.connectedBanks=[];d.connectedBanks.push({id,name,color,bg,icon,nr:`NL91 ${id.toUpperCase().padEnd(4,'X').slice(0,4)} 0417 1643 00`,balance:Math.round(1500+Math.random()*4000)});}render();},800);alert('Connecting to '+name+'...');}
+function disconnBank(id){const d=D();d.connectedBanks=(d.connectedBanks||[]).filter(b=>b.id!==id);render();}
+
+// Modals
+function renderModal(){
+  const m=S.modal;
+  if(m==='quick-add')return renderQA();
+  if(m==='add-bill')return renderAddBill();
+  if(m==='add-income')return renderAddInc();
+  if(m==='add-expense')return renderAddExp();
+  if(m==='add-grocery')return renderAddGroc();
+  if(m==='add-goal')return renderAddGoal();
+  if(m==='add-loan')return renderAddLoan();
+  if(m==='ai')return renderAI();
+  if(m==='family-connect')return renderFC();
+  if(m==='scan-bill')return renderScan();
+  return'';
+}
+
+function sht(title,content){return`<div class="overlay" onclick="closeModal()"><div class="sheet" onclick="event.stopPropagation()"><div class="handle"></div><div style="font-size:17px;font-weight:800;color:#0A1628;margin-bottom:14px">${title}</div>${content}</div></div>`;}
+function fld(id,label,placeholder,type='text',extra=''){return`<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" ${extra} style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"></div>`;}
+function sbtn(txt,onclick){return`<button onclick="${onclick}" style="width:100%;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px">${txt}</button>`;}
+
+function renderQA(){
+  const hF=['family','both'].includes(S.profile?.accountType);
+  const cats=[{id:'bill',icon:'📄',label:'Bill',color:'#0F2B5B',bg:'#EEF3FB'},{id:'expense',icon:'💸',label:'Personal Expense',color:'#DC2626',bg:'#FEE2E2'},...(hF?[{id:'family-expense',icon:'👨‍👩‍👧',label:'Family Expense',color:'#D97706',bg:'#FFF7ED'}]:[]),{id:'income',icon:'💰',label:'Income',color:'#16A34A',bg:'#DCFCE7'},{id:'grocery',icon:'🛒',label:'Grocery Item',color:'#7C3AED',bg:'#EDE9FE'},{id:'goal',icon:'🎯',label:'Savings Goal',color:'#0284C7',bg:'#E0F2FE'},{id:'loan',icon:'💳',label:'Loan',color:'#9333EA',bg:'#F3E8FF'}];
+  return`<div class="overlay" onclick="closeModal()"><div class="sheet" onclick="event.stopPropagation()"><div class="handle"></div>
+    <div style="font-size:20px;font-weight:800;color:#0A1628;margin-bottom:4px">Quick Add</div>
+    <div style="font-size:13.5px;color:#5E7290;margin-bottom:18px">What would you like to add?</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${cats.map(c=>`<button onclick="openModal('add-${c.id}')" style="display:flex;align-items:center;gap:11px;padding:14px;background:${c.bg};border:1.5px solid ${c.color}15;border-radius:16px;cursor:pointer;text-align:left;font-family:inherit;min-height:70px">
+        <div style="font-size:26px">${c.icon}</div><div style="font-size:13px;font-weight:600;color:#0A1628;line-height:1.3">${c.label}</div>
+      </button>`).join('')}
+    </div>
+  </div></div>`;
+}
+
+function renderAddBill(){return sht('Add Bill',`
+  ${fld('nb-nm','Bill Name *','e.g. Electricity Bill')}
+  <div class="field-row">${fld('nb-am','Amount (€) *','0.00','number')}${fld('nb-dt','Due Date','May 17, 2024')}</div>
+  <div class="field"><label>Category</label><select id="nb-ct" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"><option>Utilities</option><option>Housing</option><option>Insurance</option><option>Subscription</option><option>Transport</option><option>Health</option><option>Other</option></select></div>
+  ${fld('nb-ib','IBAN','NL91 ABNA 0417 1643 00')}
+  ${fld('nb-rf','Reference','Invoice number')}
+  ${sbtn('Add Bill','saveBill()')}`);}
+
+function saveBill(){
+  const nm=$('nb-nm')?.value?.trim();const am=$('nb-am')?.value;
+  if(!nm||!am){alert('Please fill in Bill Name and Amount.');return;}
+  const d=D();if(!d.bills)d.bills=[];
+  const maxId=Math.max(0,...d.bills.map(b=>b.id));
+  d.bills.push({id:maxId+1,name:nm,amount:parseFloat(am),date:$('nb-dt')?.value||'May 2024',daysUntil:30,daysLeft:'In 30 days',status:'upcoming',urgent:false,category:$('nb-ct')?.value||'Other',iban:$('nb-ib')?.value||'',reference:$('nb-rf')?.value||'',notes:'',proof:null});
+  closeModal();
+}
+
+function renderAddInc(){const isH=S.modalData?.isHome;return sht(isH?'Add Home Income':'Add Income',`
+  ${fld('ni-s','Source *',isH?'e.g. Partner Salary':'e.g. Salary')}
+  <div class="field-row">${fld('ni-a','Amount (€) *','0.00','number')}${fld('ni-d','Month','May 2024')}</div>
+  ${sbtn('Add Income',`saveInc(${isH})`)}`);}
+
+function saveInc(isH){
+  const src=$('ni-s')?.value?.trim();const amt=$('ni-a')?.value;
+  if(!src||!amt){alert('Fill in source and amount.');return;}
+  const d=D();const k=isH?'homeIncomes':'incomes';if(!d[k])d[k]=[];
+  const mid=Math.max(0,...d[k].map(x=>x.id));
+  d[k].push({id:mid+1,source:src,amount:parseFloat(amt),date:$('ni-d')?.value||'May 2024',icon:'💼'});
+  closeModal();if(S.profileSection)render();
+}
+
+function renderAddExp(){return sht('Add Expense',`
+  ${fld('ne-n','Name *','e.g. Dinner out')}
+  <div class="field-row">${fld('ne-a','Amount (€) *','0.00','number')}${fld('ne-d','Date','May 2024')}</div>
+  <div class="field"><label>Category</label><select id="ne-c" style="width:100%;background:#F4F7FC;border:1px solid #D1DCF0;border-radius:10px;padding:11px 13px;color:#0A1628;font-size:14px"><option>Food</option><option>Shopping</option><option>Transport</option><option>Health</option><option>Entertainment</option><option>Other</option></select></div>
+  ${sbtn('Add Expense','saveExp()')}`);}
+
+function saveExp(){
+  const nm=$('ne-n')?.value?.trim();const am=$('ne-a')?.value;
+  if(!nm||!am){alert('Fill in name and amount.');return;}
+  const d=D();if(!d.expenses)d.expenses=[];
+  const mid=Math.max(0,...d.expenses.map(x=>x.id));
+  d.expenses.push({id:mid+1,name:nm,amount:parseFloat(am),date:$('ne-d')?.value||'May 2024',icon:'💸',category:$('ne-c')?.value||'Other'});
+  closeModal();if(S.profileSection)render();
+}
+
+function renderAddGroc(){return sht('Add Grocery Item',`
+  ${fld('ng-n','Item Name *','e.g. Milk')}
+  <div class="field-row">${fld('ng-c','Category','e.g. Dairy')}${fld('ng-p','Price (€)','0.00','number')}</div>
+  ${sbtn('Add to List','saveGroc()')}`);}
+
+function saveGroc(){
+  const nm=$('ng-n')?.value?.trim();if(!nm){alert('Enter item name.');return;}
+  const d=D();if(!d.groceryItems)d.groceryItems=[];
+  const mid=Math.max(0,...d.groceryItems.map(x=>x.id));
+  d.groceryItems.push({id:mid+1,name:nm,category:$('ng-c')?.value||'Other',price:parseFloat($('ng-p')?.value)||0,checked:false});
+  closeModal();
+}
+
+function renderAddGoal(){return sht('Add Savings Goal',`
+  ${fld('sg-n','Goal Name *','e.g. Trip to Japan')}
+  <div class="field-row">${fld('sg-s','Saved (€)','0.00','number')}${fld('sg-t','Target (€) *','0.00','number')}</div>
+  ${sbtn('Add Goal','saveGoal()')}`);}
+
+function saveGoal(){
+  const nm=$('sg-n')?.value?.trim();const tg=$('sg-t')?.value;
+  if(!nm||!tg){alert('Fill in name and target.');return;}
+  const d=D();if(!d.savingsGoals)d.savingsGoals=[];
+  const mid=Math.max(0,...d.savingsGoals.map(x=>x.id));
+  d.savingsGoals.push({id:mid+1,name:nm,saved:parseFloat($('sg-s')?.value)||0,target:parseFloat(tg)});
+  closeModal();if(S.profileSection)render();
+}
+
+function renderAddLoan(){return sht('Add Loan',`
+  ${fld('nl-n','Loan Name *','e.g. Student Loan')}
+  ${fld('nl-l','Lender','e.g. ING Bank')}
+  <div class="field-row">${fld('nl-t','Total (€) *','0','number')}${fld('nl-p','Paid (€)','0','number')}</div>
+  <div class="field-row">${fld('nl-m','Monthly (€)','0','number')}${fld('nl-r','Rate (%)','0','number')}</div>
+  ${fld('nl-i','IBAN','NL91 ABNA...')}
+  ${sbtn('Add Loan','saveLoan()')}`);}
+
+function saveLoan(){
+  const nm=$('nl-n')?.value?.trim();const tl=$('nl-t')?.value;
+  if(!nm||!tl){alert('Fill in loan name and total.');return;}
+  const d=D();if(!d.loans)d.loans=[];
+  const mid=Math.max(0,...d.loans.map(x=>x.id));
+  d.loans.push({id:mid+1,name:nm,lender:$('nl-l')?.value||'',total:parseFloat(tl),paid:parseFloat($('nl-p')?.value)||0,monthly:parseFloat($('nl-m')?.value)||0,rate:parseFloat($('nl-r')?.value)||0,iban:$('nl-i')?.value||'',notes:''});
+  closeModal();if(S.profileSection)render();
+}
+
+// Family connect modal
+function renderFC(){
+  const sub=S.modalData?.subStep||'menu';const jd=S.modalData?.joinDigits||['','','',''];const jc=S.modalData?.jCode||(S.modalData.jCode=String(Math.floor(1000+Math.random()*9000)));
+
+  if(sub==='menu')return`<div class="overlay" onclick="closeModal()"><div class="sheet" onclick="event.stopPropagation()"><div class="handle"></div>
+    <div style="font-size:18px;font-weight:800;color:#0A1628;margin-bottom:6px">Family Account</div>
+    <div style="font-size:13.5px;color:#5E7290;margin-bottom:20px">Create or join a shared family account.</div>
+    <button onclick="S.modalData.subStep='create1';render()" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1.5px solid #D1DCF0;background:#fff;cursor:pointer;text-align:left;font-family:inherit;margin-bottom:11px;width:100%">
+      <div style="width:50px;height:50px;border-radius:15px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:24px">👑</div>
+      <div style="flex:1"><div style="font-size:14.5px;font-weight:700;color:#0A1628;margin-bottom:3px">Create Family Account</div><div style="font-size:12.5px;color:#5E7290">You're the admin. Get a 4-digit code.</div></div>${ico.chev}
+    </button>
+    <button onclick="S.modalData.subStep='join';render()" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1.5px solid #D1DCF0;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%">
+      <div style="width:50px;height:50px;border-radius:15px;background:#FFF7ED;display:flex;align-items:center;justify-content:center;font-size:24px">🔑</div>
+      <div style="flex:1"><div style="font-size:14.5px;font-weight:700;color:#0A1628;margin-bottom:3px">Join Family Account</div><div style="font-size:12.5px;color:#5E7290">Enter the 4-digit code from your admin.</div></div>${ico.chev}
+    </button>
+  </div></div>`;
+
+  if(sub==='create1')return`<div class="overlay"><div class="sheet" onclick="event.stopPropagation()"><div class="handle"></div>
+    <button onclick="S.modalData.subStep='menu';render()" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:16px;font-size:13px">${ico.back} Back</button>
+    <div style="font-size:20px;font-weight:800;color:#0A1628;margin-bottom:16px">Create Family Account</div>
+    ${fld('fc-fn','Family Name *','e.g. The Tendo Family')}
+    <div style="margin-bottom:20px">${fld('fc-an','Your Name *','e.g. Lisa')}</div>
+    ${sbtn('Next — Get Join Code →','fcCreate()')}
+  </div></div>`;
+
+  if(sub==='create2')return`<div class="overlay"><div class="sheet" style="text-align:center" onclick="event.stopPropagation()"><div class="handle"></div>
+    <button onclick="S.modalData.subStep='create1';render()" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:16px;font-size:13px;margin-left:-8px">${ico.back} Back</button>
+    <div style="font-size:20px;font-weight:800;color:#0A1628;margin-bottom:8px">Your Family Join Code</div>
+    <div style="font-size:13px;color:#5E7290;margin-bottom:20px">Share with family to join <strong>${esc(S.modalData.familyName||'')}</strong>.</div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-bottom:10px">
+      ${String(jc).split('').map(d=>`<div style="width:60px;height:70px;border-radius:16px;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:white">${d}</div>`).join('')}
+    </div>
+    <div style="font-size:12px;color:#5E7290;margin-bottom:18px">Admin: <strong>${esc(S.modalData.adminName||'')}</strong></div>
+    <div style="background:#EEF3FB;border:1px solid #BFDBFE;border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;color:#5E7290;line-height:1.6;text-align:left">💡 Family members: open Finora → Log In → Onboarding → Join Family → enter code <strong style="color:#0F2B5B;font-size:15px;letter-spacing:2px">${jc}</strong></div>
+    <div style="display:flex;gap:9px;margin-bottom:12px">
+      <button onclick="try{navigator.clipboard.writeText('${jc}')}catch(e){}" style="flex:1;padding:11px;font-size:13px;font-weight:600;background:#EEF3FB;border:1px solid #BFDBFE;border-radius:11px;color:#0F2B5B;cursor:pointer;font-family:inherit">📋 Copy</button>
+      <button onclick="try{navigator.share({title:'Join on Finora',text:'Code: ${jc}'})}catch(e){}" style="flex:1;padding:11px;font-size:13px;font-weight:600;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;border-radius:11px;color:white;cursor:pointer;font-family:inherit">↗ Share</button>
+    </div>
+    ${sbtn('Done — Start Family Account 🚀','fcFinish()')}
+  </div></div>`;
+
+  if(sub==='join')return`<div class="overlay"><div class="sheet" style="text-align:center" onclick="event.stopPropagation()"><div class="handle"></div>
+    <button onclick="S.modalData.subStep='menu';render()" style="display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;color:#5E7290;font-family:inherit;padding:0;margin-bottom:16px;font-size:13px;margin-left:-8px">${ico.back} Back</button>
+    <div style="width:60px;height:60px;border-radius:18px;background:#FFF7ED;border:2px solid #FCD34D;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px">🔑</div>
+    <div style="font-size:20px;font-weight:800;color:#0A1628;margin-bottom:8px">Enter Family Code</div>
+    <div style="font-size:13.5px;color:#5E7290;margin-bottom:26px">Get the 4-digit code from your family admin.</div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:26px">
+      ${[0,1,2,3].map(i=>`<input id="fjd${i}" type="tel" maxlength="1" value="${jd[i]||''}" oninput="fcJI(this,${i})" onkeydown="fcJK(event,${i})" style="width:64px;height:74px;border-radius:16px;border:2.5px solid ${jd[i]?'#0F2B5B':'#D1DCF0'};background:${jd[i]?'#EEF3FB':'#F4F7FC'};font-size:30px;font-weight:800;color:#0F2B5B;text-align:center;font-family:monospace;outline:none">`).join('')}
+    </div>
+    <button onclick="fcJF()" style="width:100%;padding:15px;border-radius:14px;border:none;background:${jd.every(d=>d)?'linear-gradient(135deg,#0F2B5B,#4A1A9A)':'#D1DCF0'};color:white;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s">
+      ${jd.every(d=>d)?'Join Family Account':'Enter all 4 digits'}
+    </button>
+  </div></div>`;
+  return'';
+}
+
+function fcJI(el,i){const v=el.value.replace(/[^0-9]/g,'').slice(-1);el.value=v;if(!S.modalData.joinDigits)S.modalData.joinDigits=['','','',''];S.modalData.joinDigits[i]=v;if(v&&i<3)setTimeout(()=>$(`fjd${i+1}`)?.focus(),10);render();}
+function fcJK(e,i){if(e.key==='Backspace'&&!(S.modalData.joinDigits||[])[i]&&i>0)$(`fjd${i-1}`)?.focus();}
+function fcCreate(){const fn=$('fc-fn')?.value?.trim();const an=$('fc-an')?.value?.trim();if(!fn||!an){alert('Please fill in both fields.');return;}S.modalData.familyName=fn;S.modalData.adminName=an;S.modalData.subStep='create2';render();}
+function fcFinish(){if(S.profile){const cur=S.profile.accountType;S.profile.accountType=cur==='personal'?'both':cur;S.profile.familyName=S.modalData.familyName;S.profile.joinCode=S.modalData.jCode;S.profile.isAdmin=true;}closeModal();}
+function fcJF(){if(!(S.modalData.joinDigits||[]).every(d=>d))return;if(S.profile){const cur=S.profile.accountType;S.profile.accountType=cur==='personal'?'both':cur;S.profile.familyName='The Family';S.profile.joinCode=(S.modalData.joinDigits||[]).join('');S.profile.isAdmin=false;}closeModal();}
+
+// AI
+function renderAI(){return`<div class="overlay"><div class="sheet" style="max-height:92%;display:flex;flex-direction:column;padding:16px 0 0" onclick="event.stopPropagation()">
+  <div style="padding:0 20px"><div class="handle"></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid #D1DCF0">
+    <div style="width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);display:flex;align-items:center;justify-content:center;font-size:18px">✨</div>
+    <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#0A1628">Finora AI</div><div style="font-size:11px;color:#0F2B5B;font-weight:600">● Powered by Claude</div></div>
+    <button onclick="closeModal()" style="background:none;border:none;cursor:pointer;font-size:22px;color:#A8BCCF">×</button>
+  </div></div>
+  <div id="ai-box" style="flex:1;overflow-y:auto;padding:0 18px 8px;display:flex;flex-direction:column;gap:10px">
+    ${S.aiMessages.length===0?'<div style="background:#EEF3FB;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;color:#0A1628;line-height:1.55;max-width:85%">Hi! 👋 I\'m your Finora AI. Ask me about your bills, budget, or saving tips!</div>':''}
+    ${S.aiMessages.map(m=>`<div style="display:flex;justify-content:${m.role==='user'?'flex-end':'flex-start'}"><div style="max-width:80%;background:${m.role==='user'?'linear-gradient(135deg,#0F2B5B,#4A1A9A)':'#EEF3FB'};color:${m.role==='user'?'white':'#0A1628'};border-radius:${m.role==='user'?'16px 16px 4px 16px':'16px 16px 16px 4px'};padding:10px 14px;font-size:13.5px;line-height:1.55">${esc(m.content)}</div></div>`).join('')}
+    ${S.aiLoading?`<div style="background:#EEF3FB;border-radius:16px 16px 16px 4px;padding:10px 14px;display:flex;gap:5px">${[0,1,2].map(i=>`<div style="width:7px;height:7px;border-radius:50%;background:#A8BCCF;animation:pulse 1.2s ease-in-out infinite;animation-delay:${i*.2}s"></div>`).join('')}</div>`:''}
+  </div>
+  <div style="padding:8px 16px 16px;border-top:1px solid #D1DCF0;display:flex;gap:8px;align-items:center">
+    <input id="ai-inp" placeholder="Ask about your finances…" onkeydown="if(event.key==='Enter')sendAI()" style="flex:1;border:1px solid #D1DCF0;border-radius:22px;padding:10px 14px;font-size:13.5px;color:#0A1628;background:#F4F7FC;outline:none">
+    <button onclick="sendAI()" style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0F2B5B,#4A1A9A);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ico.send}</button>
+  </div>
+</div></div>`;}
+
+async function sendAI(){
+  const inp=$('ai-inp');const txt=inp?.value?.trim();if(!txt||S.aiLoading)return;
+  S.aiMessages.push({role:'user',content:txt});S.aiLoading=true;render();
+  setTimeout(()=>{const b=$('ai-box');if(b)b.scrollTop=b.scrollHeight;},50);
+  try{
+    const d=D();const due=(d.bills||[]).filter(b=>b.status==='upcoming').reduce((s,b)=>s+(+b.amount||0),0);
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:500,system:`You are Finora AI, a helpful finance assistant. Be concise (2-4 sentences), practical and warm. User: ${S.profile?.name||'User'}. Bills due: €${due.toFixed(2)}.`,messages:S.aiMessages.map(m=>({role:m.role,content:m.content}))})});
+    const data=await res.json();
+    S.aiMessages.push({role:'assistant',content:data.content?.[0]?.text||'Sorry, I could not respond right now.'});
+  }catch(e){S.aiMessages.push({role:'assistant',content:'Connection error. Please check your internet and try again.'});}
+  S.aiLoading=false;render();setTimeout(()=>{const b=$('ai-box');if(b)b.scrollTop=b.scrollHeight;},50);
+}
+
+// Receipt scanner
+function renderScan(){return`<div class="overlay" onclick="closeModal()"><div class="sheet" onclick="event.stopPropagation()"><div class="handle"></div>
+  <div style="font-size:18px;font-weight:800;color:#0A1628;margin-bottom:6px">📄 Scan Receipt or Bill</div>
+  <div style="font-size:13.5px;color:#5E7290;line-height:1.6;margin-bottom:20px">Take a photo or upload an image. Claude AI will read and extract the details automatically.</div>
+  <div style="display:flex;gap:10px;margin-bottom:14px">
+    <label style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;background:#EEF3FB;border-radius:16px;border:1.5px solid #BFDBFE;cursor:pointer">
+      <input type="file" accept="image/*" capture="environment" style="display:none" onchange="scanR(this)">
+      <div style="font-size:30px">📷</div><div style="font-size:13.5px;font-weight:600;color:#0F2B5B">Take Photo</div><div style="font-size:11px;color:#5E7290">Use camera</div>
+    </label>
+    <label style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;background:#FFF7ED;border-radius:16px;border:1.5px solid #FCD34D;cursor:pointer">
+      <input type="file" accept="image/*,application/pdf" style="display:none" onchange="scanR(this)">
+      <div style="font-size:30px">📁</div><div style="font-size:13.5px;font-weight:600;color:#D97706">Upload File</div><div style="font-size:11px;color:#5E7290">PDF, JPG, PNG</div>
+    </label>
+  </div>
+  <div style="background:#F4F7FC;border-radius:12px;padding:12px;font-size:12.5px;color:#5E7290;line-height:1.6">🤖 <strong>Powered by Claude AI</strong> — reads receipts, bills and invoices to extract name, amount, date and reference numbers.</div>
+</div></div>`;}
+
+async function scanR(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async(e)=>{
+    const b64=e.target.result.split(',')[1];const mime=file.type||'image/jpeg';
+    closeModal();alert('Scanning with AI...');
+    try{
+      const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:400,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:mime,data:b64}},{type:'text',text:'Extract from this receipt/bill: name, amount (number only), date, category, iban, reference. Return ONLY valid JSON, no markdown.'}]}]})});
+      const data=await res.json();
+      const text=data.content?.[0]?.text||'{}';
+      const parsed=JSON.parse(text.replace(/```json|```/g,'').trim());
+      S.modal='add-bill';S.modalData=parsed;render();
+      if($('nb-nm'))$('nb-nm').value=parsed.name||'';
+      if($('nb-am'))$('nb-am').value=parsed.amount||'';
+      if($('nb-dt'))$('nb-dt').value=parsed.date||'';
+      if($('nb-ib'))$('nb-ib').value=parsed.iban||'';
+      if($('nb-rf'))$('nb-rf').value=parsed.reference||'';
+    }catch(e){alert('Could not read the image. Please try a clearer photo.');}
+  };
+  reader.readAsDataURL(file);
+}
+
+
+// ==================== MONTH NAVIGATION ====================
+const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+// Base = May 2024 (offset 0). Negative = past months.
+function monthLabel(off=0){
+  const d=new Date(2024,4+off);
+  return MONTH_NAMES[d.getMonth()]+' '+d.getFullYear();
+}
+
+// Simulated monthly grocery spend history (offset -5 to 0)
+const GROC_HIST={
+  personal:[-5,120,-4,145,-3,98,-2,178,-1,134,0,null].reduce((a,v,i,arr)=>i%2===0?{...a,[arr[i]]:arr[i+1]}:a,{}),
+  family:  [-5,320,-4,410,-3,298,-2,445,-1,380,0,null].reduce((a,v,i,arr)=>i%2===0?{...a,[arr[i]]:arr[i+1]}:a,{}),
+};
+
+// Simulated monthly expense history
+const EXP_HIST={
+  personal:{'-5':[{id:9001,name:'Gym Membership',amount:35,date:'Dec',icon:'💪'},{id:9002,name:'Books',amount:28,date:'Dec',icon:'📚'},{id:9003,name:'Cinema',amount:22,date:'Dec',icon:'🎬'}],
+            '-4':[{id:9010,name:'Shopping',amount:85,date:'Jan',icon:'🛍️'},{id:9011,name:'Restaurant',amount:44,date:'Jan',icon:'🍽️'}],
+            '-3':[{id:9020,name:'Transport',amount:60,date:'Feb',icon:'🚌'},{id:9021,name:'Pharmacy',amount:18,date:'Feb',icon:'💊'},{id:9022,name:'Coffee',amount:32,date:'Feb',icon:'☕'}],
+            '-2':[{id:9030,name:'Clothing',amount:95,date:'Mar',icon:'👕'},{id:9031,name:'Electronics',amount:120,date:'Mar',icon:'🔌'}],
+            '-1':[{id:9040,name:'Dining Out',amount:55,date:'Apr',icon:'🍽️'},{id:9041,name:'Taxi',amount:28,date:'Apr',icon:'🚕'},{id:9042,name:'Haircut',amount:35,date:'Apr',icon:'✂️'}]},
+  family: {'-5':[{id:8001,name:'Family Groceries',amount:340,date:'Dec',icon:'🛒'},{id:8002,name:'School Supplies',amount:65,date:'Dec',icon:'📝'}],
+           '-4':[{id:8010,name:'Family Outing',amount:120,date:'Jan',icon:'🎡'},{id:8011,name:'Utilities Payment',amount:88,date:'Jan',icon:'💡'}],
+           '-3':[{id:8020,name:'Kids Activities',amount:75,date:'Feb',icon:'🎨'},{id:8021,name:'Grocery Shop',amount:280,date:'Feb',icon:'🛒'}],
+           '-2':[{id:8030,name:'Home Repair',amount:230,date:'Mar',icon:'🔧'},{id:8031,name:'Family Dinner',amount:95,date:'Mar',icon:'🍴'}],
+           '-1':[{id:8040,name:'Vet Visit',amount:85,date:'Apr',icon:'🐾'},{id:8041,name:'Supermarket',amount:310,date:'Apr',icon:'🛒'}]},
+};
+
+// Start
+render();
+</script>
+</body>
+</html>
